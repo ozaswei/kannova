@@ -1,3 +1,125 @@
-# Kannova — Universal Android Browser & Air Remote
+# Kannova for Android
 
-A GeckoView-powered browser for Android TV, tablets and smartphones, featuring immersive web browsing, ad and tracker blocking, media controls, intelligent device scaling, video downloads, and a wireless motion-controlled Air Remote.
+Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
+
+**4.0 Edition · build 413 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+
+[Getting started](#getting-started) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
+
+> This repository contains the build 413 source with the ad-protection changes. It does not distribute an APK. Rebuilding requires the [pinned build 392 template](tools/edition/BUILD-EDITION.md#inputs). The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+
+## Getting started
+
+1. On a device with Kannova installed, select **⋮** to open **Main Control**. A TV remote, mouse, touch or paired phone can operate the menu.
+2. Enter a website address and choose **Go**. Choose **Set start page** to make that address your home. **Home** returns there and **Reload** refreshes the current page. If the last site opens instead, check **Settings → Restore last page**.
+3. Choose **+ Add bookmark** to save the current page. **Already bookmarked** indicates that the page has been saved. Select a bookmark to open it. Use **Manage bookmarks** to rename, reorder or remove entries and undo the last removal.
+4. Use **Back** in a settings panel to return to the previous menu. **×** dismisses Main Control. **Close app** exits Kannova.
+
+### Main Control
+
+| Control | What you can do |
+| --- | --- |
+| Picture-in-picture, Download video, Download library | Float a compatible video, save a supported file and manage offline media. |
+| Air Remote | Pair a phone, reconnect a saved TV, calibrate motion or use a touchpad. |
+| Theme | Keep the original site appearance, adjust page size and desktop layout per site, or choose a dark, AMOLED or matte theme. Restore Original if site colours become unreadable. |
+| Input | Choose Automatic, Remote cursor, Focus navigation or touch. Adjust cursor size, speed and colour, controller settings, orientation, and floating menu position and opacity. |
+| Privacy | Set protection strength, manage the original extensions, control third-party cookies and tracking parameters, review site compatibility and clear browsing data. |
+| Tabs & history | Switch between up to eight lightweight tabs, reopen a recent page or open a private window on Android 9+. Private browsing disables history and bookmarking. |
+| Tools | Find text on a page, share a URL or use system voice input when available. |
+| Settings | Choose a performance profile, set automatic or manual brightness, keep the screen awake, restore sessions, manage history, transfer settings and run diagnostics. |
+| Guide | Review the in-app help and navigation shortcuts. |
+
+## Air Remote
+
+### Pair a phone with a TV
+
+1. Open Kannova in a regular session on both devices. Connect them to the same local network. On the TV, open **Main Control → Air Remote** and display the pairing code.
+2. On the phone, open **Air Remote → Scan TV code**. If the camera is unavailable, use **Paste a pairing link**. Only scan a code or accept a link from your own display.
+3. Review the request on the TV. Choose **Allow this session** for temporary access or **Pair & remember** to reconnect later. Remembering a new device replaces the previous saved pairing.
+4. For subsequent sessions, keep Kannova open on the TV and select **Reconnect saved TV** on the phone. A saved pairing can reconnect without opening the TV pairing panel. To revoke access, use **Unpair saved phone** on the TV. Remove the saved TV on the phone as well if retiring it.
+
+**Disconnect** ends the current connection. The separate Bluetooth mouse option requires Android Bluetooth HID support. Bluetooth is optional for the local-network remote.
+
+### Touchpad and buttons
+
+| Gesture | Action |
+| --- | --- |
+| Slide one finger, tap or double-tap | Move the pointer, click or double-click |
+| Hold and drag | Drag an item or select text |
+| Slide two fingers | Scroll horizontally or vertically over the panel under the pointer |
+| Tap with two fingers, or pinch | Right-click, or adjust zoom |
+| Swipe three fingers right or left | Navigate back or forward |
+| Swipe three fingers up or down | Open Main Control or dismiss it |
+| Tap with three fingers | Play or pause |
+| Tap with four fingers | Toggle video fullscreen |
+| Swipe four fingers up | Open Tabs & history |
+
+The remote also has direction keys, click buttons, Home, Back, Main Control, volume, scrolling, **Top**, **End**, **−10s**, **+10s**, playback and fullscreen. Gesture support varies by phone and remote mode.
+
+- **Motion** starts locked. Enable motion, aim at the screen and use **Center** or **Reset aim**. Use five-point calibration if the pointer drifts near the edges. Adjust sensitivity, tremor reduction, idle lock and cursor timeout in remote settings. Lock motion before putting the phone down.
+- **Scrolling** follows the pointer. Aim at a chat, sidebar or page. Set sensitivity to **Fine**, **Balanced** or **Fast** and adjust the distance per tap.
+- **Type** opens the phone editor. Focus a supported field on the TV first. Use **Apply to TV** for text edits or **Send URL to TV** to fill the address field, then choose **Go** on the TV. Protected fields and sensitive addresses are excluded from remote readback.
+
+## Ad protection
+
+Kannova includes built-in network and cosmetic filters, tracking protection, popup controls and redirect-loop detection. The optional **uBlock Origin 1.77.4** and **SponsorBlock 6.1.7** packages are the original Mozilla-signed extensions. The build verifies their pinned bytes. Installation in a browsing profile requires your approval.
+
+### Enable uBlock Origin
+
+1. Open **Main Control → Privacy → Original extensions → Manage uBlock Origin & SponsorBlock** in a regular session.
+2. Under **uBlock Origin**, choose **Install → Continue**. Review the permissions and choose **Allow** if you agree. If already installed, check that it is enabled.
+3. Open **Settings → Filter lists**, allow the lists to initialize and reload the site. An enabled indicator confirms startup. To check a specific request, use the uBlock Origin logger where available.
+4. When the extension is ready, select **Use uBlock Origin for network lists** to avoid applying two network lists to the same requests. Kannova keeps its popup guard. Private sessions and an inactive extension use the built-in fallback at the selected protection level. Choose **Restore Kannova network filtering** to undo the selection.
+
+### Reduce unwanted windows and redirects
+
+Start with **Balanced**. Use **Maximum** for sites that repeatedly open external windows. If a link prompt appears, **Block external popups here this session** can silence further requests. Stronger blocking can also prevent legitimate sign-in or payment windows. Use site controls to narrow an exception.
+
+The patch checks some early scripts and frames while settings arrive, suppresses repeated external-window prompts on selected sites and blocks a known unsolicited redirect destination. [Ad protection and test evidence](AD-PROTECTION.md) explains the limits. Optional [My filters](ad-checks/preset/Kannova-413-My-filters.txt) and [My rules](ad-checks/preset/Kannova-413-My-rules.txt) entries are provided for manual review. They are never imported automatically.
+
+### SponsorBlock
+
+Use the same extension manager to install **SponsorBlock** and choose segment categories in its settings. Skipping depends on a supported player and community-submitted timestamps. Review its reporting options before use. Kannova also has an optional creator-segment setting. If playback skips twice, keep only one segment handler enabled.
+
+## Media
+
+- **Picture-in-picture** floats an eligible playing video on supported devices. Allow picture-in-picture in Android settings. Select the floating player to return.
+- **Download video** discovers direct media a page exposes. Choose an available file or enter a direct URL when offered. Open **Download library** to manage saved files. Only save media you have permission to download. Encrypted players, live streams and segmented media may have no direct file.
+- **Voice and audio** require Android and site permission. Use **Settings → Troubleshooting → Device and voice check** for microphone and speaker tests. Available audio routes depend on the Android version and device.
+- **Paired microphone** is experimental. Connect Air Remote, open **Audio tests → Paired phone microphone** on the TV, approve the site and choose **Phone microphone** in the phone's remote settings. Grant microphone permission and confirm streaming on the phone. Use **Stop phone microphone** to end it. On supported Discord pages try the **Default** input. A successful local audio test does not guarantee that a third-party voice call will connect.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The TV interface is too large | Adjust **Theme → Page size for this site** and desktop layout. Check **Input** for the current cursor mode. |
+| The remote cannot find the TV | Check that both devices can reach each other on the LAN, Kannova is open and the saved pairing is current. Guest Wi-Fi can isolate devices. |
+| The player ignores seek or fullscreen | Try the player's own button. Embedded players can restrict browser access to video controls. |
+| An extension fails to start | Open a normal session, refresh the extension inventory and use **Retry verified bundled install** if offered. Review list status before handing over network filtering. |
+| A certificate warning appears | Verify the address and device clock. Use connection diagnostics. Keep certificate checks enabled. An invalid site certificate needs correction by the site operator. |
+| A site asks for verification | Complete a legitimate site challenge directly. Never allow notifications or install a file just to dismiss a suspicious prompt. |
+
+## Build and test
+
+This is a **reconstructed Android source tree**. [smali-39](smali-39/) provides the application DEX source. [helpers](helpers/) contains Java implementations and integration tools. Editing a Java helper alone does not update the assembled DEX. [assets](assets/) contains the browser bridge, filter data, themes and media support.
+
+Read the [build guide](tools/edition/BUILD-EDITION.md) for prerequisites, the required template checksum, offline options and signing. On Linux x86_64 with the required template available, run these commands from the repository root.
+
+```bash
+python3 tools/bootstrap-toolchain.py .k39a-tools
+export SMALI_CP="$PWD/.k39a-tools/smali/*"
+export ANDROID_BUILD_TOOLS="$PWD/.k39a-tools/android-15"
+bash tools/edition/build_edition.sh /path/to/Kannova-3.9a-update392-universal.apk build
+```
+
+The script restores the signed extensions from their [pinned download locations](tools/extensions-lock.json) and produces unsigned universal and emulator APKs. Keep your signing key and password outside this repository. An in-place update requires the signing identity of the installed Edition.
+
+### Run the ad-protection checks without an APK
+
+With the tools above installed, run `bash ad-checks/run-local.sh`. The first run restores the verified upstream files. The fixture tests themselves use local data. See the [test instructions](AD-PROTECTION.md#running-the-checks) for the optional browser tests and the offline cache.
+
+The [recorded Android runs](ad-checks/evidence/page-observations.json) cover extension installation, popup handling and network-filter fallback. They include a controlled request that was blocked only while uBlock Origin was active. They do not establish universal ad removal, video playback on every site or physical TV performance.
+
+### Third-party components
+
+See the [extension notices](assets/upstream-extensions/NOTICE.md), [source revisions](upstream-source/SOURCE-MANIFEST.md), [EasyList and EasyPrivacy licence](assets/easylist-license.html), [Dark Reader licence](assets/darkreader-license.txt) and [ZXing licence](assets/zxing-license.txt). The original licences and authorship of those components remain in effect.

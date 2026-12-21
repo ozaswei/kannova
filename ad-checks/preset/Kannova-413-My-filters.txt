@@ -1,0 +1,7 @@
+! Optional additions for uBlock Origin > My filters. Review and append, then Apply changes.
+! Known unsolicited destination from a WatchSeries TV capture. Keep typed URLs and generic domains out of the rule.
+||jc.oofierkouroi.qpon^$popup
+||jc.oofierkouroi.qpon^$popunder
+||jc.oofierkouroi.qpon^$document,domain=watchseries.sc|watchseries.bar
+! An empty ad placeholder was present on the redirected page.
+fmoviesto.tax##.ad-container:empty

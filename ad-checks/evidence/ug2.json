@@ -1,0 +1,20 @@
+{
+  "native_uBO_interception": "PASS",
+  "counts": {
+    "A0": {
+      "page.html": 1,
+      "normal.js": 1,
+      "popupads.js": 1
+    },
+    "B": {
+      "page.html": 1,
+      "normal.js": 1,
+      "popupads.js": 0
+    },
+    "A1": {
+      "page.html": 1,
+      "normal.js": 1,
+      "popupads.js": 1
+    }
+  }
+}

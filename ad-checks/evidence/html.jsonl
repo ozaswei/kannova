@@ -1,0 +1,25 @@
+{"name": "FMovies3", "tags": [["div", ["ad-container"], "", 0, []]], "external": [], "markers": []}
+{"name": "FMoviesUK", "tags": [], "external": ["cdnjs.cloudflare.com"], "markers": []}
+{"name": "123Movies", "tags": [], "external": ["123movies.com", "cdn.jsdelivr.net", "waust.at", "www.googletagmanager.com"], "markers": []}
+{"name": "1337x", "tags": [], "external": [], "markers": []}
+{"name": "Miruro", "tags": [], "external": [], "markers": []}
+{"name": "YouTube", "tags": [], "external": ["www.youtube.com"], "markers": ["location.href", "popup"]}
+{"name": "WatchSeriesBar", "tags": [], "external": [], "markers": []}
+{"name": "WatchSeriesSC", "tags": [], "external": ["platform-api.sharethis.com"], "markers": ["location.href"]}
+{"name": "GoGoAnime", "tags": [], "external": ["gogoanime.by", "tq.minusesasfast.com", "www.googletagmanager.com"], "markers": []}
+{"name": "Reddit", "tags": [], "external": [], "markers": []}
+{"name": "9Anime", "tags": [], "external": ["9anime.or.at", "cdnjs.cloudflare.com", "maxcdn.bootstrapcdn.com", "nd.alfionaupleap.com", "www.googletagmanager.com"], "markers": []}
+{"name": "123Videos", "tags": [["section", ["ad-slot", "ad-native"], "", 0, []]], "external": ["aarems.org", "pl29577395.effectivecpmnetwork.com", "pl29577397.effectivecpmnetwork.com", "www.highperformanceformat.com"], "markers": ["location.href", "popup"]}
+{"name": "AN1", "tags": [], "external": [], "markers": []}
+{"name": "DownloadFreeGames", "tags": [], "external": [], "markers": []}
+{"name": "Yahoo", "tags": [], "external": [], "markers": []}
+{"name": "Speedtest", "tags": [["div", ["pure-u-custom-ad-skyscraper", "u-c", "MuiBox-root"], "", 0, []], ["div", ["top-placeholder", "MuiBox-root", "css-0"], "", 0, []], ["div", ["lowerboard-placeholder", "MuiBox-root", "css-0"], "", 0, []], ["div", ["pure-u-custom-ad-rectangle", "u-c", "MuiBox-root"], "", 0, []], ["div", ["MuiBox-root", "css-0"], "stnext_footer", 0, []]], "external": ["cdn.ziffstatic.com", "r.cdnst.net"], "markers": []}
+{"name": "Weather", "tags": [], "external": [], "markers": ["adblock", "popup"]}
+{"name": "IMDb", "tags": [], "external": [], "markers": []}
+{"name": "CNN", "err": 63}
+{"name": "CNET", "tags": [], "external": [], "markers": []}
+{"name": "Forbes", "tags": [], "external": ["cdn.ketchjs.com", "i.forbesimg.com"], "markers": []}
+{"name": "DailyMail", "tags": [], "external": [], "markers": []}
+{"name": "ESPN", "tags": [["div", ["ad-slot", "ad-slot-overlay"], "", 0, []], ["div", ["ad-slot", "ad-slot-wallpaper"], "", 0, []], ["div", ["ad-slot", "ad-slot-banner", "ad-wrapper"], "", 0, []], ["div", ["ad-slot-inview", "ad-slot-mobile-incontent", "ad-wrapper"], "", 0, []], ["div", ["ad-slot-inview", "ad-slot-mobile-incontent", "ad-wrapper"], "", 0, []], ["div", ["ad-slot-inview", "ad-slot-native", "ad-wrapper"], "", 0, []], ["div", ["ad-slot", "ad-slot-incontent-strip", "ad-wrapper"], "", 0, []], ["div", ["ad-slot", "ad-slot-incontent", "ad-wrapper"], "", 0, []]], "external": ["a.espncdn.com", "dcf.espn.com", "secure.espn.com"], "markers": ["location.href"]}
+{"name": "Wikipedia", "tags": [], "external": [], "markers": []}
+{"name": "Example", "tags": [], "external": [], "markers": []}

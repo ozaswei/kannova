@@ -1,0 +1,1004 @@
+{
+  "stock": {
+    "Example": {
+      "host": "example.com",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "21557",
+      "obs": "example.com|complete|917|1|1|0|0|0|0|0|0|0|0"
+    },
+    "Wikipedia": {
+      "host": "www.wikipedia.org",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "30948",
+      "obs": "NA"
+    },
+    "FMovies3": {
+      "host": "fmoviesto.tax",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "30956",
+      "obs": "NA"
+    },
+    "FMoviesUK": {
+      "host": "fmovies10.com",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "30675",
+      "obs": "fmovies10.com|complete|2619|103|5|0|0|0|0|0|0|0|0"
+    },
+    "123Movies": {
+      "host": "watchmovies.to",
+      "ready": "false",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "16414",
+      "obs": "null"
+    },
+    "1337x": {
+      "host": "1337x.to",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "blocked",
+      "ubo": "false",
+      "ms": "12632",
+      "obs": "1337x.to|complete|45|0|0|0|0|0|0|0|1|0|0"
+    },
+    "Miruro": {
+      "host": "miruro.cx",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "31074",
+      "obs": "null"
+    },
+    "YouTube": {
+      "host": "www.youtube.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "30968",
+      "obs": "null"
+    },
+    "WatchSeriesBar": {
+      "host": "watchseries.bar",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "34560",
+      "obs": "watchseries.bar|complete|628|43|8|0|0|0|0|0|0|0|0"
+    },
+    "WatchSeriesSC": {
+      "host": "watchseries.sc",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "21261",
+      "obs": "watchseries.sc|interactive|3000|30|7|0|0|0|0|0|0|0|0"
+    },
+    "GoGoAnime": {
+      "host": "gogoanime.by",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "30758",
+      "obs": "NA"
+    },
+    "Reddit": {
+      "host": "www.reddit.com",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "22533",
+      "obs": "www.reddit.com|complete|418|3|0|0|0|0|0|0|1|0|0|403|0"
+    },
+    "9Anime": {
+      "host": "9anime.or.at",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "31519",
+      "obs": "NA"
+    },
+    "123Videos": {
+      "host": "123videos.net",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "31356",
+      "obs": "NA"
+    },
+    "AN1": {
+      "host": "an1.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18441",
+      "obs": "NA"
+    },
+    "DownloadFreeGames": {
+      "host": "www.download-free-games.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18469",
+      "obs": "NA"
+    },
+    "Yahoo": {
+      "host": "ca.yahoo.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18603",
+      "obs": "NA"
+    },
+    "Speedtest": {
+      "host": "www.speedtest.net",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18604",
+      "obs": "null"
+    },
+    "Weather": {
+      "host": "weather.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18240",
+      "obs": "NA"
+    },
+    "IMDb": {
+      "host": "www.imdb.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18431",
+      "obs": "NA"
+    },
+    "CNET": {
+      "host": "www.cnet.com",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "blocked",
+      "ubo": "false",
+      "ms": "17335",
+      "obs": "www.cnet.com|complete|45|0|0|0|0|0|0|0|1|0|0|403|0"
+    },
+    "Forbes": {
+      "host": "www.forbes.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18413",
+      "obs": "NA"
+    },
+    "DailyMail": {
+      "host": "www.dailymail.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18653",
+      "obs": "null"
+    },
+    "ESPN": {
+      "host": "www.espn.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18493",
+      "obs": "NA"
+    },
+    "CNN": {
+      "host": "www.cnn.com",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "18748",
+      "obs": "null"
+    }
+  },
+  "stock_with_ubo": {
+    "WatchSeriesSC": {
+      "host": "watchseries.sc",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "45954",
+      "obs": "NA"
+    },
+    "WatchSeriesBar": {
+      "host": "watchseries.bar",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "46246",
+      "obs": "NA"
+    },
+    "GoGoAnime": {
+      "host": "gogoanime.by",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "46186",
+      "obs": "null"
+    },
+    "Reddit": {
+      "host": "www.reddit.com",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "58311",
+      "obs": "NA"
+    },
+    "123Videos": {
+      "host": "123videos.net",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "46063",
+      "obs": "NA"
+    }
+  },
+  "retry": {
+    "FMovies3": {
+      "host": "fmoviesto.tax",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "21473",
+      "obs": "fmoviesto.tax|complete|1966|96|6|0|1|1|0|0|0|0|0|200|0"
+    },
+    "123Movies": {
+      "host": "watchmovies.to",
+      "ready": "false",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "53081",
+      "obs": "null"
+    },
+    "Miruro": {
+      "host": "miruro.cx",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "30839",
+      "obs": "miruro.cx|interactive|826|20|7|0|0|0|0|0|0|0|0|200|0"
+    },
+    "GoGoAnime": {
+      "host": "gogoanime.by",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "38919",
+      "obs": "gogoanime.by|interactive|3000|299|28|0|0|0|0|0|0|0|0|200|0"
+    },
+    "YouTube": {
+      "host": "www.youtube.com",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "56428",
+      "obs": "NA"
+    }
+  },
+  "nativepatch": {
+    "GoGoAnime": {
+      "host": "gogoanime.by",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "53551",
+      "obs": "null"
+    },
+    "123Videos": {
+      "host": "123videos.net",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "false",
+      "ms": "44364",
+      "obs": "123videos.net|complete|3000|903|15|0|1|0|1|0|0|0|0|200|0"
+    }
+  },
+  "primary": {
+    "GoGoAnime": {
+      "host": "gogoanime.by",
+      "ready": "false",
+      "loading": "true",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "45969",
+      "obs": "NA"
+    },
+    "123Videos": {
+      "host": "123videos.net",
+      "ready": "true",
+      "loading": "false",
+      "error": "0",
+      "prompt": "false",
+      "closed": "0",
+      "title": "unknown",
+      "ubo": "true",
+      "ms": "53318",
+      "obs": "NA"
+    }
+  },
+  "firefox_control": {
+    "Example": {
+      "event": "page",
+      "obs": "example.com|complete|917|1|1|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "Wikipedia": {
+      "event": "page",
+      "obs": "www.wikipedia.org|complete|3000|386|4|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "FMovies3": {
+      "event": "page",
+      "obs": "fmoviesto.tax|complete|1995|96|6|0|1|1|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "FMoviesUK": {
+      "event": "page",
+      "obs": "fmovies10.com|interactive|2665|103|5|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "123Movies": {
+      "event": "page",
+      "obs": "watchmovies.to|interactive|0|1|6|5|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "1337x": {
+      "event": "page",
+      "obs": "1337x.to|complete|45|0|0|0|0|0|0|0|1|0|0",
+      "code": 403,
+      "extra": 0
+    },
+    "Miruro": {
+      "event": "page",
+      "obs": "miruro.cx|interactive|2367|53|8|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "YouTube": {
+      "event": "page",
+      "obs": "www.youtube.com|interactive|173|30|45|2|0|0|0|0|0|1|0",
+      "code": 200,
+      "extra": 0
+    },
+    "WatchSeriesBar": {
+      "event": "page",
+      "obs": "watchseries.bar|complete|726|43|8|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "WatchSeriesSC": {
+      "event": "page",
+      "obs": "watchseries.sc|interactive|663|30|5|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "GoGoAnime": {
+      "event": "page",
+      "obs": "gogoanime.by|interactive|3000|298|27|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "Reddit": {
+      "event": "page",
+      "obs": "www.reddit.com|complete|418|3|0|0|0|0|0|0|1|0|0",
+      "code": 403,
+      "extra": 0
+    },
+    "9Anime": {
+      "event": "page",
+      "obs": "9anime.or.at|interactive|3000|222|25|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "123Videos": {
+      "event": "page",
+      "obs": "123videos.net|complete|3000|902|9|0|1|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "AN1": {
+      "event": "page",
+      "obs": "an1.com|interactive|2616|316|11|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "DownloadFreeGames": {
+      "event": "page",
+      "obs": "www.download-free-games.com|interactive|3000|151|11|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "Yahoo": {
+      "event": "page",
+      "obs": "ca.yahoo.com|interactive|2198|57|67|3|6|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "Speedtest": {
+      "event": "page",
+      "obs": "www.speedtest.net|complete|883|81|10|1|5|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "Weather": {
+      "event": "page",
+      "obs": "weather.com|complete|1831|77|87|0|0|0|0|0|0|0|0",
+      "code": 200,
+      "extra": 0
+    },
+    "IMDb": {
+      "event": "page",
+      "obs": "www.imdb.com|complete|0|0|3|0|0|0|0|0|0|0|0",
+      "code": 202,
+      "extra": 0
+    },
+    "CNN": {
+      "event": "error"
+    }
+  },
+  "https_control": {
+    "FMovies3": {
+      "code": "200",
+      "tls": "0",
+      "dest": "fmoviesto.tax",
+      "curl": 0
+    },
+    "FMoviesUK": {
+      "code": "200",
+      "tls": "0",
+      "dest": "fmovies10.com",
+      "curl": 0
+    },
+    "123Movies": {
+      "code": "200",
+      "tls": "0",
+      "dest": "123movies.com",
+      "curl": 0
+    },
+    "1337x": {
+      "code": "403",
+      "tls": "0",
+      "dest": "1337x.to",
+      "curl": 0
+    },
+    "Miruro": {
+      "code": "403",
+      "tls": "0",
+      "dest": "miruro.cx",
+      "curl": 0
+    },
+    "YouTube": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.youtube.com",
+      "curl": 0
+    },
+    "WatchSeriesBar": {
+      "code": "200",
+      "tls": "0",
+      "dest": "watchseries.bar",
+      "curl": 0
+    },
+    "WatchSeriesSC": {
+      "code": "200",
+      "tls": "0",
+      "dest": "watchseries.sc",
+      "curl": 0
+    },
+    "GoGoAnime": {
+      "code": "200",
+      "tls": "0",
+      "dest": "gogoanime.by",
+      "curl": 0
+    },
+    "Reddit": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.reddit.com",
+      "curl": 0
+    },
+    "9Anime": {
+      "code": "200",
+      "tls": "0",
+      "dest": "9anime.or.at",
+      "curl": 0
+    },
+    "123Videos": {
+      "code": "200",
+      "tls": "0",
+      "dest": "123videos.net",
+      "curl": 0
+    },
+    "AN1": {
+      "code": "200",
+      "tls": "0",
+      "dest": "an1.com",
+      "curl": 0
+    },
+    "DownloadFreeGames": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.download-free-games.com",
+      "curl": 0
+    },
+    "Yahoo": {
+      "code": "429",
+      "tls": "0",
+      "dest": "www.yahoo.com",
+      "curl": 0
+    },
+    "Speedtest": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.speedtest.net",
+      "curl": 0
+    },
+    "Weather": {
+      "code": "200",
+      "tls": "0",
+      "dest": "weather.com",
+      "curl": 0
+    },
+    "IMDb": {
+      "code": "403",
+      "tls": "0",
+      "dest": "www.imdb.com",
+      "curl": 0
+    },
+    "CNN": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.cnn.com",
+      "curl": 63
+    },
+    "CNET": {
+      "code": "403",
+      "tls": "0",
+      "dest": "www.cnet.com",
+      "curl": 0
+    },
+    "Forbes": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.forbes.com",
+      "curl": 0
+    },
+    "DailyMail": {
+      "code": "403",
+      "tls": "0",
+      "dest": "www.dailymail.co.uk",
+      "curl": 0
+    },
+    "ESPN": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.espn.com",
+      "curl": 0
+    },
+    "Wikipedia": {
+      "code": "200",
+      "tls": "0",
+      "dest": "www.wikipedia.org",
+      "curl": 0
+    },
+    "Example": {
+      "code": "200",
+      "tls": "0",
+      "dest": "example.com",
+      "curl": 0
+    }
+  },
+  "host_overlap": {
+    "GoGoAnime": {
+      "Default": {
+        "matched_hosts": [
+          "tq.minusesasfast.com",
+          "www.googletagmanager.com"
+        ],
+        "total_hosts": 8,
+        "site_contact": true,
+        "seconds": 30.8
+      },
+      "Default retry": {
+        "matched_hosts": [
+          "tq.minusesasfast.com",
+          "www.googletagmanager.com"
+        ],
+        "total_hosts": 10,
+        "site_contact": true,
+        "seconds": 38.9
+      },
+      "413 + uBO": {
+        "matched_hosts": [],
+        "total_hosts": 7,
+        "site_contact": true,
+        "seconds": 46.2
+      },
+      "Candidate": {
+        "matched_hosts": [
+          "tq.minusesasfast.com",
+          "www.googletagmanager.com"
+        ],
+        "total_hosts": 12,
+        "site_contact": true,
+        "seconds": 53.6
+      },
+      "Candidate primary": {
+        "matched_hosts": [],
+        "total_hosts": 2,
+        "site_contact": true,
+        "seconds": 46.0
+      }
+    },
+    "123Videos": {
+      "Default": {
+        "matched_hosts": [
+          "aarems.org",
+          "pl29577395.effectivecpmnetwork.com",
+          "pl29577397.effectivecpmnetwork.com",
+          "www.highperformanceformat.com"
+        ],
+        "total_hosts": 9,
+        "site_contact": true,
+        "seconds": 31.4
+      },
+      "413 + uBO": {
+        "matched_hosts": [],
+        "total_hosts": 2,
+        "site_contact": true,
+        "seconds": 46.1
+      },
+      "Candidate": {
+        "matched_hosts": [
+          "aarems.org",
+          "pl29577395.effectivecpmnetwork.com",
+          "pl29577397.effectivecpmnetwork.com",
+          "www.highperformanceformat.com"
+        ],
+        "total_hosts": 7,
+        "site_contact": true,
+        "seconds": 44.4
+      },
+      "Candidate primary": {
+        "matched_hosts": [],
+        "total_hosts": 2,
+        "site_contact": true,
+        "seconds": 53.3
+      }
+    },
+    "9Anime": {
+      "Default": {
+        "matched_hosts": [
+          "nd.alfionaupleap.com",
+          "www.googletagmanager.com"
+        ],
+        "total_hosts": 9,
+        "site_contact": true,
+        "seconds": 31.5
+      }
+    },
+    "123Movies": {
+      "Default": {
+        "matched_hosts": [],
+        "total_hosts": 1,
+        "site_contact": true,
+        "seconds": 16.4
+      },
+      "Default retry": {
+        "matched_hosts": [],
+        "total_hosts": 2,
+        "site_contact": true,
+        "seconds": 53.1
+      }
+    },
+    "Speedtest": {
+      "Default": {
+        "matched_hosts": [
+          "cdn.ziffstatic.com"
+        ],
+        "total_hosts": 5,
+        "site_contact": true,
+        "seconds": 18.6
+      }
+    }
+  },
+  "android_checks": {
+    "installed": {
+      "passed": 27,
+      "failed": 0,
+      "blocked": 0,
+      "complete": true,
+      "passed_steps": [
+        "actual activity, Gecko browser and genuine extension manager available",
+        "independent blocker disabled only in disposable test profile",
+        "actual home navigation and built-in port reached terminal PageStop/result before extension A/B",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "actual normal app owned HTTPS fixture recovery rendered before extension A/B",
+        "actual manager inventory known and local focus",
+        "fresh profile",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness A0 N1 A1 (separate server GET log required)",
+        "actual manager inventory known and local focus",
+        "fresh test inventory: uBlock Origin not installed",
+        "native local app consent dialog: actual uBlock Origin continue tap",
+        "native local app consent dialog: actual Gecko uBlock Origin mandatory Allow tap; private and technical tracking remain off",
+        "uBlock Origin exact package reports authentic enabled Gecko onReady",
+        "uBlock Origin actual Gecko metadata origin, version, signedState=2, enabled",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness B N1 A0 (separate server GET log required)",
+        "QA network protection level 1",
+        "QA network protection level 0",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness RECOVER N1 A0 (separate server GET log required)",
+        "actual manager inventory known and local focus",
+        "actual local uBlock Origin uninstall consent tap",
+        "test-only uBlock Origin uninstalled",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness A1 N1 A1 (separate server GET log required)"
+      ]
+    },
+    "nativepatch": {
+      "passed": 19,
+      "failed": 0,
+      "blocked": 0,
+      "complete": true,
+      "passed_steps": [
+        "actual activity, Gecko browser and genuine extension manager available",
+        "default app protection enabled",
+        "actual home navigation and built-in port reached terminal PageStop/result before extension A/B",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "actual normal app owned HTTPS fixture recovery rendered before extension A/B",
+        "independent mode",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "owned popup fixture rendered, Kannova foreground",
+        "local touch 0",
+        "local touch 1",
+        "Balanced asks for an unknown deliberate external window on the controlled site",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "owned popup fixture rendered, Kannova foreground",
+        "local touch 0",
+        "local touch 1",
+        "Maximum denied clicked new window in native Gecko navigation delegate",
+        "no app prompt or page replacement",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "no optional uBO in default test"
+      ],
+      "popup_page_successes": 2
+    },
+    "primary": {
+      "passed": 40,
+      "failed": 0,
+      "blocked": 0,
+      "complete": true,
+      "passed_steps": [
+        "actual activity, Gecko browser and genuine extension manager available",
+        "independent blocker disabled only in disposable test profile",
+        "actual home navigation and built-in port reached terminal PageStop/result before extension A/B",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "actual normal app owned HTTPS fixture recovery rendered before extension A/B",
+        "QA network protection level 1",
+        "actual manager inventory known and local focus",
+        "local fallback without extension",
+        "QA network protection level 0",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness A0 N1 A1 (separate server GET log required)",
+        "actual manager inventory known and local focus",
+        "fresh test inventory: uBlock Origin not installed",
+        "native local app consent dialog: actual uBlock Origin continue tap",
+        "native local app consent dialog: actual Gecko uBlock Origin mandatory Allow tap; private and technical tracking remain off",
+        "uBlock Origin exact package reports authentic enabled Gecko onReady",
+        "uBlock Origin actual Gecko metadata origin, version, signedState=2, enabled",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "actual uBO filtering warm-up",
+        "QA network protection level 1",
+        "actual manager inventory known and local focus",
+        "default network guard remains and duplicate cosmetics are off",
+        "real local control Use uBlock Origin for network lists",
+        "effective app configuration reflects choice primary=true",
+        "real local control Restore Kannova network filtering",
+        "effective app configuration reflects choice primary=false",
+        "real local control Use uBlock Origin for network lists",
+        "effective app configuration reflects choice primary=true",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness B N1 A0 (separate server GET log required)",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness RECOVER N1 A0 (separate server GET log required)",
+        "actual manager inventory known and local focus",
+        "actual local uBlock Origin uninstall consent tap",
+        "test-only uBlock Origin uninstalled",
+        "native list fallback after removal with preference still selected",
+        "QA network protection level 0",
+        "ordinary app controls dismissed, local webpage focus restored",
+        "Gecko page result KannovaWitness A1 N1 A1 (separate server GET log required)"
+      ],
+      "server_verification": {
+        "native_uBO_interception": "PASS",
+        "counts": {
+          "A0": {
+            "page.html": 1,
+            "normal.js": 1,
+            "popupads.js": 1
+          },
+          "B": {
+            "page.html": 1,
+            "normal.js": 1,
+            "popupads.js": 0
+          },
+          "A1": {
+            "page.html": 1,
+            "normal.js": 1,
+            "popupads.js": 1
+          }
+        }
+      }
+    }
+  }
+}

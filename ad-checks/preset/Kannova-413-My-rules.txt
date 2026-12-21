@@ -1,0 +1,3 @@
+no-popups: watchseries.sc true
+no-popups: watchseries.bar true
+no-popups: miruro.cx true
