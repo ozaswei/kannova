@@ -24,7 +24,7 @@ def verify(tools, apk, entries, abis, manifest, android, universal):
         raise ValueError(f"Resource ID mismatch: {sorted(stable ^ actual)[:5]}")
 
     required = {"assets/omni.ja", "AndroidManifest.xml", "resources.arsc",
-                "classes.dex", "classes2.dex", "classes3.dex"}
+                "classes.dex", "classes2.dex", "classes3.dex", "classes4.dex"}
     required.update(f"lib/{abi}/libxul.so" for abi in abis)
     if not required.issubset(entries):
         raise ValueError(f"Missing APK components: {required - entries.keys()}")

@@ -2,11 +2,11 @@
 
 Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
 
-**4.0 Edition · build 413 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+**4.0 Edition · build 414 · Android 8.0+ · ARM64, ARMv7 and x86_64**
 
-[Getting started](#getting-started) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
+[Getting started](#getting-started) · [Updates](#updates) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> Build 413 includes the ad-protection changes. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> Build 414 adds in-app updates and includes build 413’s ad-protection changes. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
 
@@ -28,6 +28,18 @@ Kannova opens a website in a full-screen GeckoView browser on an Android TV, tab
 | Tools | Find text on a page, share a URL or use system voice input when available. |
 | Settings | Choose a performance profile, set automatic or manual brightness, keep the screen awake, restore sessions, manage history, transfer settings and run diagnostics. |
 | Guide | Review the in-app help and navigation shortcuts. |
+| Updates | Check the installed build, review release notes and choose manual or automatic updates. |
+
+## Updates
+
+Install a signed universal Edition APK once. On a TV, copy it to a USB drive, open the file with your file manager and choose **Install**. If Android asks for permission, allow that file manager to install apps. Keep the existing Edition installed to preserve its data when upgrading with a matching signature.
+
+Open **⋮ → Main Control → Updates**. Kannova checks [the latest stable GitHub release](https://github.com/ozaswei/kannova/releases/latest) in the background each time the app opens. A new build number appears on the Updates tile when one is available. **Check now** repeats the check. Browsing can continue if GitHub is offline.
+
+- Choose **Update** to download the new version. The first time, Android may ask you to allow installs from Kannova. Return from Settings and approve the installer if prompted.
+- **Auto-update** is off by default. Turn it on to download and request installation over an unmetered connection on launch. Android can still require confirmation. If an update finishes downloading while another app is open, return to **Updates** and choose **Confirm**.
+- Only a published stable release with a newer signed universal Edition APK can update the app. Editing a source file, pushing a commit or running the unsigned build workflow does not publish an update. See the [release guide](tools/edition/BUILD-EDITION.md#publish-an-edition-update).
+- Kannova verifies the download size, SHA-256 digest when supplied by GitHub, package name, build number and signing certificate. If verification fails, keep the installed version. A build signed by a different developer cannot replace it.
 
 ## Air Remote
 
@@ -115,7 +127,7 @@ cd kannova
 ./build.sh
 ```
 
-The universal package is `build/Kannova-413-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+The universal package is `build/Kannova-414-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
 
 The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
 

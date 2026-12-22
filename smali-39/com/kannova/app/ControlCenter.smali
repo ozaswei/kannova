@@ -3630,6 +3630,12 @@
     invoke-virtual {v0, v1}, Lcom/kannova/app/MainActivity;->guide(I)V
     return-void
 
+    :quick_updates
+    new-instance v1, Lcom/kannova/app/ControlCenter;
+    invoke-direct {v1, v0}, Lcom/kannova/app/ControlCenter;-><init>(Lcom/kannova/app/MainActivity;)V
+    invoke-direct {v1}, Lcom/kannova/app/ControlCenter;->updates()V
+    return-void
+
     :quick_data
     .packed-switch 0x0
         :quick_pip
@@ -3643,6 +3649,7 @@
         :quick_toolsMenu
         :quick_settingsMenu
         :quick_guide
+        :quick_updates
     .end packed-switch
 .end method
 
@@ -5209,7 +5216,9 @@
     const-string v11, "Tools"
     const-string v12, "Settings"
     const-string v13, "Guide"
-    filled-new-array/range {v3 .. v13}, [Ljava/lang/String;
+    invoke-static {}, Lcom/kannova/app/updates/Updates;->title()Ljava/lang/String;
+    move-result-object v14
+    filled-new-array/range {v3 .. v14}, [Ljava/lang/String;
     move-result-object v0
 
     const-string v3, "Float the video"
@@ -5223,7 +5232,8 @@
     const-string v11, "Find & share"
     const-string v12, "Performance"
     const-string v13, "Learn Kannova"
-    filled-new-array/range {v3 .. v13}, [Ljava/lang/String;
+    const-string v14, "Check for updates"
+    filled-new-array/range {v3 .. v14}, [Ljava/lang/String;
     move-result-object v1
 
     iget-object v3, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
@@ -5251,7 +5261,8 @@
     const-string v11, "globe"
     const-string v12, "settings"
     const-string v13, "help"
-    filled-new-array/range {v3 .. v13}, [Ljava/lang/String;
+    const-string v14, "refresh"
+    filled-new-array/range {v3 .. v14}, [Ljava/lang/String;
     move-result-object v2
 
     new-instance v3, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda52;
@@ -5532,6 +5543,15 @@
 
     move-result-object v0
 
+    const-string v1, "updates"
+    iget-object v2, p0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :refresh_others
+    invoke-direct {v0}, Lcom/kannova/app/ControlCenter;->updates()V
+    return-void
+
+    :refresh_others
     .line 57
     iget-object v1, p0, Lcom/kannova/app/ControlCenter;->address:Landroid/widget/EditText;
 
@@ -8140,5 +8160,23 @@
 
     :cond_40
     :goto_40
+    return-void
+.end method
+
+.method private updates()V
+    .locals 3
+    const-string v0, "updates"
+    iput-object v0, p0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
+    const-string v0, "Updates"
+    const-string v1, "Kannova Edition"
+    invoke-virtual {p0, v0, v1}, Lcom/kannova/app/ControlCenter;->start(Ljava/lang/String;Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :updates_done
+    iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
+    invoke-static {v0}, Lcom/kannova/app/updates/Updates;->panel(Landroid/app/Activity;)Landroid/view/View;
+    move-result-object v1
+    const/4 v2, -0x2
+    invoke-virtual {p0, v1, v2}, Lcom/kannova/app/ControlCenter;->addSetting(Landroid/view/View;I)V
+    :updates_done
     return-void
 .end method

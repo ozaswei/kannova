@@ -74,7 +74,26 @@ def compile_android(tools, work, minimum):
     cp = ":".join(str(tools / p) for p in sorted(smali) if p.startswith("smali/") and p.endswith(".jar"))
     run("java", "-cp", cp, "com.android.tools.smali.smali.Main", "assemble",
         "-a", minimum, ROOT / "smali-39", "-o", dex / "classes3.dex")
+    compile_updates(tools, work, minimum)
     return jars
+
+
+def compile_updates(tools, work, minimum):
+    """Build the Java updater from this checkout. Keep runtime and app DEX independent."""
+    classes, dex = work / "update-classes", work / "update-dex"
+    classes.mkdir()
+    dex.mkdir()
+    platform = tools / "android-36/android.jar"
+    sources = sorted((ANDROID / "java").rglob("*.java"))
+    run("java", "-jar", tools / "ecj.jar", "-8", "-proc:none", "-encoding", "UTF-8",
+        "-bootclasspath", f"{platform}:{tools}/android-15/core-lambda-stubs.jar",
+        "-d", classes, *sources)
+    run("java", "-cp", tools / "runtime/r8.jar", "com.android.tools.r8.D8",
+        "--release", "--min-api", minimum, "--lib", platform,
+        "--output", dex, *sorted(classes.rglob("*.class")))
+    if list(dex.glob("*.dex")) != [dex / "classes.dex"]:
+        raise ValueError("Expected one DEX for the updater")
+    shutil.move(str(dex / "classes.dex"), work / "dex/classes4.dex")
 
 
 def write_apk(path, tools, work, jars, abis):

@@ -14654,6 +14654,7 @@
 
     :cond_5f
     invoke-super {p0}, Landroid/app/Activity;->onPause()V
+    invoke-static {p0}, Lcom/kannova/app/updates/Updates;->onPause(Landroid/app/Activity;)V
 
     return-void
 .end method
@@ -14732,6 +14733,7 @@
 
     .line 497
     invoke-super {p0}, Landroid/app/Activity;->onResume()V
+    invoke-static {p0}, Lcom/kannova/app/updates/Updates;->onResume(Landroid/app/Activity;)V
     const/4 v0,0x1
     iput-boolean v0,p0,Lcom/kannova/app/MainActivity;->activityResumed399:Z
 
@@ -19317,5 +19319,6 @@
     invoke-virtual {v0}, Lcom/kannova/app/GeckoBrowser;->onPause()V
     :k399_done
     invoke-super {p0}, Landroid/app/Activity;->onStop()V
+    invoke-static {p0}, Lcom/kannova/app/updates/Updates;->onStop(Landroid/app/Activity;)V
     return-void
 .end method
