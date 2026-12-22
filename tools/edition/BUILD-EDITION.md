@@ -1,58 +1,76 @@
 # Build Kannova 4.0 Edition
 
-The package name is `com.kannova.app.edition`, the displayed version is 4.0 and the version code is 413. Internal classes still use the `com.kannova.app` namespace. The source includes the network-filter handoff and popup changes. The version code is unchanged to make comparison with the earlier 413 snapshot possible.
+The Android package is `com.kannova.app.edition`, version 4.0, build 413. Internal classes use the `com.kannova.app` namespace. One universal APK serves Android TV, tablets and phones running Android 8.0 or newer on the supported ABIs.
 
-## Inputs
+## Build a fresh checkout
 
-- Linux x86_64, Bash, OpenJDK 21, Python 3.11 or newer, unzip, GNU coreutils and the pinned [toolchain](../toolchain-lock.json). Use a normal Python interpreter with assertions enabled. The verification scripts rely on them.
-- The original **Kannova 3.9a universal build 392 APK**, SHA-256 `718cada358f1048eeb08a046e1b463ac8ee58a53d0e730c97296596797fced99`. Supply your own verified copy outside the checkout. It provides original Android resources, GeckoView native libraries and unchanged DEX payloads. A fresh clone alone cannot produce the app without it. No previous signing key is needed to assemble this source.
-- Original extension packages at the [pinned versions](../extensions-lock.json). The build restores missing files automatically and checks size and SHA-256. The original Mozilla signatures remain intact.
-- For the optional test suite, install Node.js, OpenSSL and GNU tar. The tested Node version was 24. See [running the checks](../../AD-PROTECTION.md#running-the-checks).
-
-## Build from a clean checkout
-
-Run from the repository root. Keep the output directory outside the assets folder.
+Use a Linux x86_64 machine with Git, Bash, OpenJDK 21, Python 3.11 or newer, unzip and trusted CA certificates. On Windows, run these commands inside Ubuntu 24.04 on WSL2, in your Linux home directory. Allow about 3 GB of free disk space and 4 GB of RAM.
 
 ```bash
-python3 tools/bootstrap-toolchain.py .k39a-tools
-export SMALI_CP="$PWD/.k39a-tools/smali/*"
-export ANDROID_BUILD_TOOLS="$PWD/.k39a-tools/android-15"
-bash tools/edition/build_edition.sh /path/to/Kannova-3.9a-update392-universal.apk build
+# On Ubuntu 24.04, install these once if needed
+sudo apt-get update
+sudo apt-get install git openjdk-21-jdk-headless python3 unzip ca-certificates
+git clone https://github.com/ozaswei/kannova.git
+cd kannova
+./build.sh
 ```
 
-The toolchain bootstrap downloads pinned SDK and Maven inputs, checks their hashes and unpacks them. The Android build assembles `smali-39/` with smali 3.0.10. It rebuilds the intermediate manifest in memory, applies the Edition identity and resource changes, replaces the application DEX and packages the assets. Java in `helpers/` is supporting source. If you change a helper, also rebuild its matching smali and review the diff. The original migration scripts describe historical steps and are not part of an ordinary build.
+The script accepts an optional output directory, for example `./build.sh out`. If you used GitHub's Download ZIP, unpack it and run `bash build.sh` in the extracted repository root. No Git history is required.
 
-### Offline or cached extensions
-
-If you already have the upstream files, place them in a directory outside the checkout using the **basenames of the lock file paths**. For example, use `ublock-origin-1.77.4.xpi`. To copy and verify both XPIs, run the first command. The second command also restores the seven corresponding source archives used for inspections and tests.
-
-```bash
-python3 tools/fetch-extensions.py --cache /path/to/cache
-python3 tools/fetch-extensions.py --sources --cache /path/to/cache
-```
-
-Omit `--cache` to use the official downloads. For an offline build, also supply the previously verified toolchain. An existing file with a mismatched hash stops the build. Quarantine the local copy and restore the pinned file. Never bypass verification. See the [source revisions](../../upstream-source/SOURCE-MANIFEST.md) and [extension notices](../../assets/upstream-extensions/NOTICE.md) before redistributing a build.
-
-### Outputs
-
-| File in the output directory | Use |
+| Output in the default build directory | Use |
 | --- | --- |
-| `Kannova-413-edition-unsigned-aligned.apk` | Universal ARM64, ARMv7 and x86_64 package |
-| `Kannova-413-edition-x86-unsigned-aligned.apk` | x86_64 emulator package with the 30 ARM library entries removed |
-| `universal.identity.txt`, `x86.identity.txt` | Checked manifest identities |
-| `edition-payload-comparison.json` | Optional comparison with the historical reference |
+| `build/Kannova-413-edition-unsigned-aligned.apk` | ARMv7, ARM64 and x86_64 devices |
+| `build/Kannova-413-edition-x86-unsigned-aligned.apk` | x86_64 Android emulators only |
 
-Both packages are **unsigned**, with 16 KiB alignment for stored native libraries. The reference unsigned SHA-256 digests from the tested ad-protection build are below. Changing inputs, compression libraries or build tools may change the digests.
+Both outputs are unsigned and aligned. Sign before installing. A successful run prints SHA-256 digests of both local files.
 
-```text
-c1ae5f5d8c5475cfc94c642e302e15f4d2e8b8b7bfd30cc6282367771cfeff99  Kannova-413-edition-unsigned-aligned.apk
-d6ed9256634d112726087fcbea62dbaa148cf12376c587786b4b38ef3a56fd3d  Kannova-413-edition-x86-unsigned-aligned.apk
+## What the build compiles
+
+An older packaging script copied the manifest, compiled resources, browser runtime and library bytecode from build 392. The current build creates each part independently. No Kannova APK, precompiled app DEX, old signature or comparison build is an input.
+
+1. [Bootstrap](../bootstrap-toolchain.py) retrieves the [SDK and smali tools](../toolchain-lock.json) and [Android platform, D8 and runtime libraries](android-lock.json). The [extension fetcher](../fetch-extensions.py) restores the two signed XPIs from the [extension lock](../extensions-lock.json). Each file must match its recorded SHA-256 digest.
+2. AAPT2 compiles library resources and [app resources](../../android/res/) and links the [manifest](../../android/AndroidManifest.xml) against API 36. The manifest sets minimum API 26 and target API 34. The [stable ID map](../../android/stable-ids.txt) keeps resources consistent with the reconstructed application's R classes.
+3. D8 compiles the locked JARs and AAR class files, including GeckoView, AndroidX, Media3 and Kotlin. Smali assembles [the app](../../smali-39/) into its own DEX. Java files under [helpers](../../helpers/) support maintenance and tests. Rebuild the corresponding smali after changing a helper.
+4. The [packager](package_edition.py) takes native libraries and `omni.ja` directly from Mozilla's pinned GeckoView AAR. It adds the signed XPIs, [listed app assets](../../android/assets.txt) and Java runtime data. Add new app assets to that list explicitly.
+5. The build runs zipalign and [checks](verify_payloads.py) the resulting app ID and version, TV launcher, stable resources, required native libraries and every aligned entry's digest. The emulator build must match the universal package apart from the ARM libraries.
+
+Dependency updates require deliberate lock-file updates. Review resource ID and DEX layout changes before accepting a new library version. The previous APK's file hash will differ because dependency DEX, resource paths and ZIP metadata are regenerated.
+
+## Cache and offline builds
+
+The first run requires HTTPS access to the pinned Google, Maven, Mozilla and Mozilla Add-ons hosts. The default tool cache is `.k39a-tools/`. Change the location with `KANNOVA_TOOLS`. An existing cache is verified again on each run. If a checksum check fails, investigate the named file and fetch a clean copy from its listed source.
+
+```bash
+export KANNOVA_TOOLS="$HOME/.cache/kannova-tools"
+python3 tools/bootstrap-toolchain.py --android "$KANNOVA_TOOLS"
+python3 tools/fetch-extensions.py
+./build.sh
 ```
 
-For a payload audit, supply the path of the exact historical build 411 QA APK as a third argument to the build script. Its SHA-256 is `992317ba7596119ad435761dafef5449ae8262c40d5c7d2abae52f9775999ec4`. The verifier checks the manifest, resources, DEX and changed extension assets, the untouched payloads, and the emulator subset. This APK is only a comparison input.
+To build offline, retain the full tool cache and the two verified XPI files under `assets/upstream-extensions/`. To restore extensions from an external folder, run `python3 tools/fetch-extensions.py --cache /path/to/cache` using the filenames from the lock. Add `--sources` to fetch the inspection archives for the [ad-protection tests](../../AD-PROTECTION.md#running-the-checks). The test archives are excluded from the APK.
 
-## Signing and installation
+## Sign and install
 
-The build does not sign or install anything. Use an isolated emulator for a test signed with your own disposable key. A published update requires the correct Edition signing identity and a new version code. Keep keystores, recovery data and passwords outside source control and supply credentials through secure prompts or a secret manager. Do not pass passwords on the command line.
+Keep keystores and recovery material outside the repository. To update an installed Edition, use its original signing key. For a new release increment `android:versionCode` in the manifest and adjust the output name below. An independently signed build belongs on a clean test device or emulator. Removing a previous installation can erase local data.
 
-An original-package installation is separate. Pair the phone again after moving to the Edition. A different signing key cannot replace a previously installed Edition in place. Uninstalling may erase local data.
+For a local test, create a disposable key once with the JDK. Allow the tools to prompt for passwords. Use a new key path if the file already exists.
+
+```bash
+mkdir -p "$HOME/.local/share/kannova"
+KEY="$HOME/.local/share/kannova/test.p12"
+keytool -genkeypair -keystore "$KEY" -storetype PKCS12 -alias test \
+  -keyalg RSA -keysize 3072 -validity 365 -dname "CN=Kannova Local Test"
+```
+
+From the repository root, sign a copy and check it before installing. Set `KEY` to your existing keystore path if signing with an existing identity. The last two commands require Android platform-tools and a connected test device or emulator.
+
+```bash
+SDK="${KANNOVA_TOOLS:-$PWD/.k39a-tools}/android-15"
+"$SDK/apksigner" sign --ks "$KEY" --out build/Kannova-test.apk \
+  build/Kannova-413-edition-unsigned-aligned.apk
+"$SDK/apksigner" verify --verbose build/Kannova-test.apk
+adb install -r build/Kannova-test.apk
+adb shell am start -W -n com.kannova.app.edition/com.kannova.app.MainActivity
+```
+
+Before redistributing a build, review the [upstream revisions](../../upstream-source/SOURCE-MANIFEST.md), [extension notices](../../assets/upstream-extensions/NOTICE.md) and the licences of the runtime dependencies.

@@ -6,7 +6,7 @@ Kannova opens a website in a full-screen GeckoView browser on an Android TV, tab
 
 [Getting started](#getting-started) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> This repository contains the build 413 source with the ad-protection changes. It does not distribute an APK. Rebuilding requires the [pinned build 392 template](tools/edition/BUILD-EDITION.md#inputs). The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> Build 413 includes the ad-protection changes. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
 
@@ -101,18 +101,17 @@ Use the same extension manager to install **SponsorBlock** and choose segment ca
 
 ## Build and test
 
-This is a **reconstructed Android source tree**. [smali-39](smali-39/) provides the application DEX source. [helpers](helpers/) contains Java implementations and integration tools. Editing a Java helper alone does not update the assembled DEX. [assets](assets/) contains the browser bridge, filter data, themes and media support.
-
-Read the [build guide](tools/edition/BUILD-EDITION.md) for prerequisites, the required template checksum, offline options and signing. On Linux x86_64 with the required template available, run these commands from the repository root.
+From Linux x86_64 or Ubuntu on WSL2, use Git, Bash, OpenJDK 21, Python 3.11+ and unzip. The first build downloads the pinned Android SDK, browser engine, libraries and signed extensions. No Android Studio project, previous APK or private key is needed to compile the app.
 
 ```bash
-python3 tools/bootstrap-toolchain.py .k39a-tools
-export SMALI_CP="$PWD/.k39a-tools/smali/*"
-export ANDROID_BUILD_TOOLS="$PWD/.k39a-tools/android-15"
-bash tools/edition/build_edition.sh /path/to/Kannova-3.9a-update392-universal.apk build
+git clone https://github.com/ozaswei/kannova.git
+cd kannova
+./build.sh
 ```
 
-The script restores the signed extensions from their [pinned download locations](tools/extensions-lock.json) and produces unsigned universal and emulator APKs. Keep your signing key and password outside this repository. An in-place update requires the signing identity of the installed Edition.
+The universal package is `build/Kannova-413-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+
+The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
 
 ### Run the ad-protection checks without an APK
 

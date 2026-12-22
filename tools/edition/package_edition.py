@@ -1,58 +1,159 @@
 #!/usr/bin/env python3
-"""Reconstruct edition build 413 from the pinned original 392 APK and source.
+"""Compile the Edition project using the dependencies restored by build_edition.sh."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-No dependence on an intermediate installed APK. The original 392-to-411
-manifest fixer is reused in memory, then the 413 app identity changes only
-the qualified manifest and resource package fields. Reassemble app DEX from
-source with the new scheme. Preserve protected DEX, Gecko, all assets and
-resource values. No signing keys or test CA files are used.
-"""
-from __future__ import annotations
-import argparse, hashlib, pathlib, sys, zipfile
-HERE=pathlib.Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent))
-import package_update as baseline
-from patch_edition_manifest import patch as edition_manifest
-from patch_edition_resources import patch as edition_resources
-ABIS={'arm64-v8a','armeabi-v7a','x86_64'}
-def digest(data):return hashlib.sha256(data).hexdigest()
-def build(base,dex,assets,output,x86):
-    assert baseline.file_hash(base)==baseline.BASE_SHA,'wrong pinned signed build 392 template'
-    assert baseline.VERSION_CODE==411 and baseline.VERSION_NAME=='4.0'
-    new=dex.read_bytes(); assert new.startswith(b'dex\n')
-    assert b'kannova-edition://pair#' in new and b'kannova://pair#' not in new
-    changed=[];removed=[]
-    provided={'assets/'+p.relative_to(assets).as_posix():p for p in assets.rglob('*') if p.is_file()}
-    assert all(n.startswith('assets/') and '..' not in pathlib.Path(n).parts for n in provided)
-    with zipfile.ZipFile(base) as src,zipfile.ZipFile(output,'w',allowZip64=False,compression=zipfile.ZIP_DEFLATED,compresslevel=6) as out:
-        assert len(src.namelist())==len(set(src.namelist()))
-        for original in src.infolist():
-            name=original.filename
-            if baseline.is_legacy_signature(name):continue
-            if x86 and name.startswith('lib/') and name.split('/')[1] != 'x86_64':
-                removed.append(name);continue
-            old=src.read(name);payload=old
-            if name==baseline.APP_DEX:payload=new
-            elif name==baseline.MANIFEST:
-                mid=baseline.patch_manifest(old)
-                assert digest(mid)=='b7b06dc35308940260ee9ec7b53709c1de208752db472f1af90a714d4bbf2c8d','intermediate manifest mismatch vs verified build 411'
-                payload=edition_manifest(mid)
-            elif name=='resources.arsc':payload=edition_resources(old)
-            elif name in provided:payload=provided[name].read_bytes()
-            if payload!=old:changed.append(name)
-            out.writestr(baseline.aligned_info(out,original),payload)
-        for name in sorted(set(provided)-set(src.namelist())):
-            info=zipfile.ZipInfo(name);info.compress_type=zipfile.ZIP_DEFLATED
-            out.writestr(info,provided[name].read_bytes());changed.append(name)
-        assert all(n in changed for n in (baseline.APP_DEX,baseline.MANIFEST,'resources.arsc'))
-        assert (len(removed)==30 if x86 else not removed),removed
-        actual_abis={n.split('/')[1] for n in out.namelist() if n.startswith('lib/')}
-        assert actual_abis==({'x86_64'} if x86 else ABIS),actual_abis
-    print('Expected build 392 -> 413 patched/added payloads:',', '.join(changed))
-    print('ABI qualification:',sorted(actual_abis))
-    print('Unsigned APK:',output,output.stat().st_size,'bytes')
-if __name__=='__main__':
-    p=argparse.ArgumentParser()
-    for arg in ('base','app-dex','assets','output'):p.add_argument('--'+arg,type=pathlib.Path,required=True)
-    p.add_argument('--x86',action='store_true')
-    a=p.parse_args();build(a.base,a.app_dex,a.assets,a.output,a.x86)
+from verify_payloads import verify
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+ANDROID = ROOT / "android"
+MANIFEST = ANDROID / "AndroidManifest.xml"
+RUNTIME = json.loads((HERE / "android-lock.json").read_text())
+EXTENSIONS = {name: data for name, data in json.loads((ROOT / "tools/extensions-lock.json").read_text()).items()
+              if name.endswith(".xpi")}
+ABIS = ("armeabi-v7a", "arm64-v8a", "x86_64")
+NS = "{http://schemas.android.com/apk/res/android}"
+
+
+def run(*args):
+    subprocess.run(args, check=True)
+
+
+def compile_android(tools, work, minimum):
+    """Compile dependency bytecode and all Android resources with the SDK."""
+    runtime = tools / "runtime"
+    platform = tools / "android-36/android.jar"
+    aapt = tools / "android-15/aapt2"
+    jars = []
+    overlays = []
+    for name in sorted(RUNTIME):
+        src = runtime / name
+        if name in ("r8.jar", "android36.zip"):
+            continue
+        if src.suffix == ".jar":
+            jars.append(src)
+            continue
+        if src.suffix != ".aar":
+            raise ValueError(f"Unknown runtime input {name}")
+        with ZipFile(src) as archive:
+            dest = work / name
+            dest.mkdir()
+            if any(k.startswith("libs/") and k.endswith(".jar") for k in archive.namelist()):
+                raise ValueError(f"Unexpected nested library in {name}")
+            if "classes.jar" in archive.namelist():
+                jars.append(Path(archive.extract("classes.jar", dest)))
+            res = [k for k in archive.namelist() if k.startswith("res/") and not k.endswith("/")]
+            if res:
+                archive.extractall(dest, res)
+                run(aapt, "compile", "--dir", dest / "res", "-o", dest / "res.zip")
+                overlays.extend(["-R", dest / "res.zip"])
+
+    run(aapt, "compile", "--dir", ANDROID / "res", "-o", work / "app.zip")
+    run(aapt, "link", "--auto-add-overlay", "--stable-ids", ANDROID / "stable-ids.txt",
+        "-I", platform, "--manifest", MANIFEST, "-o", work / "resources.zip",
+        *overlays, "-R", work / "app.zip")
+
+    dex = work / "dex"
+    dex.mkdir()
+    print(f"Compiling {len(jars)} runtime libraries with D8")
+    run("java", "-Xmx1700m", "-XX:ActiveProcessorCount=4", "-cp", runtime / "r8.jar",
+        "com.android.tools.r8.D8", "--release", "--min-api", minimum,
+        "--lib", platform, "--output", dex, *jars)
+    if sorted(p.name for p in dex.iterdir()) != ["classes.dex", "classes2.dex"]:
+        raise ValueError("Unexpected runtime DEX layout. Check the Android dependency lock.")
+    print("Assembling Kannova code")
+    smali = json.loads((ROOT / "tools/toolchain-lock.json").read_text())
+    cp = ":".join(str(tools / p) for p in sorted(smali) if p.startswith("smali/") and p.endswith(".jar"))
+    run("java", "-cp", cp, "com.android.tools.smali.smali.Main", "assemble",
+        "-a", minimum, ROOT / "smali-39", "-o", dex / "classes3.dex")
+    return jars
+
+
+def write_apk(path, tools, work, jars, abis):
+    hashes = {}
+
+    def put(name, data, compression=ZIP_DEFLATED):
+        if name in hashes or name.startswith("/") or ".." in Path(name).parts:
+            raise ValueError(f"Invalid or repeated ZIP entry {name}")
+        hashes[name] = hashlib.sha256(data).hexdigest()
+        if name in EXTENSIONS and hashes[name] != EXTENSIONS[name]["sha256"]:
+            raise ValueError(f"Extension does not match the lock file: {name}")
+        # Fixed times keep local filesystem timestamps out of build products.
+        out.writestr(ZipInfo(name, (1981, 1, 1, 0, 0, 0)), data, compress_type=compression,
+                     compresslevel=6 if compression == ZIP_DEFLATED else None)
+
+    with ZipFile(path, "w") as out:
+        with ZipFile(work / "resources.zip") as res:
+            for item in res.infolist():
+                put(item.filename, res.read(item), item.compress_type)
+        for dex in sorted((work / "dex").glob("*.dex")):
+            put(dex.name, dex.read_bytes())
+        # An explicit list prevents local files in the assets directory from leaking.
+        for name in (ANDROID / "assets.txt").read_text().splitlines() + list(EXTENSIONS):
+            asset = ROOT / name
+            if not name.startswith("assets/") or ROOT / "assets" not in asset.resolve().parents:
+                raise ValueError(f"Unsafe asset path {name}")
+            put(name, asset.read_bytes())
+        with ZipFile(tools / "runtime/geckoview.aar") as gecko:
+            put("assets/omni.ja", gecko.read("assets/omni.ja"))
+            for name in sorted(gecko.namelist()):
+                if name.endswith(".so") and name.startswith(tuple(f"jni/{abi}/" for abi in abis)):
+                    put("lib/" + name[4:], gecko.read(name))
+        # Keep runtime service descriptors and data, excluding jar signing metadata.
+        for jar in jars:
+            with ZipFile(jar) as lib:
+                for name in sorted(lib.namelist()):
+                    if name.endswith("/") or name.startswith("META-INF/maven/"):
+                        continue
+                    if name.endswith((".kotlin_builtins", ".properties", ".version", ".bin",
+                                      "LICENSE.txt")) or name.startswith("META-INF/services/"):
+                        put(name, lib.read(name))
+    return hashes
+
+
+def package(tools, work, jars, manifest):
+    version = manifest.get(NS + "versionCode")
+    align = tools / "android-15/zipalign"
+    outputs = []
+    universal = None
+    for suffix, abis in [("", ABIS), ("-x86", ("x86_64",))]:
+        path = work / f"Kannova-{version}-edition{suffix}-unsigned-aligned.apk"
+        raw = work / "unsigned.apk"
+        print("Packaging", path.name)
+        entries = write_apk(raw, tools, work, jars, abis)
+        run(align, "-f", "-P", "16", "4", raw, path)
+        run(align, "-c", "-P", "16", "4", path)
+        raw.unlink()
+        verify(tools, path, entries, abis, manifest, ANDROID, universal)
+        if universal is None:
+            universal = entries
+        outputs.append(path)
+    return outputs
+
+
+def main(tools, output):
+    manifest = ET.parse(MANIFEST).getroot()
+    minimum = manifest.find("uses-sdk").attrib[NS + "minSdkVersion"]
+    output.mkdir(parents=True, exist_ok=True)
+    if not output.is_dir():
+        raise ValueError("Output must be a directory")
+    with tempfile.TemporaryDirectory(dir=output, prefix=".edition-") as tmp:
+        work = Path(tmp)
+        jars = compile_android(tools, work, minimum)
+        for path in package(tools, work, jars, manifest):
+            with path.open("rb") as stream:
+                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+            target = path.replace(output / path.name)
+            print(digest, target)
+
+
+if __name__ == "__main__":
+    main(*(Path(arg).resolve() for arg in sys.argv[1:]))

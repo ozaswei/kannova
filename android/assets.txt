@@ -1,0 +1,17 @@
+assets/darkreader-license.txt
+assets/darkreader.js
+assets/easylist-license.html
+assets/easylist.txt
+assets/easyprivacy.txt
+assets/kannova-extension/background.js
+assets/kannova-extension/bridge.js
+assets/kannova-extension/cosmetic.js
+assets/kannova-extension/extra-network-rules.json
+assets/kannova-extension/manifest.json
+assets/kannova-extension/network-rules.json
+assets/kannova-extension/popup-hosts.txt
+assets/kannova-extension/sponsor.js
+assets/kannova-extension/voice-source.js
+assets/kannova-theme.js
+assets/upstream-extensions/NOTICE.md
+assets/zxing-license.txt

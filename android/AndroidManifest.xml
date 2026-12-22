@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="413" android:versionName="4.0" package="com.kannova.app.edition">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-feature android:name="android.hardware.audio.low_latency" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <data android:mimeType="*/*" />
+        </intent>
+    </queries>
+    <permission android:name="com.kannova.app.edition.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature" />
+    <uses-permission android:name="com.kannova.app.edition.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:theme="@style/KannovaTheme" android:label="Kannova 4.0 Edition" android:icon="@drawable/icon" android:allowBackup="false" android:hardwareAccelerated="true" android:banner="@drawable/banner" android:extractNativeLibs="true" android:usesCleartextTraffic="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:zygotePreloadName="org.mozilla.gecko.process.ZygotePreload">
+        <activity android:name="com.kannova.app.MainActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density" android:windowSoftInputMode="adjustResize" android:resizeableActivity="true" android:supportsPictureInPicture="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kannova-edition" android:host="open" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="kannova-edition" android:host="pair" />
+            </intent-filter>
+        </activity>
+        <activity android:name="com.kannova.app.PrivateActivity" android:exported="false" android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density" android:resizeableActivity="true" />
+        <!-- GeckoView child services and Android library components for the pinned dependencies. -->
+        <service android:name="org.mozilla.gecko.crashhelper.CrashHelper" android:enabled="true" android:exported="false" android:process=":crashhelper_disable_art_image_" android:stopWithTask="true" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.media.MediaManager" android:enabled="true" android:exported="false" android:process=":media" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$gmplugin" android:enabled="true" android:exported="false" android:process=":gmplugin_disable_art_image_" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedGmplugin" android:enabled="true" android:exported="false" android:process=":isolatedGmplugin_disable_art_image_" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$gpu" android:enabled="true" android:exported="false" android:process=":gpu_disable_art_image_" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$rdd" android:enabled="true" android:exported="false" android:process=":rdd_disable_art_image_" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$utility" android:enabled="true" android:exported="false" android:process=":utility_disable_art_image_" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$ipdlunittest" android:enabled="true" android:exported="false" android:process=":ipdlunittest_disable_art_image_" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab0" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_0" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab0" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_0" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab1" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_1" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab1" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_1" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab2" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_2" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab2" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_2" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab3" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_3" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab3" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_3" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab4" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_4" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab4" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_4" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab5" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_5" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab5" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_5" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab6" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_6" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab6" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_6" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab7" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_7" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab7" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_7" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab8" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_8" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab8" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_8" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab9" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_9" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab9" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_9" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab10" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_10" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab10" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_10" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab11" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_11" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab11" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_11" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab12" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_12" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab12" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_12" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab13" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_13" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab13" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_13" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab14" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_14" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab14" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_14" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab15" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_15" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab15" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_15" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab16" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_16" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab16" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_16" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab17" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_17" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab17" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_17" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab18" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_18" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab18" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_18" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab19" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_19" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab19" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_19" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab20" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_20" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab20" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_20" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab21" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_21" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab21" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_21" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab22" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_22" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab22" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_22" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab23" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_23" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab23" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_23" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab24" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_24" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab24" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_24" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab25" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_25" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab25" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_25" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab26" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_26" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab26" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_26" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab27" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_27" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab27" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_27" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab28" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_28" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab28" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_28" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab29" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_29" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab29" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_29" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab30" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_30" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab30" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_30" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab31" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_31" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab31" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_31" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab32" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_32" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab32" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_32" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab33" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_33" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab33" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_33" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab34" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_34" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab34" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_34" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab35" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_35" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab35" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_35" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab36" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_36" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab36" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_36" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab37" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_37" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab37" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_37" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab38" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_38" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab38" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_38" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$tab39" android:enabled="true" android:exported="false" android:process=":sandboxed_tab_disable_art_image_39" android:isolatedProcess="false" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$isolatedTab39" android:enabled="true" android:exported="false" android:process=":isolatedTab_disable_art_image_39" android:isolatedProcess="true" />
+        <service android:name="org.mozilla.gecko.process.GeckoChildProcessServices$zygoteTab" android:enabled="true" android:exported="false" android:process=":zygoteTab_disable_art_image_" android:isolatedProcess="true" android:useAppZygote="true" />
+        <provider android:name="org.mozilla.gecko.GeckoClipboardContentProvider" android:exported="false" android:authorities="com.kannova.app.edition.clipboard" android:grantUriPermissions="true" />
+        <activity android:theme="@android:style/Theme.Translucent.NoTitleBar" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:exported="false" />
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version" />
+        <provider android:name="androidx.startup.InitializationProvider" android:exported="false" android:authorities="com.kannova.app.edition.androidx-startup">
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup" />
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup" />
+        </provider>
+        <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP" android:enabled="true" android:exported="true" android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+            </intent-filter>
+        </receiver>
+        <service android:name="com.kannova.app.AirRemoteService" android:exported="false" android:stopWithTask="true" android:foregroundServiceType="connectedDevice" />
+    </application>
+</manifest>

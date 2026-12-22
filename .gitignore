@@ -46,6 +46,7 @@ tmp/
 *.dex
 *.class
 *.jar
+*.aar
 *.so
 *.zip
 *.xpi

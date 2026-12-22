@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="KannovaBlack" parent="@style/KannovaTheme">
+        <item name="android:colorBackground">#ff000000</item>
+        <item name="android:windowBackground">#ff000000</item>
+    </style>
+    <style name="KannovaGold" parent="@style/KannovaTheme">
+        <item name="android:colorBackground">#ff1c1914</item>
+        <item name="android:windowBackground">#ff1c1914</item>
+        <item name="android:colorAccent">#ffd4b77e</item>
+    </style>
+    <style name="KannovaGreen" parent="@style/KannovaTheme">
+        <item name="android:colorBackground">#ff141d18</item>
+        <item name="android:windowBackground">#ff141d18</item>
+        <item name="android:colorAccent">#ffb9d4c0</item>
+    </style>
+    <style name="KannovaMidnight" parent="@style/KannovaTheme">
+        <item name="android:colorBackground">#ff151719</item>
+        <item name="android:windowBackground">#ff151719</item>
+        <item name="android:colorAccent">#ffa6c8ff</item>
+    </style>
+    <style name="KannovaRed" parent="@style/KannovaTheme">
+        <item name="android:colorBackground">#ff201517</item>
+        <item name="android:windowBackground">#ff201517</item>
+        <item name="android:colorAccent">#ffe5b9be</item>
+    </style>
+    <style name="KannovaTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorBackground">#ff17141e</item>
+        <item name="android:windowBackground">#ff17141e</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#ffc9b4ea</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
