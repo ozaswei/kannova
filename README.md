@@ -101,6 +101,12 @@ Use the same extension manager to install **SponsorBlock** and choose segment ca
 
 ## Build and test
 
+### On GitHub
+
+Open [Build Android APK](https://github.com/ozaswei/kannova/actions/workflows/android.yml), choose **Run workflow**, select `main` and confirm. When the run finishes, open its summary and download the **Kannova-unsigned** artifact. Extract it to find the universal APK, the x86_64 emulator APK and `SHA256SUMS`. Both APKs still require [local signing](tools/edition/BUILD-EDITION.md#sign-and-install). The manual workflow uses read-only repository access and needs no signing secrets.
+
+### On your computer
+
 From Linux x86_64 or Ubuntu on WSL2, use Git, Bash, OpenJDK 21, Python 3.11+ and unzip. The first build downloads the pinned Android SDK, browser engine, libraries and signed extensions. No Android Studio project, previous APK or private key is needed to compile the app.
 
 ```bash
