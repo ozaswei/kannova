@@ -25,7 +25,7 @@
 
 .field private dialog:Landroid/app/AlertDialog;
 
-.field private host:Landroid/bluetooth/BluetoothDevice;
+.field host:Landroid/bluetooth/BluetoothDevice;
 
 .field private final main:Landroid/os/Handler;
 
@@ -1237,7 +1237,7 @@
     if-eqz v1, :cond_4b
 
     .line 40
-    const-string v0, "Pair your computer in Android Bluetooth settings first."
+    const-string v0, "Pair your other device in Android Bluetooth settings first."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirHid;->fail(Ljava/lang/String;)V
 
@@ -1336,7 +1336,7 @@
 
     invoke-direct {v1, v3}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "Choose a paired computer"
+    const-string v3, "Choose a paired device"
 
     invoke-virtual {v1, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -1382,7 +1382,7 @@
     .line 35
     :cond_c8
     :goto_c8
-    const-string v0, "Bluetooth unavailable. Enable Bluetooth and pair your computer first."
+    const-string v0, "Bluetooth unavailable. Enable Bluetooth and pair your other device first."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirHid;->fail(Ljava/lang/String;)V
     :try_end_cd

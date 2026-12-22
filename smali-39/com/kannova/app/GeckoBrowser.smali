@@ -2905,11 +2905,17 @@
 .end method
 
 # Scroll top/end in the currently latched accessible scroll container.
-.method panelBoundary(Ljava/lang/String;FF)Z
-    .registers 9
+.method panelBoundary(Ljava/lang/String;FFLjava/lang/String;)Z
+    .registers 10
     :try_start
     new-instance v0, Lorg/json/JSONObject;
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+    new-instance v2, Lorg/json/JSONObject;
+    invoke-direct {v2,p4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+    const-string v1, "page"
+    invoke-virtual {v2,v1}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+    move-result v2
+    invoke-virtual {v0,v1,v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Z)Lorg/json/JSONObject;
     const-string v1, "nav"
     invoke-virtual {v0, v1, p1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
     const-string v1, "x"

@@ -1,6 +1,6 @@
 # Build Kannova 4.0 Edition
 
-The Android package is `com.kannova.app.edition`, version 4.0, build 414. Internal classes use the `com.kannova.app` namespace. One universal APK serves Android TV, tablets and phones running Android 8.0 or newer on the supported ABIs.
+The Android package is `com.kannova.app.edition`, version 4.0a, build 415. Internal classes use the `com.kannova.app` namespace. One universal APK serves Android TV, tablets and phones running Android 8.0 or newer on the supported ABIs.
 
 ## Build a fresh checkout
 
@@ -19,8 +19,8 @@ The script accepts an optional output directory, for example `./build.sh out`. I
 
 | Output in the default build directory | Use |
 | --- | --- |
-| `build/Kannova-414-edition-unsigned-aligned.apk` | ARMv7, ARM64 and x86_64 devices |
-| `build/Kannova-414-edition-x86-unsigned-aligned.apk` | x86_64 Android emulators only |
+| `build/Kannova-415-edition-unsigned-aligned.apk` | ARMv7, ARM64 and x86_64 devices |
+| `build/Kannova-415-edition-x86-unsigned-aligned.apk` | x86_64 Android emulators only |
 
 Both outputs are unsigned and aligned. Sign before installing. A successful run prints SHA-256 digests of both local files.
 
@@ -30,7 +30,7 @@ An older packaging script copied the manifest, compiled resources, browser runti
 
 1. [Bootstrap](../bootstrap-toolchain.py) retrieves the [SDK and smali tools](../toolchain-lock.json) and [Android platform, D8 and runtime libraries](android-lock.json). The [extension fetcher](../fetch-extensions.py) restores the two signed XPIs from the [extension lock](../extensions-lock.json). Each file must match its recorded SHA-256 digest.
 2. AAPT2 compiles library resources and [app resources](../../android/res/) and links the [manifest](../../android/AndroidManifest.xml) against API 36. The manifest sets minimum API 26 and target API 34. The [stable ID map](../../android/stable-ids.txt) keeps resources consistent with the reconstructed application's R classes.
-3. D8 compiles the locked JARs and AAR class files, including GeckoView, AndroidX, Media3 and Kotlin. Smali assembles [the app](../../smali-39/) into its own DEX. ECJ and D8 compile the [updater](../../android/java/com/kannova/app/updates/) to `classes4.dex` from source. Java files under [helpers](../../helpers/) support maintenance and tests. Rebuild the corresponding smali after changing a helper.
+3. D8 compiles the locked JARs and AAR class files, including GeckoView, AndroidX, Media3 and Kotlin. Smali assembles [the app](../../smali-39/) into its own DEX. ECJ and D8 compile the [updater and Android controls](../../android/java/com/kannova/app/) to `classes4.dex` from source. The [compile-only declarations](../../android/compile-only/) describe classes supplied by the smali DEX and are excluded from the package. Java files under [helpers](../../helpers/) support maintenance and tests. Rebuild the corresponding smali after changing a helper.
 4. The [packager](package_edition.py) takes native libraries and `omni.ja` directly from Mozilla's pinned GeckoView AAR. It adds the signed XPIs, [listed app assets](../../android/assets.txt) and Java runtime data. Add new app assets to that list explicitly.
 5. The build runs zipalign and [checks](verify_payloads.py) the resulting app ID and version, TV launcher, stable resources, required native libraries and every aligned entry's digest. The emulator build must match the universal package apart from the ARM libraries.
 
@@ -67,7 +67,7 @@ From the repository root, sign a copy and check it before installing. Set `KEY` 
 ```bash
 SDK="${KANNOVA_TOOLS:-$PWD/.k39a-tools}/android-15"
 "$SDK/apksigner" sign --ks "$KEY" --out build/Kannova-test.apk \
-  build/Kannova-414-edition-unsigned-aligned.apk
+  build/Kannova-415-edition-unsigned-aligned.apk
 "$SDK/apksigner" verify --verbose build/Kannova-test.apk
 adb install -r build/Kannova-test.apk
 adb shell am start -W -n com.kannova.app.edition/com.kannova.app.MainActivity
@@ -81,7 +81,7 @@ The owner controls releases independently of source commits. The public build wo
 
 1. Increment `android:versionCode` in the manifest. Build and test the universal APK. Keep the package name unchanged.
 2. Sign it privately with the same Edition signing key used by installed devices. Use `apksigner verify --verbose --print-certs` to confirm the signer matches the previous release. Keep the keystore, passwords and recovery files outside Git and GitHub.
-3. For build 415, name the signed file exactly `Kannova-415-edition.apk`. Substitute the actual decimal version code for later builds. Upload the APK as an asset to a draft **GitHub Release** in `ozaswei/kannova`. Choose a simple tag such as `v4.0-415`. Add brief plain-text release notes. Publishing this release makes the APK public.
+3. For build 416, name the signed file exactly `Kannova-416-edition.apk`. Substitute the actual decimal version code for later builds. Upload the APK as an asset to a draft **GitHub Release** in `ozaswei/kannova`. Choose a simple tag such as `v4.0a-416`. Add brief plain-text release notes. Publishing this release makes the APK public.
 4. Publish as the latest stable release only when distribution is authorized. Drafts, prereleases, action ZIP files and unsigned or architecture-specific filenames are ignored. Keep a valid universal APK on the latest stable release. The checker uses `/repos/ozaswei/kannova/releases/latest` and does not search older releases.
 
 The client sends an unauthenticated HTTPS request to GitHub. It accepts only repository asset links and HTTPS redirects to approved GitHub hosts, caps downloads at 768 MiB and uses private cache storage. It compares the installed and incoming certificates and asks Android’s package installer to handle the final installation. On a metered connection, the user can still choose a manual update. A third-party build signed with a different key will reject official updates.

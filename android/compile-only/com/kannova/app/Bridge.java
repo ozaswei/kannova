@@ -1,0 +1,74 @@
+// Compile-time declarations of the classes owned by classes3.dex. Never packaged.
+package com.kannova.app;
+import android.app.*;
+import android.widget.*;
+abstract class MainActivity extends Activity {
+    interface Choice { void pick(int index); }
+    boolean tv;
+    AirHid hid;
+    AirControl air;
+    ControlCenter activeControls;
+    abstract void routeDisplay415(int action);
+    abstract void privacyAdvanced();
+    abstract void diagnostic();
+    abstract void videoMenu();
+    abstract void guide(int page);
+    abstract void finishGuide();
+    abstract void put(String key,boolean value);
+    abstract void toast(String text);
+}
+class ControlCenter {
+    MainActivity a;
+    int fg;
+    String kind;
+    LinearLayout content;
+    ControlCenter(MainActivity owner) {}
+    native void route415(int index);
+    native void section(String title);
+    native void brightnessControls();
+    native void closeAll();
+    native void goBack();
+    native boolean start(String title,String subtitle);
+    native TextView text(String label,int size,int color,boolean bold);
+    native void grid(String[] labels,String[] hints,String[] icons,MainActivity.Choice action);
+}
+class Upstream399 { static native void show(MainActivity owner); }
+class VoicePeer399 {
+    static VoicePeer399 active;
+    AirControl control;
+    boolean streaming, muted415, tv;
+    static native boolean availableTV(MainActivity owner);
+    static native void chooseTV(MainActivity owner);
+    static native void choosePhone(AirPanel panel);
+}
+class VoiceCompanion399 { static native boolean eligible(AirPanel p); }
+class AirMotion {
+    native boolean enabled();
+    native boolean available();
+    native boolean enable();
+    native void disable();
+    native void recenter();
+    native void calibrate();
+}
+class AirControl {
+    AirPanel panel;
+    AirMotion motion;
+    boolean connected;
+    native boolean hid();
+    native void toggleMotion();
+    native void sendBoundary415(String op);
+    native void op(String op);
+}
+class AirPanel {
+    MainActivity a;
+    AirControl c;
+    TextView mic415, motion;
+    boolean aiming415;
+    native TextView button415(String title,boolean style,Runnable action);
+    native void cell415(LinearLayout row,android.view.View view,float weight);
+    native boolean visible();
+    native void motionChanged();
+    native void trustAction(String name,boolean selected,Runnable action);
+}
+class LegacyDialogs { static native void showLocal(Dialog dialog); }
+class AirHid { android.bluetooth.BluetoothDevice host; }

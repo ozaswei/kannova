@@ -214,8 +214,34 @@
         return tv && desktop && /^(?:(?:www|ptb|canary)\.)?discord\.com$/.test(location.hostname)
             && /^\/(?:channels|app)(?:\/|$)/.test(location.pathname);
     }
+    // Measure the natural desktop layout only at lifecycle/resize boundaries.
+    // Ignore horizontal scrollers and oversized off-canvas drawers. Never fight
+    // pinch zoom, manual page size, mobile layout, or a site's own CSS zoom.
+    let measuredFit = 100, fitDirty = true;
+    function handheldFit() {
+        if (!document.body || !document.documentElement) return 100;
+        if (!fitDirty) return measuredFit;
+        fitDirty = false;
+        const root = document.documentElement;
+        if (restoreZoom) { restoreZoom(); restoreZoom = null; effective = 100; }
+        const natural = parseFloat(getComputedStyle(root).zoom);
+        if (natural && natural !== 1) return measuredFit = 100;
+        const width = root.clientWidth || innerWidth;
+        let needed = Math.max(root.scrollWidth, document.body.scrollWidth);
+        // A fixed header can be wider even when the document clips overflow.
+        const header = document.querySelector('header,[role=banner],#header');
+        if (header && header.clientWidth && header.clientWidth >= width*.66 &&
+            !/^(scroll|auto|overlay)$/.test(getComputedStyle(header).overflowX)) {
+            const rect=header.getBoundingClientRect();
+            if (rect.left>=-1 && rect.left<width*.25 && rect.height>0 && rect.height<innerHeight*.55)
+                needed=Math.max(needed,header.scrollWidth+rect.left);
+        }
+        return measuredFit = width>0 && needed>width+3 && needed<=width*1.45
+            ? clamp(Math.floor(width*100/needed),70,100) : 100;
+    }
     function autoFit() {
-        if (!tv || !desktop || innerWidth <= 0) return 100;
+        if (!desktop || innerWidth <= 0) return 100;
+        if (!tv) return handheldFit();
         // Gecko's runtime density override has already been applied. Never
         // divide by pixel ratio again or represent a 4K panel as a 4K DOM.
         if (!desktopChat()) return clamp(Math.round(innerWidth / 12.8),75,100);
@@ -259,24 +285,27 @@
     function scale() {
         const root = document.documentElement;
         if (!root) return;
+        const previous = effective;
         const pct = document.fullscreenElement || challenge() ? 100 : zoom || autoFit();
         if (effective !== pct) {
             restoreMediaFit(); unfit();
             if (restoreZoom) restoreZoom();
             restoreZoom = pct === 100 ? null : override(root,"zoom",String(pct / 100));
             effective = pct;
-            post({scalePct:effective,url:location.href});
         }
+        if(previous!==effective)post({scalePct:effective,url:location.href});
         fitWorkspace();
     }
     function resize() {
-        if (tv && (!zoom || desktopChat()) && !resizeFrame) resizeFrame = requestAnimationFrame(() => {
+        fitDirty = true;
+        if ((!zoom || desktopChat()) && !resizeFrame) resizeFrame = requestAnimationFrame(() => {
             resizeFrame = 0;
             scale();
         });
     }
     let acknowledgedURL;
     function configure(config) {
+        if (zoom!==config.zoom || tv!==config.tv || desktop!==config.desktop) fitDirty=true;
         if (typeof config.tv === "boolean") tv = config.tv;
         if (typeof config.desktop === "boolean") desktop = config.desktop;
         if (config.zoom === 0 || (Number.isFinite(config.zoom) && config.zoom >= 50 && config.zoom <= 200))
@@ -424,11 +453,11 @@
         }
         return {hit,localScope,opaqueFrame};
     }
-    function chainTarget(el,scope,axis,sign) {
+    function chainTarget(el,scope,axis,sign,anchor) {
         let first=null;
         for(let n=el,depth=0;n&&depth++<80&&scopeContains(scope,n);n=containingAncestor(n)) {
             if(scrollable(n,axis)) {
-                if(!first)first=n;
+                if(!first){first=n;if(anchor)anchor.panel=n;}
                 if(canMove(n,sign,axis))return n;
                 const b=styleOf(n)[axis==="x"?"overscrollBehaviorX":"overscrollBehaviorY"];
                 if(b==="contain"||b==="none")return n; // stop chaining at modal or isolated carousel
@@ -437,7 +466,7 @@
         }
         return first;
     }
-    function target(scope,base,x,y,axis="y",sign=1) {
+    function target(scope,base,x,y,axis="y",sign=1,anchor) {
         const pointed=(x,y)=>childHit(document,x*innerWidth,y*innerHeight);
         if(Number.isFinite(x)&&Number.isFinite(y)) {
             const {hit,localScope,opaqueFrame}=pointed(clamp(x,.001,.999),clamp(y,.001,.999));
@@ -446,7 +475,7 @@
                 const limit=localScope.nodeType===9?scope:localScope;
                 // Actual hit testing always wins, never guess another panel
                 // when the cursor is over a short/non-scrollable section.
-                return chainTarget(hit,limit,axis,sign);
+                return chainTarget(hit,limit,axis,sign,anchor);
             }
             // Pointer outside a blocking modal: target modal itself where
             // possible, not a sibling page or an unrelated background list.
@@ -470,7 +499,29 @@
     // One RAF loop for both axes. Coalescing, bounded pending movement, and
     // reduced-motion compliance keep motion responsive without idle polling.
     let motions=new Map(), frame=0;
+    // A continuous gesture keeps its starting pane even when the content
+    // under the cursor moves. Input packets drive expiry. No idle polling.
+    const held = {x:null,y:null};
+    function releaseScroll() { held.x=held.y=null; }
+    function pointerTarget(scope,base,msg,axis,amount,now) {
+        const old=held[axis], sign=Math.sign(amount);
+        const reuse=old && old.scope===scope && now-old.at<480 &&
+            Math.hypot((msg.x-old.x)*innerWidth,(msg.y-old.y)*innerHeight)<18 &&
+            old.panel.isConnected && scopeContains(scope,old.panel) &&
+            scrollable(old.panel,axis) &&
+            old.panel.ownerDocument===document;
+        // Remember the deepest scrolling ancestor, even if an edge sends this
+        // packet to its parent. Re-evaluate overscroll containment on reversal.
+        // Child frames may navigate independently, so hit-test those anew.
+        const anchor={};
+        const panel=reuse ? (canMove(old.panel,sign,axis) ? old.panel :
+            chainTarget(old.panel,scope,axis,sign)) : target(scope,base,msg.x,msg.y,axis,sign,anchor);
+        held[axis]=panel ? {panel:reuse?old.panel:(anchor.panel||panel),scope,at:now,
+            x:reuse?old.x:msg.x,y:reuse?old.y:msg.y} : null;
+        return panel;
+    }
     function stop() {
+        releaseScroll();
         if(frame)cancelAnimationFrame(frame);
         frame=0;motions.clear();
     }
@@ -619,7 +670,8 @@
             const latched=scrollLatch;
             const samePoint=latched&&Number.isFinite(msg.x)&&Number.isFinite(msg.y)&&
                 Math.abs(msg.x-latched.x)<.002&&Math.abs(msg.y-latched.y)<.002;
-            const panel=samePoint&&now-latched.at<12000&&latched.scope===scope&&
+            const root=scope===document && msg.page===true && scrollable(document.scrollingElement,"y");
+            const panel=root ? document.scrollingElement : samePoint&&now-latched.at<12000&&latched.scope===scope&&
                 latched.panel?.isConnected&&scopeContains(scope,latched.panel)&&scrollable(latched.panel,"y")
                 ?latched.panel:target(scope,base,msg.x,msg.y,"y",sign);
             if(!panel)return false;
@@ -641,7 +693,9 @@
                 // scope changes, re-evaluating chaining at its boundaries.
                 const reuse=focused&&remembered&&remembered.isConnected&&scopeContains(scope,remembered);
                 const panel=reuse?chainTarget(remembered,scope,axis,Math.sign(amount)):
-                    target(scope,base,msg.x,msg.y,axis,Math.sign(amount));
+                    focused ? target(scope,base,msg.x,msg.y,axis,Math.sign(amount)) :
+                    pointerTarget(scope,base,msg,axis,amount,now);
+                if(focused)held[axis]=null;
                 recentPanels[axis]=panel;
                 if(axis==="y"){
                     lastPanel=panel===document.scrollingElement?null:panel;
@@ -652,7 +706,7 @@
             clear();
             return handled;
         }
-        lastPanel=recentPanels.x=recentPanels.y=null;
+        releaseScroll(); lastPanel=recentPanels.x=recentPanels.y=null;
         if (editable(document.activeElement)) return false;
         if (dir==="ok") {
             stop();
@@ -918,7 +972,7 @@
 
     document.addEventListener("focusin",() => {
         if (editorSnapshot && editorSnapshot.el!==document.activeElement) forgetEditor();
-        scrollLatch=null; lastPanel=recentPanels.x=recentPanels.y=null; reportEditor();
+        releaseScroll(); scrollLatch=null; lastPanel=recentPanels.x=recentPanels.y=null; reportEditor();
     },true);
     document.addEventListener("focusout",() => queueMicrotask(() => {
         if (editorSnapshot && editorSnapshot.el!==document.activeElement) forgetEditor();
@@ -945,6 +999,8 @@
     window.addEventListener("hashchange",changed);
     window.addEventListener("popstate",changed);
     window.navigation?.addEventListener("currententrychange",changed);
-    document.addEventListener("DOMContentLoaded",ready,{once:true});
+    document.addEventListener("DOMContentLoaded",()=>{fitDirty=true;ready();},{once:true});
+    window.addEventListener("load",resize,{once:true});
+    document.fonts?.addEventListener?.("loadingdone",resize,{once:true});
     connect();
 })();

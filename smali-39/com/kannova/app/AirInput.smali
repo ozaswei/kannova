@@ -2783,7 +2783,9 @@
     div-float/2addr v5, v6
 
     .line 270
-    invoke-virtual {v3, v2, v4, v5}, Lcom/kannova/app/GeckoBrowser;->panelBoundary(Ljava/lang/String;FF)Z
+    # Optional scope bit. Receivers still accept older pane commands.
+    move-object/from16 v6, p1
+    invoke-virtual {v3,v2,v4,v5,v6}, Lcom/kannova/app/GeckoBrowser;->panelBoundary(Ljava/lang/String;FFLjava/lang/String;)Z
 
     goto :goto_38d
 

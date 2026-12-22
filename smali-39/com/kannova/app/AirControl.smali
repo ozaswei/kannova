@@ -48,7 +48,7 @@
 
 .field moving:Z
 
-.field private final panel:Lcom/kannova/app/AirPanel;
+.field final panel:Lcom/kannova/app/AirPanel;
 
 .field private paused:Z
 
@@ -1984,4 +1984,19 @@
     :no
     const/4 v0,0x0
     return v0
+.end method
+
+.method sendBoundary415(Ljava/lang/String;)V
+    .registers 3
+    const-string v0, "top"
+    invoke-virtual {v0,p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :end415
+    const-string v0, "{\"op\":\"top\",\"page\":true}"
+    goto :send415
+    :end415
+    const-string v0, "{\"op\":\"bottom\",\"page\":true}"
+    :send415
+    invoke-direct {p0,v0}, Lcom/kannova/app/AirControl;->send(Ljava/lang/String;)Z
+    return-void
 .end method

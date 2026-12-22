@@ -289,7 +289,8 @@
     iput-object p2, p0, Lcom/kannova/app/AirMotion;->display:Landroid/view/Display;
 
     .line 56
-    const-string p2, "air_motion"
+    invoke-static {p1}, Lcom/kannova/app/Remote415;->calibrationStore(Landroid/app/Activity;)Ljava/lang/String;
+    move-result-object p2
 
     invoke-virtual {p1, p2, v0}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
 

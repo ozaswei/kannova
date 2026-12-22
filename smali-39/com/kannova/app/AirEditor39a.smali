@@ -494,7 +494,7 @@
     .line 74
     :cond_4d
     :goto_4d
-    const-string v0, "Select a field on the TV and connect using Wi-Fi. You can still send a URL."
+    const-string v0, "Select a field on the receiver and connect using Wi-Fi. You can still send a URL."
 
     invoke-static {p1, v0}, Lcom/kannova/app/AirEditor39a;->error(Landroid/widget/EditText;Ljava/lang/String;)V
 

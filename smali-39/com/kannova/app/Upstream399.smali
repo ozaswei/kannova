@@ -613,7 +613,7 @@
     .registers 4
 
     .line 223
-    const-string v0, "Original extensions"
+    const-string v0, "Extensions"
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
@@ -712,7 +712,7 @@
     move-result-object v0
 
     .line 317
-    const-string v1, "Install the original Mozilla-signed release. Review the following real Gecko permission dialog. No private browsing or optional telemetry permission is granted by this app."
+    const-string v1, "Review the browser permissions on the next screen. This Mozilla-signed extension is optional. Kannova does not grant private browsing or optional telemetry access."
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -2261,9 +2261,9 @@
     iput-boolean v1, v0, Lcom/kannova/app/ControlCenter;->replace:Z
 
     .line 247
-    const-string v1, "Original extensions"
+    const-string v1, "Extensions"
 
-    const-string v2, "Genuine signed packages \u2022 optional"
+    const-string v2, "uBlock Origin & SponsorBlock"
 
     invoke-virtual {v0, v1, v2}, Lcom/kannova/app/ControlCenter;->start(Ljava/lang/String;Ljava/lang/String;)Z
 
@@ -2419,7 +2419,7 @@
 
     new-array v1, v2, [Ljava/lang/String;
 
-    const-string v2, "Refresh inventory"
+    const-string v2, "Refresh status"
 
     aput-object v2, v1, v4
 
@@ -2525,12 +2525,12 @@
 
     if-eqz v8, :cond_11a
 
-    const-string v8, "Enabled; engine reported ready (not a functional test)"
+    const-string v8, "Enabled • browser ready"
 
     goto :goto_11c
 
     :cond_11a
-    const-string v8, "Enabled; startup event not observed"
+    const-string v8, "Enabled • waiting for browser"
 
     .line 259
     :goto_11c
@@ -2546,7 +2546,7 @@
     goto :goto_126
 
     :cond_124
-    const-string v8, "Checking inventory; changes locked"
+    const-string v8, "Checking installed extensions…"
 
     :goto_126
     iget v10, v0, Lcom/kannova/app/ControlCenter;->fg:I
@@ -2623,12 +2623,16 @@
 
     if-eqz v2, :cond_16d
 
-    const-string v2, "Retry verified bundled install"
+    const-string v2, "Retry install"
 
     goto :goto_16f
 
     :cond_16d
-    const-string v2, "Install"
+    if-nez v1, :install_sponsor415
+    const-string v2, "Install uBlock Origin"
+    goto :goto_16f
+    :install_sponsor415
+    const-string v2, "Install SponsorBlock"
 
     :goto_16f
     filled-new-array {v2}, [Ljava/lang/String;
@@ -4275,7 +4279,7 @@
     .line 197
     iput-boolean v0, p0, Lcom/kannova/app/Upstream399;->inventoryKnown:Z
 
-    const-string p3, "Inventory checked; installation readiness is separate"
+    const-string p3, "Choose an extension below to install or manage it."
 
     iput-object p3, p0, Lcom/kannova/app/Upstream399;->status:Ljava/lang/String;
 

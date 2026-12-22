@@ -1,10 +1,10 @@
-# Ad protection in Kannova 4.0 Edition
+# Ad protection in Kannova 4.0a Edition
 
 The Android application bundles genuine, signed uBlock Origin and SponsorBlock packages at build time. Users decide whether to install them. The built-in guard handles native windows, redirects and some early requests, including cases that an extension cannot handle on its own.
 
 ## Enable and configure uBlock Origin
 
-In a normal session open Main Control → Privacy → Original extensions → Manage uBlock Origin & SponsorBlock. Under uBlock Origin, choose Install, confirm the named app dialog, review the permissions and choose Allow if acceptable. If the app offers Retry verified bundled install after an authentic failure, use it. An enabled extension is distinct from proof of filtering. Use Settings to check list status, then reload the page. Use only the extension's own settings to change its trusted sites. Avoid giving a webpage notification permission to view a video.
+In a normal session open **Main Control → Extensions**. You can also open **Extensions** during setup or from **Guide & setup**. Choose **Install uBlock Origin**, confirm the named app dialog, review the permissions and choose Allow if acceptable. If the app offers **Retry install** after a failure, use it. An enabled extension is distinct from proof of filtering. Use Settings to check list status, then reload the page. Use only the extension's own settings to change its trusted sites. Avoid giving a webpage notification permission to view a video.
 
 The following two files are optional user settings. They never click ads, verify challenges, or change certificate checks.
 
@@ -13,12 +13,12 @@ The following two files are optional user settings. They never click ads, verify
 
 The parser and switch logic from the genuine XPI accepted these entries. This is a syntax and switch check. The rules were not applied to the unmodified site-test profile. No special permissions or "automatic ad clicking" were enabled.
 
-## Changes in this source
+## Protection changes introduced in build 413
 
 - After a top-level HTTPS navigation, when there is no active configuration yet, the independent filter checks already loaded lists for third-party top-level scripts and immediate child frames. If the request would match Balanced, it can wait up to 650 ms for actual settings. A maximum of 16 pending decisions per tab and 16 tabs is retained. Each affected tab has one timeout. Disabled protection, a closed tab, a navigation change, a mismatched origin, overflow or timeout releases the request unchanged. Ordinary media and login requests do not wait. This does not solve a request arriving before the lists themselves or after the wait expires.
 - When filtering is enabled, refuse external new-window requests from WatchSeries SC, WatchSeries BAR and Miruro before showing the app's confirmation. Maximum uses this rule more widely. On other sites an extra choice can turn off external popups for that session. This may also refuse intended new windows. The observed unsolicited destination jc.oofierkouroi.qpon and its subdomains are checked for cross-host same-tab jumps. User-entered URLs and protected verification flows retain their original handling. No generic ban on the entire .qpon suffix is included.
 - The real uBlock Origin installation, permission prompts and signature checks remain unchanged. The optional **Use uBlock Origin for network lists** button appears in the extension manager only when the signed package is active and Gecko reported readiness. Turning it on stops applying duplicate Kannova network lists when that signal is present. The native popup guard remains active. A private session or inactive extension falls back to the built-in layer at the selected level. The default keeps the existing network fallback because Gecko readiness alone cannot prove that the filter lists are working. Use **Restore Kannova network filtering** or disable the extension and reload to reverse the preference. An exception in one engine does not control the other.
-- PiP, Air Remote, media logic and both upstream XPI files are unchanged. [The patch manifest](ad-checks/changes.tsv) records each changed or added path and both hashes against the original 413 archive. That manifest is a historical record. The current source build replaces the earlier APK comparison script and checks the packaged background.js against the checkout.
+- The build 413 protection changes left PiP, Air Remote, media logic and both upstream XPI files untouched. [The patch manifest](ad-checks/changes.tsv) records each changed or added path and both hashes against the original 413 archive. That manifest is a historical record. The current source build replaces the earlier APK comparison script and checks the packaged background.js against the checkout.
 
 ## What the tests measured
 

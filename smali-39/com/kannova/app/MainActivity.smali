@@ -5292,7 +5292,7 @@
     move-result-object v0
 
     .line 524
-    const-string v5, "Choose Matte Purple, Gold, Red, Green, Midnight, AMOLED or Soft Light. Theme the app and website separately. Rotate the tablet freely."
+    const-string v5, "Open Advanced Display for Fit to screen, desktop layout, brightness and themes. Set the interface color separately. Cursor & input includes screen rotation and floating menu controls."
 
     const-string v6, "Use the website player or Air Remote for playback and fullscreen. Main Control includes picture-in-picture, Download video and Download library for authorized direct media. Some services require a supported browser or sign-in."
 
@@ -5300,9 +5300,9 @@
 
     const-string v2, "Drag the small edge menu to any side. Tap it or hold OK / Back on a TV. Use the menu to open saved sites or change the startup address."
 
-    const-string v3, "On TV, use the arrows to highlight a control and press OK to select. For a pointer, choose Input \u2192 Remote cursor. To use your phone, open Air Remote on both devices, scan the TV code and compare the numbers. Turn motion on when ready."
+    const-string v3, "On TV, use the arrows to highlight a control and press OK to select. For a pointer, choose Cursor & input \u2192 Remote cursor. To use your phone, open Air Remote on both devices, scan the TV code and compare the numbers. Turn motion on when ready."
 
-    const-string v4, "Gecko tracking protection and local cosmetic rules run on device. Unsafe connections are blocked. Compatibility mode can restore broken sites. Verification checks are completed normally."
+    const-string v4, "Open Main Control → Extensions to install uBlock Origin for ad and tracker filtering or SponsorBlock to skip reported sponsor segments. Choose Install under each name and review its permissions. Built-in protection works without either extension."
 
     filled-new-array/range {v1 .. v6}, [Ljava/lang/String;
 
@@ -9368,7 +9368,7 @@
 
     const/4 v0, 0x0
 
-    invoke-virtual {p0, v0}, Lcom/kannova/app/MainActivity;->guide(I)V
+    invoke-static {p0}, Lcom/kannova/app/Menu415;->first(Lcom/kannova/app/MainActivity;)V
 
     :cond_a
     return-void
@@ -19320,5 +19320,12 @@
     :k399_done
     invoke-super {p0}, Landroid/app/Activity;->onStop()V
     invoke-static {p0}, Lcom/kannova/app/updates/Updates;->onStop(Landroid/app/Activity;)V
+    return-void
+.end method
+
+
+.method routeDisplay415(I)V
+    .registers 2
+    invoke-virtual {p0,p1}, Lcom/kannova/app/MainActivity;->lambda$displayAdvanced$28$com-kannova-app-MainActivity(I)V
     return-void
 .end method

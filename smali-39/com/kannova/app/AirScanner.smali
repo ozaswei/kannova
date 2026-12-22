@@ -1224,7 +1224,7 @@
     const/4 v0, 0x0
 
     .line 55
-    const-string v1, "Allow camera access to scan the TV code."
+    const-string v1, "Allow camera access to scan the pairing code."
 
     invoke-direct {p0, v0, v1}, Lcom/kannova/app/AirScanner;->finish(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1305,7 +1305,7 @@
     iput-object v2, p0, Lcom/kannova/app/AirScanner;->instruction:Landroid/widget/TextView;
 
     .line 68
-    const-string v3, "Scan the QR code shown in Air Remote on your TV."
+    const-string v3, "Scan the QR code shown in Air Remote on the receiving device."
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1580,7 +1580,7 @@
     const/4 v0, 0x0
 
     .line 27
-    const-string v1, "Scan timed out. Ask the TV for a fresh code."
+    const-string v1, "Scan timed out. Ask the receiver for a fresh code."
 
     invoke-direct {p0, v0, v1}, Lcom/kannova/app/AirScanner;->finish(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -1609,7 +1609,7 @@
 
     iget-object v0, p0, Lcom/kannova/app/AirScanner;->instruction:Landroid/widget/TextView;
 
-    const-string v1, "Use a current Air Remote QR code from your TV."
+    const-string v1, "Use a current Air Remote QR code from the receiving device."
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

@@ -565,9 +565,9 @@
 
     iput-object v0, p0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
 
-    const-string v0, "Appearance"
+    const-string v0, "Advanced Display"
 
-    const-string v1, "Website and interface themes"
+    const-string v1, "Layout, size and colors"
 
     invoke-virtual {p0, v0, v1}, Lcom/kannova/app/ControlCenter;->start(Ljava/lang/String;Ljava/lang/String;)Z
 
@@ -720,7 +720,7 @@
     if-nez v5, :cond_9b
 
     .line 341
-    const-string v6, "Automatic"
+    const-string v6, "Fit to screen"
 
     goto :goto_b0
 
@@ -767,6 +767,8 @@
     const-string v1, "Page size for this site"
 
     invoke-virtual {p0, v1, v4, v0, v3}, Lcom/kannova/app/ControlCenter;->selector(Ljava/lang/String;[Ljava/lang/String;ILcom/kannova/app/MainActivity$IntAction;)V
+
+    invoke-static {p0}, Lcom/kannova/app/Menu415;->display(Lcom/kannova/app/ControlCenter;)V
 
     .line 343
     const-string v0, "Default website theme"
@@ -914,7 +916,7 @@
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
-    const-string v0, "Advanced display"
+    const-string v0, "More display options"
 
     const-string v1, "Interface color"
 
@@ -1338,7 +1340,7 @@
 
     invoke-direct {v4, v6}, Landroid/widget/Switch;-><init>(Landroid/content/Context;)V
 
-    const-string v6, "Automatic (system brightness)"
+    const-string v6, "Use device brightness"
 
     invoke-virtual {v4, v6}, Landroid/widget/Switch;->setText(Ljava/lang/CharSequence;)V
 
@@ -1653,7 +1655,7 @@
 
     iput-object v0, p0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
 
-    const-string v0, "Input & floating menu"
+    const-string v0, "Cursor & input"
 
     const-string v1, "Touch, remote and controller"
 
@@ -5200,74 +5202,14 @@
 
 
 .method private quickControls()V
-    .registers 16
+    .registers 1
+    invoke-static {p0}, Lcom/kannova/app/Menu415;->main(Lcom/kannova/app/ControlCenter;)V
+    return-void
+.end method
 
-    const-string v0, "Quick controls"
-    invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
-
-    const-string v3, "Picture-in-picture"
-    const-string v4, "Download video"
-    const-string v5, "Download library"
-    const-string v6, "Air Remote"
-    const-string v7, "Theme"
-    const-string v8, "Input"
-    const-string v9, "Privacy"
-    const-string v10, "Tabs & history"
-    const-string v11, "Tools"
-    const-string v12, "Settings"
-    const-string v13, "Guide"
-    invoke-static {}, Lcom/kannova/app/updates/Updates;->title()Ljava/lang/String;
-    move-result-object v14
-    filled-new-array/range {v3 .. v14}, [Ljava/lang/String;
-    move-result-object v0
-
-    const-string v3, "Float the video"
-    const-string v4, "Save current media"
-    const-string v5, "Offline files"
-    const-string v6, "Pair a display"
-    const-string v7, "Original website"
-    const-string v8, "Remote & touch"
-    const-string v9, "Trackers & safety"
-    const-string v10, "Recent pages"
-    const-string v11, "Find & share"
-    const-string v12, "Performance"
-    const-string v13, "Learn Kannova"
-    const-string v14, "Check for updates"
-    filled-new-array/range {v3 .. v14}, [Ljava/lang/String;
-    move-result-object v1
-
-    iget-object v3, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-    iget-boolean v4, v3, Lcom/kannova/app/MainActivity;->tv:Z
-    if-eqz v4, :quick_theme
-    const/4 v4, 0x3
-    const-string v5, "Pair a phone"
-    aput-object v5, v1, v4
-    :quick_theme
-    invoke-virtual {v3}, Lcom/kannova/app/MainActivity;->pageTheme()I
-    move-result v4
-    sget-object v5, Lcom/kannova/app/Palettes;->NAMES:[Ljava/lang/String;
-    aget-object v4, v5, v4
-    const/4 v5, 0x4
-    aput-object v4, v1, v5
-
-    const-string v3, "play"
-    const-string v4, "download"
-    const-string v5, "tools"
-    const-string v6, "air"
-    const-string v7, "palette"
-    const-string v8, "cursor"
-    const-string v9, "shield"
-    const-string v10, "clock"
-    const-string v11, "globe"
-    const-string v12, "settings"
-    const-string v13, "help"
-    const-string v14, "refresh"
-    filled-new-array/range {v3 .. v14}, [Ljava/lang/String;
-    move-result-object v2
-
-    new-instance v3, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda52;
-    invoke-direct {v3, p0}, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda52;-><init>(Lcom/kannova/app/ControlCenter;)V
-    invoke-virtual {p0, v0, v1, v2, v3}, Lcom/kannova/app/ControlCenter;->grid([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
+.method route415(I)V
+    .registers 2
+    invoke-virtual {p0,p1}, Lcom/kannova/app/ControlCenter;->lambda$main$14$com-kannova-app-ControlCenter(I)V
     return-void
 .end method
 
@@ -5348,7 +5290,7 @@
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
-    const-string v0, "Compatibility & filters"
+    const-string v0, "Ad blocking & filters"
 
     const-string v1, "Clear browsing data"
 
@@ -5889,19 +5831,12 @@
 
     iget-boolean v5, v5, Lcom/kannova/app/MainActivity;->tv:Z
 
-    # A 760dp panel accommodates five 152dp cells, with two-line
-    # labels when necessary. v4 has already accounted for font scale.
-    if-eqz v5, :default_columns
-    const/16 v6, 0x2f8
-    if-lt v4, v6, :default_columns
-    const/4 v4, 0x5
-    goto :columns_ready
-    :default_columns
+    # Keep room for two-line labels. Respect accessibility font scale.
     invoke-static {v4, v5}, Lcom/kannova/app/UiPolicy;->columns(IZ)I
-
     move-result v4
-    :columns_ready
-
+    const/4 v6, 0x4
+    invoke-static {v4, v6}, Ljava/lang/Math;->min(II)I
+    move-result v4
     iput v4, p0, Lcom/kannova/app/ControlCenter;->columns:I
 
     .line 153

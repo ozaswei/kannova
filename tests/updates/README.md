@@ -6,7 +6,7 @@ Build first with `./build.sh`. Run the following from the repository root with o
 
 ```bash
 out="$(mktemp -d)/fixtures"
-bash tests/updates/build-fixtures.sh build/Kannova-414-edition-unsigned-aligned.apk "$out"
+bash tests/updates/build-fixtures.sh build/Kannova-415-edition-unsigned-aligned.apk "$out"
 adb push "$out/tests-all.jar" /data/local/tmp/tests.jar
 adb shell 'CLASSPATH=/data/local/tmp/tests.jar app_process /system/bin com.kannova.app.updates.ReleaseTest'
 adb install -r "$out/reject.apk"

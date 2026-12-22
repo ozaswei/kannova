@@ -48,7 +48,7 @@
     if-eqz v0, :cond_21
 
     .line 13
-    const-string v0, "Pairing replaces the saved phone. It can reconnect while Kannova is open on this TV."
+    const-string v0, "Pairing replaces the saved phone. It can reconnect while Kannova is open on this device."
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/AirPanel;->trustNote(Ljava/lang/String;)V
 
@@ -56,7 +56,7 @@
 
     .line 15
     :cond_21
-    const-string v0, "A paired phone can reconnect without scanning while Kannova is open on this TV."
+    const-string v0, "A paired phone can reconnect without scanning while Kannova is open on this device."
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/AirPanel;->trustNote(Ljava/lang/String;)V
 
@@ -276,7 +276,7 @@
 
     invoke-direct {v2, v0}, Lcom/kannova/app/AirTrustUi$$ExternalSyntheticLambda2;-><init>(Lcom/kannova/app/AirControl;)V
 
-    const-string v0, "Reconnect saved TV"
+    const-string v0, "Reconnect saved device"
 
     const/4 v3, 0x1
 
@@ -319,7 +319,7 @@
 
     invoke-direct {v2, v0}, Lcom/kannova/app/AirTrustUi$$ExternalSyntheticLambda2;-><init>(Lcom/kannova/app/AirControl;)V
 
-    const-string v0, "Reconnect saved TV"
+    const-string v0, "Reconnect saved device"
 
     invoke-virtual {p0, v0, v1, v2}, Lcom/kannova/app/AirPanel;->trustAction(Ljava/lang/String;ZLjava/lang/Runnable;)V
 
@@ -408,7 +408,7 @@
     if-eqz v0, :cond_11
 
     .line 30
-    const-string v0, "Your saved phone can reconnect whenever Kannova is open on this TV."
+    const-string v0, "Your saved phone can reconnect whenever Kannova is open on this device."
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/AirPanel;->trustNote(Ljava/lang/String;)V
 
@@ -431,7 +431,7 @@
     goto :goto_7
 
     :cond_5
-    const-string v0, "Unpair saved TV"
+    const-string v0, "Unpair saved device"
 
     .line 46
     :goto_7

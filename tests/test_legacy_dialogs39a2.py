@@ -108,8 +108,27 @@ app=root/'smali-39/com/kannova/app'
 cc=(app/'ControlCenter.smali').read_text()
 quick=cc.split('.method private quickControls()V')[1].split('.end method')[0]
 callback=cc.split('.method synthetic lambda$main$14$com-kannova-app-ControlCenter(I)V')[1].split('.end method')[0]
-assert re.findall(r'const-string v\d+, "([^"]+)"',quick)[1:12]==[
-    'Picture-in-picture','Download video','Download library','Air Remote','Theme','Input','Privacy','Tabs & history','Tools','Settings','Guide']
+# The native grid moved into Menu415. Assert labels and the adapter's actual
+# action indices, so the same media, privacy and input shortcuts are covered.
+menu=(root/'android/java/com/kannova/app/Menu415.java').read_text()
+assert 'Menu415;->main(Lcom/kannova/app/ControlCenter;)V' in quick
+assert '->lambda$main$14' in cc.split('.method route415(I)V')[1].split('.end method')[0]
+grids=re.findall(r'c.grid\(new String\[\]\{([^}]+)\}', menu)
+assert re.findall('"([^"]+)"',grids[0])==[
+    'Advanced Display','Air Remote','Cursor & input','Tabs & history',
+    'Picture-in-picture','Download video','Download library','Playback',
+    'Extensions','Ad blocking','Privacy','Page tools']
+assert 'new int[]{4,3,5,7,0,1,2,-1,-1,-1,6,8}' in menu
+assert 'case 7: a.videoMenu()' in menu and 'case 8: Upstream399.show(a)' in menu
+assert 'case 9: a.privacyAdvanced()' in menu
+assert '"Settings","Guide & setup","Diagnostics",Updates.title()' in grids[1]
+assert 'case 0: c.route415(9)' in menu and 'case 3: c.route415(11)' in menu
+assert 'case 1: setup(a,false)' in menu and 'case 2: a.diagnostic()' in menu
+assert 'Menu415;->first(' in (app/'MainActivity.smali').read_text()
+assert all(name in menu for name in ['"Extensions","Take the tour"', 'if (first) a.put("onboarded",true)', 'Not now'])
+assert 'beginInstall(' not in menu
+for name in ['uBlock Origin','SponsorBlock']:
+    assert '"Install '+name+'"' in (app/'Upstream399.smali').read_text()
 assert '->pip()V' in callback and '->downloadCurrentMedia()V' in callback and '->show()V' in callback
 assert '->videoMenu()V' not in callback
 assert 'Playback settings' in cc

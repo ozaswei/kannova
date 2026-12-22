@@ -2,13 +2,15 @@
 
 Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
 
-**4.0 Edition · build 414 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+**4.0a Edition · build 415 · Android 8.0+ · ARM64, ARMv7 and x86_64**
 
 [Getting started](#getting-started) · [Updates](#updates) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> Build 414 adds in-app updates and includes build 413’s ad-protection changes. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> Build 415 moves Extensions and Advanced Display to Main Control, adds guided setup and improves the phone remote. It keeps the existing updater, browsing profile and saved pairings. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
+
+On first launch, select **Extensions** to review uBlock Origin and SponsorBlock. You can install either, both or neither. **Take the tour** explains the controls. **Not now** continues without installing anything. Returning users can revisit this screen through **Main Control → Guide & setup**.
 
 1. On a device with Kannova installed, select **⋮** to open **Main Control**. A TV remote, mouse, touch or paired phone can operate the menu.
 2. Enter a website address and choose **Go**. Choose **Set start page** to make that address your home. **Home** returns there and **Reload** refreshes the current page. If the last site opens instead, check **Settings → Restore last page**.
@@ -21,13 +23,17 @@ Kannova opens a website in a full-screen GeckoView browser on an Android TV, tab
 | --- | --- |
 | Picture-in-picture, Download video, Download library | Float a compatible video, save a supported file and manage offline media. |
 | Air Remote | Pair a phone, reconnect a saved TV, calibrate motion or use a touchpad. |
-| Theme | Keep the original site appearance, adjust page size and desktop layout per site, or choose a dark, AMOLED or matte theme. Restore Original if site colours become unreadable. |
-| Input | Choose Automatic, Remote cursor, Focus navigation or touch. Adjust cursor size, speed and colour, controller settings, orientation, and floating menu position and opacity. |
+| Advanced Display | Keep the original site appearance, adjust page size and desktop layout per site, or choose a dark, AMOLED or matte theme. Restore Original if site colours become unreadable. |
+| Cursor & input | Choose Automatic, Remote cursor, Focus navigation or touch. Adjust cursor size, speed and colour, controller settings, orientation, and floating menu position and opacity. |
 | Privacy | Set protection strength, manage the original extensions, control third-party cookies and tracking parameters, review site compatibility and clear browsing data. |
 | Tabs & history | Switch between up to eight lightweight tabs, reopen a recent page or open a private window on Android 9+. Private browsing disables history and bookmarking. |
-| Tools | Find text on a page, share a URL or use system voice input when available. |
+| Page tools | Find text on a page, share a URL or use system voice input when available. |
 | Settings | Choose a performance profile, set automatic or manual brightness, keep the screen awake, restore sessions, manage history, transfer settings and run diagnostics. |
-| Guide | Review the in-app help and navigation shortcuts. |
+| Guide & setup | Reopen the extension prompt, take the tour or review remote shortcuts. |
+| Extensions | Install, enable or manage uBlock Origin and SponsorBlock. |
+| Ad blocking | Open advanced protection settings and site exceptions. |
+| Playback | Review the player and media preferences. |
+| Diagnostics | Inspect device and connection information. |
 | Updates | Check the installed build, review release notes and choose manual or automatic updates. |
 
 ## Updates
@@ -50,7 +56,9 @@ Open **⋮ → Main Control → Updates**. Kannova checks [the latest stable Git
 3. Review the request on the TV. Choose **Allow this session** for temporary access or **Pair & remember** to reconnect later. Remembering a new device replaces the previous saved pairing.
 4. For subsequent sessions, keep Kannova open on the TV and select **Reconnect saved TV** on the phone. A saved pairing can reconnect without opening the TV pairing panel. To revoke access, use **Unpair saved phone** on the TV. Remove the saved TV on the phone as well if retiring it.
 
-**Disconnect** ends the current connection. The separate Bluetooth mouse option requires Android Bluetooth HID support. Bluetooth is optional for the local-network remote.
+**Disconnect** ends the current connection. Choose **Use as Bluetooth mouse** to control a compatible tablet, computer or other host with standard mouse input. The phone must support the Bluetooth HID device profile. This mode sends relative movement and wheel events. The Wi-Fi remote adds Kannova-specific controls such as page jumps, text transfer and phone microphone.
+
+**Recenter in Bluetooth mode** opens a guided reset. Select **Pause motion**, use the touchpad to move the host pointer to the middle, aim your phone at the middle and select **Set aim**. Choose **Calibrate** for a five-point setup. Calibration is saved separately for each identifiable Bluetooth host. A standard mouse cannot read the host cursor position.
 
 ### Touchpad and buttons
 
@@ -66,10 +74,10 @@ Open **⋮ → Main Control → Updates**. Kannova checks [the latest stable Git
 | Tap with four fingers | Toggle video fullscreen |
 | Swipe four fingers up | Open Tabs & history |
 
-The remote also has direction keys, click buttons, Home, Back, Main Control, volume, scrolling, **Top**, **End**, **−10s**, **+10s**, playback and fullscreen. Gesture support varies by phone and remote mode.
+The remote also has direction keys, click buttons, Home, Back, Main Control, volume, scrolling, **Top**, **Bottom**, **−10s**, **+10s**, playback and fullscreen. Gesture support varies by phone and remote mode.
 
-- **Motion** starts locked. Enable motion, aim at the screen and use **Center** or **Reset aim**. Use five-point calibration if the pointer drifts near the edges. Adjust sensitivity, tremor reduction, idle lock and cursor timeout in remote settings. Lock motion before putting the phone down.
-- **Scrolling** follows the pointer. Aim at a chat, sidebar or page. Set sensitivity to **Fine**, **Balanced** or **Fast** and adjust the distance per tap.
+- **Motion** starts locked. Enable motion, aim at the screen and use **Recenter**. Use five-point calibration if the pointer drifts near the edges. Adjust sensitivity, tremor reduction, idle lock and cursor timeout in remote settings. Lock motion before putting the phone down.
+- **Scrolling** starts under the pointer. Continue scrolling to stay on that panel or page even when content passes under the pointer, including with Motion on. Pause briefly or move the pointer deliberately to select another pane. Tap **Top** or **Bottom** beside the touchpad for a page jump. Hold one to jump within a panel. A modal keeps its own focus. Set sensitivity to **Fine**, **Balanced** or **Fast** and adjust the distance per tap.
 - **Type** opens the phone editor. Focus a supported field on the TV first. Use **Apply to TV** for text edits or **Send URL to TV** to fill the address field, then choose **Go** on the TV. Protected fields and sensitive addresses are excluded from remote readback.
 
 ## Ad protection
@@ -78,8 +86,8 @@ Kannova includes built-in network and cosmetic filters, tracking protection, pop
 
 ### Enable uBlock Origin
 
-1. Open **Main Control → Privacy → Original extensions → Manage uBlock Origin & SponsorBlock** in a regular session.
-2. Under **uBlock Origin**, choose **Install → Continue**. Review the permissions and choose **Allow** if you agree. If already installed, check that it is enabled.
+1. Open **Main Control → Extensions** in a regular session.
+2. Choose **Install uBlock Origin → Continue**. Review the permissions and choose **Allow** if you agree. If already installed, check that it is enabled.
 3. Open **Settings → Filter lists**, allow the lists to initialize and reload the site. An enabled indicator confirms startup. To check a specific request, use the uBlock Origin logger where available.
 4. When the extension is ready, select **Use uBlock Origin for network lists** to avoid applying two network lists to the same requests. Kannova keeps its popup guard. Private sessions and an inactive extension use the built-in fallback at the selected protection level. Choose **Restore Kannova network filtering** to undo the selection.
 
@@ -91,20 +99,20 @@ The patch checks some early scripts and frames while settings arrive, suppresses
 
 ### SponsorBlock
 
-Use the same extension manager to install **SponsorBlock** and choose segment categories in its settings. Skipping depends on a supported player and community-submitted timestamps. Review its reporting options before use. Kannova also has an optional creator-segment setting. If playback skips twice, keep only one segment handler enabled.
+Open **Main Control → Extensions → Install SponsorBlock**. Review the permissions and confirm if you agree. Choose segment categories in its settings. SponsorBlock can send video identifiers to its service. Skipping depends on a supported player and community-submitted timestamps. Review its reporting options before use. Kannova also has an optional creator-segment setting. If playback skips twice, keep only one segment handler enabled.
 
 ## Media
 
 - **Picture-in-picture** floats an eligible playing video on supported devices. Allow picture-in-picture in Android settings. Select the floating player to return.
 - **Download video** discovers direct media a page exposes. Choose an available file or enter a direct URL when offered. Open **Download library** to manage saved files. Only save media you have permission to download. Encrypted players, live streams and segmented media may have no direct file.
 - **Voice and audio** require Android and site permission. Use **Settings → Troubleshooting → Device and voice check** for microphone and speaker tests. Available audio routes depend on the Android version and device.
-- **Paired microphone** is experimental. Connect Air Remote, open **Audio tests → Paired phone microphone** on the TV, approve the site and choose **Phone microphone** in the phone's remote settings. Grant microphone permission and confirm streaming on the phone. Use **Stop phone microphone** to end it. On supported Discord pages try the **Default** input. A successful local audio test does not guarantee that a third-party voice call will connect.
+- **Paired microphone** is experimental. Use a regular Wi-Fi pairing and open the supported Discord page on the TV. Approve **Paired phone microphone** in Air Remote on the TV, then tap **Microphone** on the phone, grant permission and confirm streaming. Tap **Mute mic** to send silence or **Unmute** to resume. Muting keeps capture active. Hold the microphone button to stop capture. The receiving device retains its audio output route. An actual call still depends on Discord accepting the browser and audio stream.
 
 ## Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
-| The TV interface is too large | Adjust **Theme → Page size for this site** and desktop layout. Check **Input** for the current cursor mode. |
+| The TV interface is too large | Adjust **Advanced Display → Page size for this site** and desktop layout. Check **Cursor & input** for the current cursor mode. |
 | The remote cannot find the TV | Check that both devices can reach each other on the LAN, Kannova is open and the saved pairing is current. Guest Wi-Fi can isolate devices. |
 | The player ignores seek or fullscreen | Try the player's own button. Embedded players can restrict browser access to video controls. |
 | An extension fails to start | Open a normal session, refresh the extension inventory and use **Retry verified bundled install** if offered. Review list status before handing over network filtering. |
@@ -127,9 +135,15 @@ cd kannova
 ./build.sh
 ```
 
-The universal package is `build/Kannova-414-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+The universal package is `build/Kannova-415-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
 
 The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
+
+### Check the controls and browser
+
+After a build, run `python3 tests/test_controls415.py` from this directory. This checks the actual Java menu and remote callbacks with simulated Android controls. Run `TOOLS="${KANNOVA_TOOLS:-$PWD/.k39a-tools}" python3 tests/test_legacy_dialogs39a2.py` for modal ownership, shortcuts and local-only consent checks.
+
+Run `bash tests/run-apk-web-tests.sh path/to/Kannova.apk` to test the packaged web assets. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` for the browser cases. These cover continuous scrolling across moving panels, deliberate retargeting, page jumps, rotation and header fitting. A simulated phone or browser cannot verify physical sensors, room audio or third-party voice acceptance.
 
 ### Run the ad-protection checks without an APK
 

@@ -8,7 +8,7 @@
 
 .field static final PERMISSION_CODE:I = 0x3f91
 
-.field private static volatile active:Lcom/kannova/app/VoicePeer399;
+.field static volatile active:Lcom/kannova/app/VoicePeer399;
 
 .field private static requesting:Lcom/kannova/app/MainActivity;
 
@@ -20,7 +20,7 @@
 
 .field private browserAccepted:Z
 
-.field private final control:Lcom/kannova/app/AirControl;
+.field final control:Lcom/kannova/app/AirControl;
 
 .field private final frames:Lcom/kannova/app/VoicePeerWire399$Frames;
 
@@ -40,11 +40,12 @@
 
 .field private volatile stopped:Z
 
-.field private streaming:Z
+.field volatile streaming:Z
+.field volatile muted415:Z
 
 .field private final timer:Ljava/lang/Runnable;
 
-.field private final tv:Z
+.field final tv:Z
 
 .field private final url:Ljava/lang/String;
 
@@ -573,7 +574,7 @@
     :cond_7d
     iget-object p0, v1, Lcom/kannova/app/VoicePeer399;->a:Lcom/kannova/app/MainActivity;
 
-    const-string p1, "Page accepted audio. Confirm Phone microphone in Air Remote settings."
+    const-string p1, "Page accepted audio. Tap Microphone on your phone."
 
     invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->toast(Ljava/lang/String;)V
 
@@ -1029,6 +1030,12 @@
 
     .line 233
     :cond_12d
+    # Maintain stream cadence without sending microphone samples while muted.
+    iget-boolean v7,p0,Lcom/kannova/app/VoicePeer399;->muted415:Z
+    if-eqz v7, :encode415
+    const/4 v7, 0x0
+    invoke-static {v2,v7}, Ljava/util/Arrays;->fill([SS)V
+    :encode415
     invoke-static {v2, v3}, Lcom/kannova/app/VoicePeerWire399;->encode([S[B)V
 
     .line 234
@@ -1443,7 +1450,7 @@
     return-void
 .end method
 
-.method private static choosePhone(Lcom/kannova/app/AirPanel;)V
+.method static choosePhone(Lcom/kannova/app/AirPanel;)V
     .registers 4
 
     .line 86
@@ -1603,7 +1610,7 @@
     :goto_85
     iget-object p0, p0, Lcom/kannova/app/AirPanel;->a:Lcom/kannova/app/MainActivity;
 
-    const-string v0, "On TV, open Voice > Audio tests > Paired phone microphone first."
+    const-string v0, "On TV, open Air Remote → Paired phone microphone on a supported page first."
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/MainActivity;->toast(Ljava/lang/String;)V
 
@@ -2171,6 +2178,7 @@
     .line 98
     :cond_47
     iput-boolean p2, p0, Lcom/kannova/app/VoicePeer399;->streaming:Z
+    invoke-static {p0}, Lcom/kannova/app/Remote415;->update(Lcom/kannova/app/VoicePeer399;)V
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -3144,6 +3152,7 @@
     if-ne p1, p0, :cond_29
 
     sput-object v0, Lcom/kannova/app/VoicePeer399;->active:Lcom/kannova/app/VoicePeer399;
+    invoke-static {p0}, Lcom/kannova/app/Remote415;->update(Lcom/kannova/app/VoicePeer399;)V
 
     .line 147
     :cond_29

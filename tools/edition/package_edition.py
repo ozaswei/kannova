@@ -85,12 +85,17 @@ def compile_updates(tools, work, minimum):
     dex.mkdir()
     platform = tools / "android-36/android.jar"
     sources = sorted((ANDROID / "java").rglob("*.java"))
-    run("java", "-jar", tools / "ecj.jar", "-8", "-proc:none", "-encoding", "UTF-8",
-        "-bootclasspath", f"{platform}:{tools}/android-15/core-lambda-stubs.jar",
-        "-d", classes, *sources)
+    stubs = work / "compile-only"
+    stubs.mkdir()
+    compiler = ("java", "-jar", tools / "ecj.jar", "-8", "-proc:none", "-encoding", "UTF-8",
+                "-bootclasspath", f"{platform}:{tools}/android-15/core-lambda-stubs.jar")
+    # Keep declarations for the smali API separate. Only real implementations
+    # from android/java are ever submitted to D8 as program classes.
+    run(*compiler, "-d", stubs, *sorted((ANDROID / "compile-only").rglob("*.java")))
+    run(*compiler, "-classpath", stubs, "-d", classes, *sources)
     run("java", "-cp", tools / "runtime/r8.jar", "com.android.tools.r8.D8",
         "--release", "--min-api", minimum, "--lib", platform,
-        "--output", dex, *sorted(classes.rglob("*.class")))
+        "--classpath", stubs, "--output", dex, *sorted(classes.rglob("*.class")))
     if list(dex.glob("*.dex")) != [dex / "classes.dex"]:
         raise ValueError("Expected one DEX for the updater")
     shutil.move(str(dex / "classes.dex"), work / "dex/classes4.dex")

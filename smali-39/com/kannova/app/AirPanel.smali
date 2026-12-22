@@ -32,7 +32,9 @@
 
 .field private isRemote:Z
 
-.field private motion:Landroid/widget/TextView;
+.field motion:Landroid/widget/TextView;
+.field mic415:Landroid/widget/TextView;
+.field aiming415:Z
 
 .field pad:Lcom/kannova/app/AirPad;
 
@@ -575,7 +577,7 @@
     invoke-direct {p0, v1, v0, v2}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
 
     .line 255
-    const-string v0, "Edit the selected TV field, or send a URL to Main Control. Enter sensitive information locally."
+    const-string v0, "Edit the selected field, or send a URL to Main Control. Enter sensitive information locally."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
@@ -594,7 +596,7 @@
     invoke-direct {v1, p0, v0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda43;-><init>(Lcom/kannova/app/AirPanel;Landroid/widget/EditText;)V
 
     .line 263
-    const-string v3, "Apply to TV"
+    const-string v3, "Apply to field"
 
     const/4 v4, 0x1
 
@@ -605,7 +607,7 @@
 
     invoke-direct {v3, p0, v0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda44;-><init>(Lcom/kannova/app/AirPanel;Landroid/widget/EditText;)V
 
-    const-string v4, "Send URL to TV"
+    const-string v4, "Send URL to device"
 
     invoke-direct {p0, v4, v2, v3}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -832,6 +834,9 @@
 
     .line 122
     iput-object v1, p0, Lcom/kannova/app/AirPanel;->motion:Landroid/widget/TextView;
+    iput-object v1, p0, Lcom/kannova/app/AirPanel;->mic415:Landroid/widget/TextView;
+    const/4 v1, 0x0
+    iput-boolean v1, p0, Lcom/kannova/app/AirPanel;->aiming415:Z
 
     iput-object v1, p0, Lcom/kannova/app/AirPanel;->pad:Lcom/kannova/app/AirPad;
 
@@ -1234,7 +1239,7 @@
     invoke-direct {p0, v2, v1, v0}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
 
     .line 242
-    const-string v0, "Paste a private link from your own screen. Pair & remember replaces your saved TV."
+    const-string v0, "Paste a private link from your own screen. Pair & remember replaces your saved device."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
@@ -1758,7 +1763,7 @@
     const-string v1, "Tap to select. Hold and move to drag. Two fingers scroll vertically; tap two fingers to right-click. Motion starts locked."
     goto :gesture_help
     :lan_gesture_help
-    const-string v1, "Touchpad gestures\n1 finger: tap to click, double tap, hold + move to drag\n2 fingers: scroll in either direction, tap to right-click, pinch to zoom\n3 fingers: right/left to go back/forward, up for Main Control, down to dismiss, tap for playback\n4 fingers: tap for fullscreen, swipe up for tabs & history\nMotion starts locked."
+    const-string v1, "Touchpad gestures\n1 finger: tap to click, double tap, hold + move to drag\n2 fingers: scroll in either direction, tap to right-click, pinch to zoom\n3 fingers: right/left to go back/forward, up for Main Control, down to dismiss, tap for playback\n4 fingers: tap for fullscreen, swipe up for tabs & history\nTap Top or Bottom for the page. Hold for the panel under the pointer. Tap Microphone to start or mute. Hold it to stop.\nMotion starts locked."
     :gesture_help
 
     invoke-direct {p0, v1}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
@@ -2230,7 +2235,7 @@
     invoke-direct {p0, v0, v1, v2}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
 
     .line 174
-    const-string v0, "Open Air Remote on your TV on the same Wi-Fi. Only scan a trusted TV. Pair & remember replaces your saved TV."
+    const-string v0, "Open Air Remote on the other device on the same Wi-Fi. Only scan a trusted device. Pair & remember replaces your saved device."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
@@ -2244,7 +2249,7 @@
 
     invoke-direct {v1, v0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda13;-><init>(Lcom/kannova/app/AirControl;)V
 
-    const-string v0, "Scan TV code"
+    const-string v0, "Scan pairing code"
 
     const/4 v3, 0x1
 
@@ -2283,7 +2288,7 @@
 
     invoke-direct {v0, p0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda16;-><init>(Lcom/kannova/app/AirPanel;)V
 
-    const-string v1, "Bluetooth mouse for PC"
+    const-string v1, "Use as Bluetooth mouse"
 
     invoke-direct {p0, v1, v2, v0}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -2304,7 +2309,7 @@
     invoke-direct {p0, v0, v1, v2}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
 
     .line 207
-    const-string v0, "Check the numbers and only connect to a trusted TV. Pair & remember replaces your saved TV."
+    const-string v0, "Check the numbers and only connect to a trusted device. Pair & remember replaces your saved device."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
@@ -2359,6 +2364,9 @@
 
     .line 114
     iput-object v1, p0, Lcom/kannova/app/AirPanel;->motion:Landroid/widget/TextView;
+    iput-object v1, p0, Lcom/kannova/app/AirPanel;->mic415:Landroid/widget/TextView;
+    const/4 v1, 0x0
+    iput-boolean v1, p0, Lcom/kannova/app/AirPanel;->aiming415:Z
 
     iput-object v1, p0, Lcom/kannova/app/AirPanel;->pad:Lcom/kannova/app/AirPad;
 
@@ -3281,10 +3289,11 @@
     invoke-direct/range {v3 .. v9}, Lcom/kannova/app/AirPanel;->add(Landroid/widget/LinearLayout;Landroid/view/View;IIFI)V
 
     .line 193
-    const-string p1, "On your phone, open Kannova → Air Remote. Scan this 2-minute code or choose Reconnect saved TV."
+    const-string p1, "On your phone, open Kannova → Air Remote. Scan this 2-minute code or choose Reconnect saved device."
 
     invoke-direct {p0, p1}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
+    invoke-static {p0}, Lcom/kannova/app/Menu415;->receiver(Lcom/kannova/app/AirPanel;)V
     invoke-static {p0}, Lcom/kannova/app/AirTrustUi;->tv(Lcom/kannova/app/AirPanel;)V
     .line 194
     iget-object p1, v3, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
@@ -3478,26 +3487,7 @@
     move-result v3
 
     if-eqz v3, :cond_92
-
-    .line 290
-    iget-object v3, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
-
-    iget-object v3, v3, Lcom/kannova/app/AirControl;->motion:Lcom/kannova/app/AirMotion;
-
-    invoke-static {v3}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
-
-    new-instance v4, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda32;
-
-    invoke-direct {v4, v3}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda32;-><init>(Lcom/kannova/app/AirMotion;)V
-
-    const-string v3, "Reset aim"
-
-    invoke-direct {p0, v3, v8, v4}, Lcom/kannova/app/AirPanel;->button(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
-
-    move-result-object v3
-
-    invoke-direct {p0, v2, v3, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
-
+    invoke-static {p0,v2}, Lcom/kannova/app/Remote415;->aim(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;)V
     goto :goto_b3
 
     .line 292
@@ -3510,7 +3500,7 @@
 
     invoke-direct {v4, v3}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda33;-><init>(Lcom/kannova/app/AirControl;)V
 
-    const-string v3, "Center"
+    const-string v3, "Recenter"
 
     invoke-direct {p0, v3, v8, v4}, Lcom/kannova/app/AirPanel;->button(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -3519,6 +3509,7 @@
     invoke-direct {p0, v2, v3, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
 
     .line 293
+    invoke-static {p0,v2}, Lcom/kannova/app/Remote415;->mic(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;)V
     new-instance v3, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda34;
 
     invoke-direct {v3, p0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda34;-><init>(Lcom/kannova/app/AirPanel;)V
@@ -3593,6 +3584,8 @@
     const/4 v1, -0x1
 
     .line 301
+    const/4 v3, 0x1
+    invoke-static {p0,v2,v3}, Lcom/kannova/app/Remote415;->boundary(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;Z)V
     invoke-direct {p0, v1}, Lcom/kannova/app/AirPanel;->scrollButton(I)Landroid/view/View;
 
     move-result-object v1
@@ -3607,6 +3600,9 @@
     invoke-direct {p0, v2, v1, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
 
     .line 303
+    const/4 v3, 0x0
+    invoke-static {p0,v2,v3}, Lcom/kannova/app/Remote415;->boundary(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;Z)V
+
     iget-object v1, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
 
     invoke-virtual {v1}, Lcom/kannova/app/AirControl;->hid()Z
@@ -3811,7 +3807,7 @@
 
     const-string v3, "back"
 
-    const-string v4, "Go back on TV"
+    const-string v4, "Go back"
 
     invoke-direct {p0, v3, v4, v1}, Lcom/kannova/app/AirPanel;->icon(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/view/View;
 
@@ -3939,19 +3935,11 @@
     invoke-direct/range {v0 .. v6}, Lcom/kannova/app/AirPanel;->add(Landroid/widget/LinearLayout;Landroid/view/View;IIFI)V
 
     .line 328
-    new-instance v1, Lcom/kannova/app/AirCommandAction;
-    iget-object v3, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
-    const-string v4, "top"
-    invoke-direct {v1, v3, v4}, Lcom/kannova/app/AirCommandAction;-><init>(Lcom/kannova/app/AirControl;Ljava/lang/String;)V
-    const-string v3, "Top"
-    invoke-direct {p0, v3, v7, v1}, Lcom/kannova/app/AirPanel;->button(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
-    move-result-object v1
-    invoke-direct {p0, v9, v1, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
-
-    .line 329
     new-instance v1, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda27;
 
     invoke-direct {v1, p0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda27;-><init>(Lcom/kannova/app/AirPanel;)V
+
+    invoke-static {p0, v9}, Lcom/kannova/app/Remote415;->spacer(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;)V
 
     const-string v3, "up"
 
@@ -4017,19 +4005,11 @@
     invoke-direct {p0, v11, v1, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
 
     .line 334
-    new-instance v1, Lcom/kannova/app/AirCommandAction;
-    iget-object v3, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
-    const-string v4, "bottom"
-    invoke-direct {v1, v3, v4}, Lcom/kannova/app/AirCommandAction;-><init>(Lcom/kannova/app/AirControl;Ljava/lang/String;)V
-    const-string v3, "End"
-    invoke-direct {p0, v3, v7, v1}, Lcom/kannova/app/AirPanel;->button(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
-    move-result-object v1
-    invoke-direct {p0, v2, v1, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
-
-    .line 335
     new-instance v1, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda31;
 
     invoke-direct {v1, p0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda31;-><init>(Lcom/kannova/app/AirPanel;)V
+
+    invoke-static {p0, v2}, Lcom/kannova/app/Remote415;->spacer(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;)V
 
     const-string v3, "down"
 
@@ -4091,6 +4071,7 @@
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
+    invoke-static {p0}, Lcom/kannova/app/Menu415;->receiver(Lcom/kannova/app/AirPanel;)V
     invoke-static {p0}, Lcom/kannova/app/AirTrustUi;->tv(Lcom/kannova/app/AirPanel;)V
     .line 220
     iget-object v0, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
@@ -4178,5 +4159,18 @@
 .method trustNote(Ljava/lang/String;)V
     .locals 0
     invoke-direct {p0, p1}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
+    return-void
+.end method
+
+.method button415(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
+    .registers 4
+    invoke-direct {p0,p1,p2,p3}, Lcom/kannova/app/AirPanel;->button(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
+    move-result-object p1
+    return-object p1
+.end method
+
+.method cell415(Landroid/widget/LinearLayout;Landroid/view/View;F)V
+    .registers 4
+    invoke-direct {p0,p1,p2,p3}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
     return-void
 .end method
