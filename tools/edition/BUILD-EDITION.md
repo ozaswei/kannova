@@ -77,12 +77,21 @@ Before redistributing a build, review the [upstream revisions](../../upstream-so
 
 ## Publish an Edition update
 
-The owner controls releases independently of source commits. The public build workflow produces unsigned artifacts. It cannot publish or sign an update.
+Publish each major Edition build intended for device testing. This is a public distribution channel for every Edition installation that checks for updates. Keep routine commits and experimental builds off the channel.
 
-1. Increment `android:versionCode` in the manifest. Build and test the universal APK. Keep the package name unchanged.
-2. Sign it privately with the same Edition signing key used by installed devices. Use `apksigner verify --verbose --print-certs` to confirm the signer matches the previous release. Keep the keystore, passwords and recovery files outside Git and GitHub.
-3. For build 416, name the signed file exactly `Kannova-416-edition.apk`. Substitute the actual decimal version code for later builds. Upload the APK as an asset to a draft **GitHub Release** in `ozaswei/kannova`. Choose a simple tag such as `v4.0a-416`. Add brief plain-text release notes. Publishing this release makes the APK public.
-4. Publish as the latest stable release only when distribution is authorized. Drafts, prereleases, action ZIP files and unsigned or architecture-specific filenames are ignored. Keep a valid universal APK on the latest stable release. The checker uses `/repos/ozaswei/kannova/releases/latest` and does not search older releases.
+1. Increase the version code and update the version name in the Android manifest. Build and test the universal APK and sign it privately with the existing Edition key. Keep the package name unchanged. Keep the keystore, passwords and recovery files outside Git and GitHub.
+2. Run the following from the repository root. Keep the matching unsigned universal build in `build/`. Supply the signed APK outside Git and short release notes suitable for the app.
+
+```bash
+python3 tools/edition/release.py --prepare /absolute/path/to/tested-edition.apk \
+  --notes 'Summarize what to test in this build.'
+python3 tools/edition/release.py
+git add release/edition.json release/edition.sig.b64
+```
+
+3. Review and push the two generated files to `main` with the matching source. The JSON records the version, checksum and notes. The second file contains public ZIP headers, signature metadata and the directory from the tested APK. It cannot sign another build. Never include signing credentials.
+4. Check [Publish tested Edition update](https://github.com/ozaswei/kannova/actions/workflows/edition-release.yml). A change to `release/edition.json` on `main` triggers a clean build. A read-only job reproduces the tested APK using its public signature data and verifies the complete SHA-256, certificate, package, version, architectures and alignment. A separate publication job checks the uploaded draft before marking it latest. An existing equal or newer public build is left alone. A failed comparison stops publication. Use the manual workflow trigger on the same source after a transient failure.
+5. Verify [the latest release](https://github.com/ozaswei/kannova/releases/latest) has `Kannova-<decimal version code>-edition.apk` and the expected checksum. Drafts, prereleases, unsigned builds and architecture-specific file names are ignored by the app. The separate Build Android APK workflow still produces unsigned artifacts only.
 
 The client sends an unauthenticated HTTPS request to GitHub. It accepts only repository asset links and HTTPS redirects to approved GitHub hosts, caps downloads at 768 MiB and uses private cache storage. It compares the installed and incoming certificates and asks Android’s package installer to handle the final installation. On a metered connection, the user can still choose a manual update. A third-party build signed with a different key will reject official updates.
 

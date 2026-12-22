@@ -1,0 +1,94 @@
+name: Publish tested Edition update
+
+on:
+  push:
+    branches: [main]
+    paths: [release/edition.json]
+  workflow_dispatch:
+
+concurrency:
+  group: edition-publication
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    if: github.repository == 'ozaswei/kannova' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      code: ${{ steps.verify.outputs.code }}
+      name: ${{ steps.verify.outputs.name }}
+      sha256: ${{ steps.verify.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rebuild from source and verify against the tested APK
+        id: verify
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          ./build.sh
+          python3 tools/edition/release.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tested-edition
+          path: |
+            build/Kannova-${{ steps.verify.outputs.code }}-edition.apk
+            build/release-notes.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  publish:
+    needs: reproduce
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: tested-edition
+      - name: Verify upload before publishing to the app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CODE: ${{ needs.reproduce.outputs.code }}
+          VERSION: ${{ needs.reproduce.outputs.name }}
+          SHA256: ${{ needs.reproduce.outputs.sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CODE" =~ ^[1-9][0-9]{0,9}$ && "$VERSION" =~ ^[0-9][a-zA-Z0-9._+-]*$ && "$SHA256" =~ ^[0-9a-f]{64}$ ]]
+          apk="Kannova-$CODE-edition.apk"
+          tag="v$VERSION-$CODE"
+          printf '%s  %s\n' "$SHA256" "$apk" | sha256sum --check -
+          repo="repos/$GH_REPO"
+          # Skip stale jobs and never replace a release with the same or a lower version code.
+          [[ "$(gh api "$repo/branches/main" --jq .commit.sha)" == "$GITHUB_SHA" ]]
+          releases="$(gh api --paginate "$repo/releases?per_page=100" | jq -sc 'add // []')"
+          prior="$(jq -r '[.[] | select(.draft == false and .prerelease == false) | .assets[].name |
+            capture("^Kannova-(?<code>[0-9]+)-edition[.]apk$").code | tonumber] | max // 0' <<<"$releases")"
+          if (( prior >= CODE )); then
+            echo "Build $prior is already published. Skipping build $CODE."
+            exit 0
+          fi
+          draft="$(jq -c --arg t "$tag" '.[] | select(.tag_name == $t)' <<<"$releases")"
+          if [[ -z "$draft" ]]; then
+            gh release create "$tag" "$apk" --draft --target "$GITHUB_SHA" \
+              --title "Kannova $VERSION Edition · Build $CODE" --notes-file release-notes.txt
+            draft="$(gh api "$repo/releases?per_page=100" | jq -c --arg t "$tag" '.[] | select(.tag_name == $t)')"
+          fi
+          id="$(jq -er --arg commit "$GITHUB_SHA" --arg apk "$apk" '
+            select(.draft and .target_commitish == $commit and (.assets | length) == 1 and
+              .assets[0].name == $apk and .assets[0].state == "uploaded") | .assets[0].id' <<<"$draft")"
+          gh api -H 'Accept: application/octet-stream' "$repo/releases/assets/$id" > check.apk
+          printf '%s  check.apk\n' "$SHA256" | sha256sum --check -
+          gh release edit "$tag" --draft=false --latest
+          gh api "$repo/releases/latest" | jq -e --arg t "$tag" --arg apk "$apk" --arg id "$id" '
+            .tag_name == $t and .draft == false and .prerelease == false and
+            any(.assets[]; .name == $apk and (.id | tostring) == $id and .state == "uploaded")'

@@ -44,7 +44,7 @@ Open **⋮ → Main Control → Updates**. Kannova checks [the latest stable Git
 
 - Choose **Update** to download the new version. The first time, Android may ask you to allow installs from Kannova. Return from Settings and approve the installer if prompted.
 - **Auto-update** is off by default. Turn it on to download and request installation over an unmetered connection on launch. Android can still require confirmation. If an update finishes downloading while another app is open, return to **Updates** and choose **Confirm**.
-- Only a published stable release with a newer signed universal Edition APK can update the app. Editing a source file, pushing a commit or running the unsigned build workflow does not publish an update. See the [release guide](tools/edition/BUILD-EDITION.md#publish-an-edition-update).
+- Major builds for device testing are distributed through [GitHub Releases](https://github.com/ozaswei/kannova/releases). The app needs a newer signed universal Edition APK in the latest regular release. These builds can include features still under test. Routine code changes and unsigned workflow artifacts do not trigger updates. See the [release guide](tools/edition/BUILD-EDITION.md#publish-an-edition-update).
 - Kannova verifies the download size, SHA-256 digest when supplied by GitHub, package name, build number and signing certificate. If verification fails, keep the installed version. A build signed by a different developer cannot replace it.
 
 ## Air Remote

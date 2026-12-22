@@ -1,0 +1,6 @@
+{
+  "code": 415,
+  "version": "4.0a",
+  "sha256": "710573c13de7a65ea0bf21e17429f55c3448da37b191b789d6f90e9fc079b904",
+  "notes": "Kannova 4.0a Edition · Build 415 for device testing. Main Control now has direct shortcuts to Advanced Display and Extensions. Choose uBlock Origin or SponsorBlock at first launch or from Guide & setup. Air Remote adds page jumps, steadier scrolling across panels, microphone mute and guided Bluetooth recentering. Includes phone layout improvements."
+}
