@@ -104,6 +104,12 @@ public final class SecureRetry410Test {
             }
             X509Certificate c=(X509Certificate)keys(args[0]).getCertificate("fixture");
             check(SecureRetry410.fingerprint(c).matches("[0-9A-F]{2}(:[0-9A-F]{2}){31}"),"local presented SHA-256 fingerprint format");
+            long time=System.currentTimeMillis();
+            check(SecureRetry410.failureHint("https://localhost/test?token=secret",c,time).equals("localhost: certificate rejected. Check issuer and network"),"matching SAN does not imply trust or disclose the URL");
+            check(SecureRetry410.failureHint("https://watchseries.bar/home",c,time).contains("names do not match"),"unrelated test certificate distinguished from a date problem");
+            check(SecureRetry410.failureHint("https://localhost/",c,0).contains("not yet valid"),"clock precedes certificate");
+            check(SecureRetry410.failureHint("https://localhost/",c,Long.MAX_VALUE).contains("expired"),"clock after certificate");
+            check(SecureRetry410.failureHint("https://localhost/",null,time).contains("No certificate"),"missing certificate remains inconclusive");
             check(SecureRetry410.safeIssuer(c).contains("CN=localhost"),"actual presented issuer reported");
             System.out.println("SUMMARY PASS="+pass+" FAIL=0");
         }finally{ProxySelector.setDefault(original);}

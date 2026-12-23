@@ -31,7 +31,7 @@
 .method constructor <init>(Lcom/kannova/app/NavGuard39a;Lcom/kannova/app/ControlCenter;Ljava/lang/String;I)V
     .registers 5
 
-    .line 452
+    .line 456
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a$6;->val$g:Lcom/kannova/app/NavGuard39a;
 
     iput-object p2, p0, Lcom/kannova/app/NavGuard39a$6;->val$c:Lcom/kannova/app/ControlCenter;
@@ -50,7 +50,7 @@
 .method public pick(I)V
     .registers 5
 
-    .line 453
+    .line 457
     iget-object p1, p0, Lcom/kannova/app/NavGuard39a$6;->val$g:Lcom/kannova/app/NavGuard39a;
 
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a$6;->val$c:Lcom/kannova/app/ControlCenter;
@@ -62,6 +62,6 @@
     # invokes: Lcom/kannova/app/NavGuard39a;->retrySecure(Lcom/kannova/app/ControlCenter;Ljava/lang/String;I)V
     invoke-static {p1, v0, v1, v2}, Lcom/kannova/app/NavGuard39a;->access$19(Lcom/kannova/app/NavGuard39a;Lcom/kannova/app/ControlCenter;Ljava/lang/String;I)V
 
-    .line 454
+    .line 458
     return-void
 .end method

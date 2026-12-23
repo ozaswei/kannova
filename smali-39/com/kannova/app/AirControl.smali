@@ -38,7 +38,7 @@
 
 .field hideDelay:I
 
-.field private link:Lcom/kannova/app/AirLink;
+.field link:Lcom/kannova/app/AirLink;
 
 .field lockDelay:I
 

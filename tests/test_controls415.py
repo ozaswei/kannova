@@ -54,6 +54,8 @@ public class TextView {
     public void setPadding(int a,int b,int c,int d){}
     public boolean isAttachedToWindow(){return true;}
     public void setText(String name){title=name;}
+    public void setTextSize(float size){}
+    public void setTooltipText(String text){}
     public void setContentDescription(String text){}
     public void setMaxLines(int count){}
     public void setAutoSizeTextTypeUniformWithConfiguration(int a,int b,int c,int d){}
@@ -154,6 +156,7 @@ class VoicePeer399 {
     static boolean approved;
     static void choosePhone(AirPanel p){requests++; if(active!=null)active.streaming=false;}
     static boolean availableTV(MainActivity a){return approved;}
+    static void receiver(AirPanel p){if(approved)p.trustAction("Pair phone microphone",false,()->{});}
     static void chooseTV(MainActivity a){}
 }
 class VoiceCompanion399 {
@@ -194,6 +197,10 @@ public class ControlsTest {
         int[] display={7,9,4,8};i=0;
         for(Runnable r:c.buttons.values()){r.run();eq(a.action,"display"+display[i++]);}
         AirPanel p=new AirPanel();p.c.panel=p;
+        LinearLayout nav=new LinearLayout();
+        Remote415.reload(p,nav);eq(nav.views.size(),1);
+        ((TextView)nav.views.get(0)).click();eq(p.c.command,"panel reload");
+        p.c.bt=true;Remote415.reload(p,nav);eq(nav.views.size(),1);p.c.bt=false;
         LinearLayout rail=new LinearLayout();
         Remote415.boundary(p,rail,true);Remote415.boundary(p,rail,false);
         for(Object o:rail.views){
@@ -214,7 +221,7 @@ public class ControlsTest {
         p.mic415.click();eq(peer.muted415,false);
         eq(p.mic415.hold.apply(p.mic415),true);eq(peer.streaming,false);eq(p.mic415.title,"Microphone");
         Menu415.receiver(p);eq(p.trust,null);
-        VoicePeer399.approved=true;Menu415.receiver(p);eq(p.trust,"Paired phone microphone");
+        VoicePeer399.approved=true;Menu415.receiver(p);eq(p.trust,"Pair phone microphone");
         eq(Remote415.calibrationStore(p.a),"air_motion");
         p.c.bt=true;
         Remote415.boundary(p,rail,true);eq(rail.views.size(),2);

@@ -39,6 +39,35 @@ final class SecureRetry410 {
         // Keep HTTPS-only, generic protocol and Safe Browsing errors separate.
         return category==2 && (code==0x32 || code==0xb3);
     }
+    // Diagnostics only. This describes the presented leaf, never authorizes a connection.
+    static String failureHint(String address, X509Certificate leaf, long now) {
+        URI uri=candidate(address);
+        String name=uri==null?null:uri.getHost();
+        String label=(name==null?"Site":name)+": ";
+        if(leaf==null)return label+"certificate validation failed. No certificate details supplied";
+        try {
+            if(now<leaf.getNotBefore().getTime())return label+"certificate not yet valid. Check device time";
+            if(now>leaf.getNotAfter().getTime())return label+"certificate expired according to device time";
+            if(name!=null && !name.matches("[0-9.]+")) {
+                java.util.Collection<List<?>> alt=leaf.getSubjectAlternativeNames();
+                boolean dns=false,found=false;
+                if(alt!=null)for(List<?> entry:alt) {
+                    if(entry.size()<2 || !Integer.valueOf(2).equals(entry.get(0)) ||
+                            !(entry.get(1) instanceof String))continue;
+                    dns=true;
+                    String pattern=(String)entry.get(1);
+                    int dot=name.indexOf('.');
+                    if(name.equalsIgnoreCase(pattern) || (dot>0 && pattern.startsWith("*.")
+                            && name.substring(dot).equalsIgnoreCase(pattern.substring(1)))) {
+                        found=true;
+                        break;
+                    }
+                }
+                if(dns && !found)return label+"certificate names do not match this address";
+            }
+        } catch(Exception ignored) { /* Incomplete certificate data cannot identify the cause. */ }
+        return label+"certificate rejected. Check issuer and network";
+    }
     static boolean directRoute(URI u) {
         try {
             ProxySelector selector=ProxySelector.getDefault();

@@ -55,6 +55,9 @@
 
 .field private final callbacks:Ljava/util/concurrent/Executor;
 
+.field volatile micIdentity417:Ljava/lang/String;
+.field volatile micName417:Ljava/lang/String;
+.field temporaryVoice417:Ljava/lang/String;
 .field private volatile connected:Z
 
 .field private final decision:Ljava/util/concurrent/ArrayBlockingQueue;
@@ -295,8 +298,9 @@
 
     move-result-object p1
 
+    iput-object p1, p0, Lcom/kannova/app/AirLinkProtocol;->micName417:Ljava/lang/String;
     if-ne p2, v1, :cond_66
-
+    invoke-direct {p0, v0}, Lcom/kannova/app/AirLinkProtocol;->micPair417([B)V
     goto :goto_7b
 
     :cond_66
@@ -576,6 +580,9 @@
 
     iget-object v7, p2, Lcom/kannova/app/AirLinkProtocol$Ticket;->token:[B
 
+    if-eqz p3, :ticket417
+    invoke-direct {p0, v7}, Lcom/kannova/app/AirLinkProtocol;->micPair417([B)V
+    :ticket417
     invoke-virtual {v3, v7}, Ljava/io/DataOutputStream;->write([B)V
 
     invoke-virtual {v3, v5}, Ljava/io/DataOutputStream;->writeShort(I)V
@@ -651,6 +658,9 @@
 
     iget-object p2, p2, Lcom/kannova/app/AirLinkProtocol$Ticket;->token:[B
 
+    if-eqz p3, :unsaved417
+    invoke-direct {p0, p2}, Lcom/kannova/app/AirLinkProtocol;->micPair417([B)V
+    :unsaved417
     invoke-static {p2, v7}, Ljava/util/Arrays;->fill([BB)V
     :try_end_110
     .catchall {:try_start_107 .. :try_end_110} :catchall_161
@@ -1161,6 +1171,20 @@
 
     invoke-virtual {p0}, Ljavax/net/ssl/SSLSocket;->startHandshake()V
 
+    return-void
+.end method
+
+.method private micPair417([B)V
+    .registers 4
+    invoke-static {p1}, Lcom/kannova/app/AirLinkProtocol;->hash([B)[B
+    move-result-object v0
+    invoke-static {v0}, Lcom/kannova/app/AirLinkProtocol;->hash([B)[B
+    move-result-object v0
+    invoke-static {}, Ljava/util/Base64;->getEncoder()Ljava/util/Base64$Encoder;
+    move-result-object v1
+    invoke-virtual {v1, v0}, Ljava/util/Base64$Encoder;->encodeToString([B)Ljava/lang/String;
+    move-result-object v0
+    iput-object v0, p0, Lcom/kannova/app/AirLinkProtocol;->micIdentity417:Ljava/lang/String;
     return-void
 .end method
 
@@ -1960,6 +1984,7 @@
 
     :cond_20e
     :try_start_20e
+    invoke-direct {v1, v6}, Lcom/kannova/app/AirLinkProtocol;->micPair417([B)V
     invoke-static {v6, v9}, Ljava/util/Arrays;->fill([BB)V
     :try_end_211
     .catchall {:try_start_20e .. :try_end_211} :catchall_27a

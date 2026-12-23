@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda0;->f$0:Lcom/kannova/app/AirPanel;
 
-    invoke-static {v0, p1, p2}, Lcom/kannova/app/VoicePeer399;->lambda$5(Lcom/kannova/app/AirPanel;Landroid/content/DialogInterface;I)V
+    invoke-static {v0, p1, p2}, Lcom/kannova/app/VoicePeer399;->lambda$11(Lcom/kannova/app/AirPanel;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

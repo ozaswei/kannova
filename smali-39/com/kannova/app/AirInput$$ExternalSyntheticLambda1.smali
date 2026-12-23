@@ -30,7 +30,7 @@
     .line 0
     iget-object v0, p0, Lcom/kannova/app/AirInput$$ExternalSyntheticLambda1;->f$0:Lcom/kannova/app/AirInput;
 
-    invoke-static {v0}, Lcom/kannova/app/AirInput;->$r8$lambda$m7fPKzffVmE2Vzh8shA3t17zTSw(Lcom/kannova/app/AirInput;)V
+    invoke-virtual {v0}, Lcom/kannova/app/AirInput;->lambda$1$com-kannova-app-AirInput()V
 
     return-void
 .end method

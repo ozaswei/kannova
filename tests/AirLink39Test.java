@@ -114,6 +114,7 @@ public final class AirLink39Test {
             catch(IOException expected){check(true);}
         }
     }
+    static String approvedVoice;
     static void initial() throws Exception {
         try(Endpoint host = new Endpoint(); Endpoint phone = new Endpoint()) {
             host.host(); String qr = host.next();
@@ -135,6 +136,10 @@ public final class AirLink39Test {
             check(!phone.send("{}") && !host.send("{}"));
             host.approve(true,true);
             check(host.next().equals("connected") && phone.next().equals("connected"));
+            approvedVoice=host.micIdentity417;
+            check("Sampler".equals(host.micName417));
+            check(approvedVoice!=null&&approvedVoice.equals(phone.micIdentity417));
+            check(!approvedVoice.equals(Base64.getEncoder().encodeToString(known)));
             check(Arrays.equals(hash(saved.token),known) && !Arrays.equals(saved.token,Ticket.parse(qr).token));
             check(phone.send("Hello 🌟") && host.next().equals("Hello 🌟"));
             check(host.send("confirmed") && phone.next().equals("confirmed"));
@@ -154,6 +159,7 @@ public final class AirLink39Test {
             saved.token[0]^=1;
             phone.reconnect();
             check(host.next().equals("Saved • Sampler"));
+            check(approvedVoice.equals(host.micIdentity417));
             check(host.next().equals("connected") && phone.next().equals("connected"));
             int sent=0;
             for(int i=0;i<180;i++) {
@@ -210,6 +216,7 @@ public final class AirLink39Test {
             check(host.events.queue.isEmpty());
             phone.reconnect();
             check(host.next().equals("Saved • Sampler"));
+            check(approvedVoice.equals(host.micIdentity417));
             check(host.next().equals("connected")&&phone.next().equals("connected"));
             check(phone.send("ambient-typed URL") && host.next().equals("ambient-typed URL"));
             phone.close();
@@ -221,6 +228,7 @@ public final class AirLink39Test {
             host.hostTrusted();awaitAdvertisement();
             phone.reconnect();
             check(host.next().equals("Saved • Sampler"));
+            check(approvedVoice.equals(host.micIdentity417));
             check(host.next().equals("connected")&&phone.next().equals("connected"));
         }
         // Revocation must invalidate idle listener; no unauthenticated callback.

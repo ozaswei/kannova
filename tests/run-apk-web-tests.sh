@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 TEMP="$(mktemp -d)"
 trap 'rm -rf "$TEMP"' EXIT
 mkdir -p "$TEMP/tests" "$TEMP/src/main"
-cp "$HERE"/{GeckoExtensionTest.js,NetworkSyncTest.js,BrowserThemeTest.js,ThemeImageTest.js,BridgeNavigationTest.js} "$TEMP/tests/"
+cp "$HERE"/{GeckoExtensionTest.js,NetworkSyncTest.js,BrowserThemeTest.js,ThemeImageTest.js,VoiceDisplay417Test.js,BridgeNavigationTest.js} "$TEMP/tests/"
 python3 - "$APK" "$TEMP/src/main" <<'PY'
 import sys, zipfile, hashlib
 from pathlib import Path
@@ -28,6 +28,7 @@ node "$TEMP/tests/NetworkSyncTest.js"
 if [[ -n "${PLAYWRIGHT_MODULE:-}" && -n "${CHROMIUM_PATH:-}" ]]; then
   node "$TEMP/tests/BrowserThemeTest.js"
   node "$TEMP/tests/ThemeImageTest.js"
+  node "$TEMP/tests/VoiceDisplay417Test.js" "$TEMP/src/main/assets"
   node "$TEMP/tests/BridgeNavigationTest.js" "$TEMP/src/main/assets/kannova-extension/bridge.js"
 else
   echo "SKIP: Chromium fixtures require PLAYWRIGHT_MODULE and CHROMIUM_PATH"

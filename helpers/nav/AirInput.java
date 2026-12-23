@@ -15,8 +15,30 @@ import org.json.*;
 final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserver.OnWindowFocusChangeListener {
     static final int DEVICE = -36;
     private final MainActivity a;
-    private final Runnable timeout = this::cancel;
-    private final Runnable frame = this::flush;
+    private final Runnable timeout = this::expire;
+    private final Runnable frame = () -> flush(true);
+    private final Runnable endHover = this::finishHover;
+    private long hideAt, lastHover;
+    private View hoverTarget;
+    private void expire() {
+        long left=hideAt-SystemClock.uptimeMillis();
+        if (left>0) a.handler.postDelayed(timeout,left);
+        else cancel();
+    }
+    private void finishHover() {
+        View v=hoverTarget;
+        hoverTarget=null;
+        if(v!=null && v==host && drag==null && v==target()) hover(v,SystemClock.uptimeMillis());
+    }
+    private void hover(View v,long t) {
+        lastHover=t;
+        MotionEvent e=MotionEvent.obtain(t,t,MotionEvent.ACTION_HOVER_MOVE,localX(v),localY(v),0);
+        e.setSource(InputDevice.SOURCE_MOUSE);
+        try {v.dispatchGenericMotionEvent(e);} finally {e.recycle();}
+    }
+    private void stopHover() {
+        if (hoverTarget!=null) { a.handler.removeCallbacks(endHover); hoverTarget=null; }
+    }
     private final Cursor cursor = new Cursor();
     private View drag, pending, host, overlayHost;
     private boolean edgeHighlighted;
@@ -83,6 +105,8 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
         pending = null;
         pendingX = pendingY = 0;
         a.handler.removeCallbacks(timeout);
+        hideAt=lastHover=0;
+        stopHover();
         View old = drag;
         drag = null;
         if (old != null && old.isAttachedToWindow()) touch(old,MotionEvent.ACTION_CANCEL);
@@ -116,14 +140,14 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
         cursor.invalidateSelf();
         // Sender's configured hide interval is authoritative. This fallback
         // covers a dropped hide packet and never changes the input preference.
-        a.handler.removeCallbacks(timeout);
-        a.handler.postDelayed(timeout,10500L);
+        if (hideAt==0) a.handler.postDelayed(timeout,10500L);
+        hideAt=SystemClock.uptimeMillis()+10500L;
     }
-    private void flush() {
+    private void flush(boolean fromFrame) {
         View v=pending;
         if (v==null) return;
         pending=null;
-        v.removeCallbacks(frame);
+        if (!fromFrame) v.removeCallbacks(frame);
         if (v!=target() || (drag!=null && drag!=v)) { cancel(); return; }
         a.x=InputPolicy.position(a.x,pendingX,a.root.getWidth());
         a.y=InputPolicy.position(a.y,pendingY,a.root.getHeight());
@@ -131,9 +155,15 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
         if (drag!=null) touch(v,MotionEvent.ACTION_MOVE);
         else {
             long t=SystemClock.uptimeMillis();
-            MotionEvent e=MotionEvent.obtain(t,t,MotionEvent.ACTION_HOVER_MOVE,localX(v),localY(v),0);
-            e.setSource(InputDevice.SOURCE_MOUSE);
-            try {v.dispatchGenericMotionEvent(e);} finally {e.recycle();}
+            // Paint the cursor every frame. Coalesce costly browser hover dispatches,
+            // including a final position when the pointer comes to rest.
+            if (fromFrame && a.tv && a.activeControls==null && v==a.activeView()
+                    && t-lastHover<33) {
+                if (hoverTarget==null) {
+                    hoverTarget=v;
+                    a.handler.postDelayed(endHover,33-(t-lastHover));
+                }
+            } else { stopHover(); hover(v,t); }
         }
         reveal(v);
     }
@@ -215,12 +245,15 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
         try {
             JSONObject msg=new JSONObject(json);
             String op=msg.optString("op");
-            if (op.equals("hide")||LegacyDialogs.blocksRemote(a)) {cancel();return;}
+            if (op.equals("hide")) {cancel();return;}
             View v=target();
             if (v==null) {cancel();return;}
             if ((host!=null && host!=v) || (pending!=null && pending!=v) || (drag!=null && drag!=v)) cancel();
-            if (!op.equals("move")) flush();
-            if (v!=target()) return;
+            if (!op.equals("move")) {
+                flush(false);
+                if (hoverTarget!=null) { a.handler.removeCallbacks(endHover); finishHover(); }
+                if (v!=target()) return;
+            }
             ControlCenter cc=a.activeControls;
             boolean legacy=LegacyDialogs.focused(a)!=null;
             if(legacy&&!LegacyDialogs.allowRemoteOp(op))return;
@@ -245,6 +278,9 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
                 case "url": case "urlField":
                     cancel(); AirUi39a.remoteTyping(a);
                     AirUi39a.stageUrl(a,msg.getString("url")); return;
+                case "reload":
+                    if (webOnly && a.web!=null && a.nativeVideo==null) { cancel(); a.web.reload(); }
+                    return;
                 case "home":
                     String url=a.home.isEmpty()?"https://www.amazon.ca/":a.home;
                     if (url!=null) { cancel(); if (cc!=null) cc.closeAll(); a.open(url); }
@@ -268,7 +304,7 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
                         cc.scroll.fullScroll(op.equals("top")?View.FOCUS_UP:View.FOCUS_DOWN);
                     }else if(webOnly&&a.web!=null&&a.nativeVideo==null&&a.fullscreen==null){
                         a.web.panelBoundary(op,localX(a.root)/Math.max(1,a.root.getWidth()),
-                            localY(a.root)/Math.max(1,a.root.getHeight()));
+                            localY(a.root)/Math.max(1,a.root.getHeight()),json);
                     }
                     return;
                 case "rewind":

@@ -7,17 +7,17 @@
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/kannova/app/VoicePeer399;
+.field public final synthetic f$0:Lcom/kannova/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/kannova/app/VoicePeer399;)V
+.method public synthetic constructor <init>(Lcom/kannova/app/MainActivity;)V
     .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda7;->f$0:Lcom/kannova/app/VoicePeer399;
+    iput-object p1, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda7;->f$0:Lcom/kannova/app/MainActivity;
 
     return-void
 .end method
@@ -28,9 +28,9 @@
     .registers 2
 
     .line 0
-    iget-object v0, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda7;->f$0:Lcom/kannova/app/VoicePeer399;
+    iget-object v0, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda7;->f$0:Lcom/kannova/app/MainActivity;
 
-    invoke-virtual {v0}, Lcom/kannova/app/VoicePeer399;->lambda$8$com-kannova-app-VoicePeer399()V
+    invoke-static {v0}, Lcom/kannova/app/VoicePeer399;->lambda$1(Lcom/kannova/app/MainActivity;)V
 
     return-void
 .end method

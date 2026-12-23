@@ -1215,6 +1215,15 @@
 
     .line 160
     :cond_175
+    # Register even when the local approval page just became a connected panel.
+    iget-object v1, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
+    iget-boolean v2, v1, Lcom/kannova/app/AirControl;->receiver:Z
+    if-eqz v2, :normal417
+    iget-boolean v2, v1, Lcom/kannova/app/AirControl;->connected:Z
+    if-eqz v2, :normal417
+    iget-object v1, p0, Lcom/kannova/app/AirPanel;->dialog:Landroid/app/Dialog;
+    invoke-static {v1}, Lcom/kannova/app/LegacyDialogs;->show(Landroid/app/Dialog;)V
+    :normal417
     invoke-direct {p0}, Lcom/kannova/app/AirPanel;->resize()V
 
     return-void
@@ -3829,6 +3838,8 @@
     move-result-object v1
 
     invoke-direct {p0, v12, v1, v10}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
+
+    invoke-static {p0, v12}, Lcom/kannova/app/Remote415;->reload(Lcom/kannova/app/AirPanel;Landroid/widget/LinearLayout;)V
 
     .line 320
     new-instance v1, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda39;

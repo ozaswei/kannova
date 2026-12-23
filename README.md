@@ -2,11 +2,11 @@
 
 Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
 
-**4.0b Edition · build 416 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+**4.0c Edition · build 417 · Android 8.0+ · ARM64, ARMv7 and x86_64**
 
 [Getting started](#getting-started) · [Updates](#updates) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> [Download the signed 4.0b APK](https://github.com/ozaswei/kannova/releases/download/v4.0b-416/Kannova-416-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Build 416 links the app and website themes and improves contrast for transparent logos. Install over 4.0a to keep your existing settings. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> [Download the signed 4.0c APK](https://github.com/ozaswei/kannova/releases/download/v4.0c-417/Kannova-417-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Update both the phone and TV to build 417 to use the new Air Remote Reload button. Install over 4.0b to keep your existing settings. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
 
@@ -14,7 +14,7 @@ On first launch, select **Extensions** to review uBlock Origin and SponsorBlock.
 
 1. On a device with Kannova installed, select **⋮** to open **Main Control**. A TV remote, mouse, touch or paired phone can operate the menu.
 2. Enter a website address and choose **Go**. Choose **Set start page** to make that address your home. **Home** returns there and **Reload** refreshes the current page. If the last site opens instead, check **Settings → Restore last page**.
-3. Choose **+ Add bookmark** to save the current page. **Already bookmarked** indicates that the page has been saved. Select a bookmark to open it. Use **Manage bookmarks** to rename, reorder or remove entries and undo the last removal.
+3. Choose **+ Add bookmark** to save the current page. **Already bookmarked** indicates that the page has been saved. The first six saved links appear under **Top 6 bookmarks** in the order you set. Choose **View all & manage** for the complete list, bookmark settings, renaming, reordering, removal and undo. Move a link into the first six to put it on Main Control.
 4. Use **Back** in a settings panel to return to the previous menu. **×** dismisses Main Control. **Close app** exits Kannova.
 
 ### Main Control
@@ -41,6 +41,8 @@ On first launch, select **Extensions** to review uBlock Origin and SponsorBlock.
 1. Open **Main Control → Advanced Display → App & website theme**. Pick Soft Light, Midnight Dark, AMOLED Black or a matte color. Automatic uses local time. The menu, text, address field and floating button follow your choice. The current page updates without a reload.
 2. Choosing a shared theme clears the override on the current site. To change just one website, choose **Theme for this site**. Overrides on other sites stay in place. For an independent menu color, open **More display options → Menu color only**.
 3. For an unchanged page, choose **Original website**. This is the default. Use this option for a site that draws its own interface, or if a complex background makes text hard to read.
+
+On a paired TV you can point at the rendering strategy or site theme with Air Remote. Select **Use app theme** at the top of the site list to clear the override. YouTube uses a lighter stylesheet around the player. Sign-in and verification screens may retain their original colours.
 
 **Automatic (adaptive)** adjusts colors for readable text and checks visible images on changed backgrounds. On a dark page, a transparent black logo can disappear. When the theme detects that contrast loss, it puts a light background behind the logo. The reverse applies to pale logos. The effect is removable and preserves the image file, dimensions and transparency.
 
@@ -86,11 +88,13 @@ If Android closes Kannova after installation, open it again from your apps and c
 | Tap with four fingers | Toggle video fullscreen |
 | Swipe four fingers up | Open Tabs & history |
 
-The remote also has direction keys, click buttons, Home, Back, Main Control, volume, scrolling, **Top**, **Bottom**, **−10s**, **+10s**, playback and fullscreen. Gesture support varies by phone and remote mode.
+The remote also has direction keys, click buttons, Back, Home, **↻ Reload website**, Main Control, volume, scrolling, **Top**, **Bottom**, **−10s**, **+10s**, playback and fullscreen. Gesture support varies by phone and remote mode.
 
 - **Motion** starts locked. Enable motion, aim at the screen and use **Recenter**. Use five-point calibration if the pointer drifts near the edges. Adjust sensitivity, tremor reduction, idle lock and cursor timeout in remote settings. Lock motion before putting the phone down.
 - **Scrolling** starts under the pointer. Continue scrolling to stay on that panel or page even when content passes under the pointer, including with Motion on. Pause briefly or move the pointer deliberately to select another pane. Tap **Top** or **Bottom** beside the touchpad for a page jump. Hold one to jump within a panel. A modal keeps its own focus. Set sensitivity to **Fine**, **Balanced** or **Fast** and adjust the distance per tap.
 - **Type** opens the phone editor. Focus a supported field on the TV first. Use **Apply to TV** for text edits or **Send URL to TV** to fill the address field, then choose **Go** on the TV. Protected fields and sensitive addresses are excluded from remote readback.
+
+**Reload website** refreshes the current page on a paired Kannova display. Close any open dialog first. In Wi-Fi mode, pointer drawing follows the display frame cycle. TV websites receive fewer hover events during rapid movement, including the final position. Click, drag and scroll commands remain separate.
 
 ## Ad protection
 
@@ -118,7 +122,15 @@ Open **Main Control → Extensions → Install SponsorBlock**. Review the permis
 - **Picture-in-picture** floats an eligible playing video on supported devices. Allow picture-in-picture in Android settings. Select the floating player to return.
 - **Download video** discovers direct media a page exposes. Choose an available file or enter a direct URL when offered. Open **Download library** to manage saved files. Only save media you have permission to download. Encrypted players, live streams and segmented media may have no direct file.
 - **Voice and audio** require Android and site permission. Use **Settings → Troubleshooting → Device and voice check** for microphone and speaker tests. Available audio routes depend on the Android version and device.
-- **Paired microphone** is experimental. Use a regular Wi-Fi pairing and open the supported Discord page on the TV. Approve **Paired phone microphone** in Air Remote on the TV, then tap **Microphone** on the phone, grant permission and confirm streaming. Tap **Mute mic** to send silence or **Unmute** to resume. Muting keeps capture active. Hold the microphone button to stop capture. The receiving device retains its audio output route. An actual call still depends on Discord accepting the browser and audio stream.
+
+### Use your phone as a Discord input
+
+1. Update both devices. Connect a saved Wi-Fi Air Remote, open a Discord channel on the TV and choose **Main Control → Air Remote → Pair phone microphone**. Approve on the TV. **Paired** means the phone is trusted and does not mean the microphone is recording.
+2. Tap **Microphone** on the phone. Grant Android microphone access if asked. Tap again after granting permission and confirm the TV the first time. Saved pairings remember the approval. A one-time connection needs fresh consent after a disconnect.
+3. Within a minute, open Discord's **Voice & Video → Input Device** and select the phone model ending in **(Kannova)**. **Default** keeps the TV microphone. If the browser or Discord cannot list or accept the offered input, the TV input remains available. This feature is experimental.
+4. Tap **Mute mic** to send silence while capture remains active. Hold the microphone button to stop. Leaving the page, backgrounding Kannova, disconnecting or reaching ten minutes also ends the stream. Tap **Paired** on the TV to revoke microphone access while keeping Air Remote connected.
+
+For sound, use **Air Remote → TV audio output** and pick an available Android route. Some TVs use their own **Speakers** or **Audio system** setting. **Resume Discord audio** retries paused call audio streams. The Discord browser interface may still show its desktop-only output notice.
 
 ## Troubleshooting
 
@@ -126,9 +138,11 @@ Open **Main Control → Extensions → Install SponsorBlock**. Review the permis
 | --- | --- |
 | The TV interface is too large | Adjust **Advanced Display → Page size for this site** and desktop layout. Check **Cursor & input** for the current cursor mode. |
 | The remote cannot find the TV | Check that both devices can reach each other on the LAN, Kannova is open and the saved pairing is current. Guest Wi-Fi can isolate devices. |
+| Video repeatedly pauses to load | **Main Control → Diagnostics** can identify a continuous 12-second wait or three recoveries from short stalls within a minute. Embedded players may hide events. Try Auto or a lower quality in the player. |
+| YouTube stops after a seek | A supported decode or network error immediately after a timeline jump can trigger one retry at the requested time. Ordinary buffering does not trigger a reload. |
 | The player ignores seek or fullscreen | Try the player's own button. Embedded players can restrict browser access to video controls. |
 | An extension fails to start | Open a normal session, refresh the extension inventory and use **Retry verified bundled install** if offered. Review list status before handing over network filtering. |
-| A certificate warning appears | Verify the address and device clock. Use connection diagnostics. Keep certificate checks enabled. An invalid site certificate needs correction by the site operator. |
+| A certificate warning appears | Open **Main Control → Diagnostics** before navigating away. Check the device clock, failed host and certificate dates when available. **Check & retry secure connection** tests Android trust and retries the same URL only after a successful check. Gecko still verifies the certificate. A different device or network can see a different certificate. |
 | A site asks for verification | Complete a legitimate site challenge directly. Never allow notifications or install a file just to dismiss a suspicious prompt. |
 
 ## Build and test
@@ -147,7 +161,7 @@ cd kannova
 ./build.sh
 ```
 
-The universal package is `build/Kannova-416-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+The universal package is `build/Kannova-417-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
 
 The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
 
@@ -156,6 +170,10 @@ The [Android project inputs](android/) include the manifest, app resources and s
 After a build, run `python3 tests/test_controls415.py` from this directory. This checks the actual Java menu and remote callbacks with simulated Android controls. Run `TOOLS="${KANNOVA_TOOLS:-$PWD/.k39a-tools}" python3 tests/test_legacy_dialogs39a2.py` for modal ownership, shortcuts and local-only consent checks.
 
 Run `bash tests/run-apk-web-tests.sh path/to/Kannova.apk` to test the packaged web assets. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` for the browser cases. These cover continuous scrolling across moving panels, deliberate retargeting, page jumps, rotation, header fitting, text contrast, PNG, WebP and SVG logos, image cache reuse and theme restoration. A simulated phone or browser cannot verify physical sensors, room audio or third-party voice acceptance.
+
+### Check the phone input in Firefox
+
+Run `python3 tests/FirefoxPhoneInput417.py --firefox /path/to/firefox --driver /path/to/geckodriver --asset assets/kannova-extension/voice-source.js --report /tmp/phone-input.json` with OpenSSL and NSS certutil available. This test installs a temporary extension in an isolated desktop profile, substitutes a local HTTPS origin in the test copy and passes a silent frame. It checks named input selection, a live track, termination and restoration of native device methods across extension boundaries. It does not join a call.
 
 ### Run the ad-protection checks without an APK
 

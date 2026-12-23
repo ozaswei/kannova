@@ -236,7 +236,7 @@ final class NavGuard39a {
             if(g.validSession() && g.documentGeneration==token && g.errorCode==0) {
                 g.pageState="Page loading ended before completion";
                 g.clearFailedPage();
-                if(g.blockedLoop==0)g.notice("Page did not finish loading. See Settings > Troubleshooting.");
+                if(g.blockedLoop==0)g.notice("Page did not finish loading. See Main Control > Diagnostics.");
             }
         }},300L);
     }
@@ -315,7 +315,10 @@ final class NavGuard39a {
         g.certificateDetail="";
         g.failedSecureUrl=null;
         if(SecureRetry410.isBadCertificate(g.errorCode,g.errorCategory)) {
-            g.certificateDetail=certificateInfo(error==null?null:error.certificate,System.currentTimeMillis());
+            long now=System.currentTimeMillis();
+            g.pageState=SecureRetry410.failureHint(uri,error.certificate,now);
+            g.certificateDetail=certificateInfo(error.certificate,now)
+                +(g.errorCode==0xb3?"\nThis site requires a valid secure connection.":"");
             // Do not convert HTTP to HTTPS, normalize to another hostname, or offer an override.
             if(SecureRetry410.candidate(uri)!=null && uri.equals(MainActivity.safeUrl(uri)))
                 g.failedSecureUrl=uri;
@@ -323,7 +326,7 @@ final class NavGuard39a {
             g.certificateDetail=certificateInfo(error.certificate,System.currentTimeMillis());
         }
         g.clearFailedPage();
-        g.notice(g.pageState+". See Settings > Troubleshooting.");
+        g.notice(g.pageState+". See Main Control > Diagnostics.");
         // Engine retains authority; no TLS exception, custom CA, HTTP downgrade or automatic retry.
     }
     private void retrySecure(final ControlCenter c, final String uri, final int token) {
@@ -410,9 +413,9 @@ final class NavGuard39a {
             if(code>=0 && code<=4) {g.mediaCode=code;g.mediaStatus="";}
         } else {
             String s=msg.optString("mediaStatus");
-            if("waiting".equals(s) || "playing".equals(s)) {
+            if("waiting".equals(s) || "playing".equals(s) || "rebuffered".equals(s)) {
                 g.mediaStatus=s;
-                if("playing".equals(s))g.mediaCode=-1;
+                if(!"waiting".equals(s))g.mediaCode=-1;
             }
         }
         return true;
@@ -427,6 +430,7 @@ final class NavGuard39a {
             default:break;
         }
         if("waiting".equals(mediaStatus))return "Player reported continuous buffering (12+ seconds).";
+        if("rebuffered".equals(mediaStatus))return "Playback resumed after repeated buffering. Try Auto or a lower quality in the player.";
         if("playing".equals(mediaStatus))return "Player reported resumed playback.";
         return "No top-frame playback error reported. Embedded players may not expose diagnostics.";
     }

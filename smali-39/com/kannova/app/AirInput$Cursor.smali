@@ -30,10 +30,10 @@
 .method private constructor <init>()V
     .registers 3
 
-    .line 31
+    .line 53
     invoke-direct {p0}, Landroid/graphics/drawable/Drawable;-><init>()V
 
-    .line 32
+    .line 54
     new-instance v0, Landroid/graphics/Paint;
 
     const/4 v1, 0x1
@@ -42,14 +42,14 @@
 
     iput-object v0, p0, Lcom/kannova/app/AirInput$Cursor;->paint:Landroid/graphics/Paint;
 
-    .line 31
+    .line 53
     return-void
 .end method
 
 .method synthetic constructor <init>(Lcom/kannova/app/AirInput$Cursor;)V
     .registers 2
 
-    .line 31
+    .line 53
     invoke-direct {p0}, Lcom/kannova/app/AirInput$Cursor;-><init>()V
 
     return-void
@@ -60,7 +60,7 @@
 .method public draw(Landroid/graphics/Canvas;)V
     .registers 6
 
-    .line 35
+    .line 57
     invoke-virtual {p0}, Lcom/kannova/app/AirInput$Cursor;->getBounds()Landroid/graphics/Rect;
 
     move-result-object v0
@@ -77,7 +77,7 @@
 
     move-result v1
 
-    .line 36
+    .line 58
     iget-boolean v2, p0, Lcom/kannova/app/AirInput$Cursor;->halo:Z
 
     if-eqz v2, :cond_29
@@ -102,7 +102,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 37
+    .line 59
     :cond_29
     iget-object v2, p0, Lcom/kannova/app/AirInput$Cursor;->paint:Landroid/graphics/Paint;
 
@@ -122,7 +122,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 38
+    .line 60
     iget-object v2, p0, Lcom/kannova/app/AirInput$Cursor;->paint:Landroid/graphics/Paint;
 
     const/4 v3, -0x1
@@ -137,7 +137,7 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 39
+    .line 61
     iget-object v2, p0, Lcom/kannova/app/AirInput$Cursor;->paint:Landroid/graphics/Paint;
 
     iget v3, p0, Lcom/kannova/app/AirInput$Cursor;->color:I
@@ -156,14 +156,14 @@
 
     invoke-virtual {p1, v0, v1, v2, v3}, Landroid/graphics/Canvas;->drawCircle(FFFLandroid/graphics/Paint;)V
 
-    .line 40
+    .line 62
     return-void
 .end method
 
 .method public getOpacity()I
     .registers 2
 
-    .line 43
+    .line 65
     const/4 v0, -0x3
 
     return v0
@@ -172,7 +172,7 @@
 .method public setAlpha(I)V
     .registers 3
 
-    .line 41
+    .line 63
     iget-object v0, p0, Lcom/kannova/app/AirInput$Cursor;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -183,7 +183,7 @@
 .method public setColorFilter(Landroid/graphics/ColorFilter;)V
     .registers 3
 
-    .line 42
+    .line 64
     iget-object v0, p0, Lcom/kannova/app/AirInput$Cursor;->paint:Landroid/graphics/Paint;
 
     invoke-virtual {v0, p1}, Landroid/graphics/Paint;->setColorFilter(Landroid/graphics/ColorFilter;)Landroid/graphics/ColorFilter;

@@ -16,6 +16,15 @@ final class Remote415 {
         p.cell415(row,new android.widget.Space(p.a),1f);
     }
 
+    static void reload(AirPanel p, LinearLayout row) {
+        if (p.c.hid()) return;
+        TextView key=p.button415("\u21bb",false,()->p.c.op("reload"));
+        key.setTextSize(23);
+        key.setContentDescription("Reload website");
+        key.setTooltipText("Reload website");
+        p.cell415(row,key,1f);
+    }
+
     static void boundary(AirPanel p,LinearLayout rail,boolean top) {
         if (p.c.hid()) return; // Standard Bluetooth mouse reports have a relative wheel.
         String op=top?"top":"bottom";

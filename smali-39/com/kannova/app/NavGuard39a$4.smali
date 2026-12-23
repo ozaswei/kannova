@@ -97,7 +97,7 @@
 
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a$4;->val$g:Lcom/kannova/app/NavGuard39a;
 
-    const-string v1, "Page did not finish loading. See Settings > Troubleshooting."
+    const-string v1, "Page did not finish loading. See Main Control > Diagnostics."
 
     # invokes: Lcom/kannova/app/NavGuard39a;->notice(Ljava/lang/String;)V
     invoke-static {v0, v1}, Lcom/kannova/app/NavGuard39a;->access$16(Lcom/kannova/app/NavGuard39a;Ljava/lang/String;)V

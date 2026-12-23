@@ -752,6 +752,15 @@
         // this connection could replay state or act on stale user input.
         established=true; cancelRetry();
         const url=location.href;
+        if(msg.resumeVoice417){
+            if(window===top && location.origin==="https://discord.com" && location.pathname.startsWith("/channels/")){
+                for(const el of document.querySelectorAll("audio,video")){
+                    if(!el.paused||el.muted||!el.srcObject?.getAudioTracks?.().some(t=>t.readyState==="live"&&t.enabled))continue;
+                    try{await el.play();}catch(_){}
+                }
+            }
+            return;
+        }
         if(msg.voice399){globalThis.KannovaVoiceSource399?.receive(msg,post);return;}
         try {
             if (msg.config) { configure(msg.config); acknowledgedURL = msg.url; }
@@ -774,7 +783,7 @@
     function changed() {
         if (lastURL===location.href) return;
         globalThis.KannovaVoiceSource399?.stop();
-        lastURL=location.href;
+        lastURL=location.href;seekReset();
         clearMediaWait(); restoreMediaFit(); unfit(); reportedState=""; reportedAt=-Infinity;
         reset();
         ready();
@@ -782,6 +791,47 @@
     // User-requested controls for visible same-origin HTML5 media. Cross-origin
     // players remain opaque. A fullscreen-permitted top-level iframe can be
     // visually fitted by its own parent without touching its media internals.
+    // A native YouTube seek can end in a fatal MediaSource error. Do not
+    // reload blob URLs or touch streams that are merely buffering. Allow
+    // one same-video timestamp recovery per real scrub, never on load.
+    let scrubUntil=0, lastRetry=-Infinity, seek=null, seekTimer=0;
+    const watchPage=()=>location.protocol==="https:"&&
+        /^(www\.|m\.)?youtube\.com$/.test(location.hostname)&&location.pathname==="/watch"&&
+        /^[A-Za-z0-9_-]{11}$/.test(new URL(location.href).searchParams.get("v")||"");
+    const regularVideo=v=>watchPage()&&!challenge()&&v?.isConnected&&
+        Number.isFinite(v.duration)&&v.duration>0&&v.closest?.("#movie_player")&&!v.closest(".ad-showing");
+    function seekReset(){clearTimeout(seekTimer);seek=null;scrubUntil=0;}
+    function markSeek(v,target){
+        if(!regularVideo(v)||!Number.isFinite(target)||target<0||target>=v.duration)return;
+        seek={v,url:location.href,target,at:performance.now()};
+    }
+    function retryAt(position){
+        const url=new URL(location.href);
+        url.searchParams.set("t",Math.max(0,Math.floor(position))+"s");
+        if(/^#t=/.test(url.hash))url.hash="";
+        seekReset();lastRetry=performance.now();
+        if(url.href===location.href)location.reload();else location.replace(url.href);
+    }
+    function fatalSeek(v,code){
+        const pending=seek;
+        if(!pending||pending.v!==v||![2,3].includes(code))return;
+        clearTimeout(seekTimer);
+        seekTimer=setTimeout(()=>{
+            if(seek!==pending||pending.url!==location.href||!watchPage()||challenge()||document.hidden||
+                !v.isConnected||v.error?.code!==code||v.closest?.(".ad-showing")||
+                performance.now()-pending.at>15000||performance.now()-lastRetry<60000)return;
+            retryAt(pending.target);
+        },1800);
+    }
+    for(const kind of ["pointerdown","pointerup","keydown"])document.addEventListener(kind,event=>{
+        if(!event.isTrusted||!watchPage()||!event.target?.closest?.("#movie_player .ytp-progress-bar, #movie_player .ytp-progress-bar-container, #movie_player [role=slider]"))return;
+        if(kind==="keydown"&&!["ArrowRight","ArrowLeft","Home","End"].includes(event.key))return;
+        scrubUntil=performance.now()+2500;
+    },true);
+    document.addEventListener("seeking",event=>{
+        if(event.isTrusted&&scrubUntil>performance.now())markSeek(event.target,event.target.currentTime);
+    },true);
+    document.addEventListener("playing",event=>{if(seek&&seek.v===event.target)seekReset();},true);
     let mediaFit=null;
     function restoreMediaFit() {
         const f=mediaFit; mediaFit=null;
@@ -901,7 +951,7 @@
                 if(Number.isFinite(v.duration))next=Math.min(next,v.duration);
                 else if(v.seekable.length)next=Math.max(v.seekable.start(0),Math.min(next,v.seekable.end(v.seekable.length-1)));
                 else return "This media does not expose a seekable position.";
-                v.currentTime=next;
+                markSeek(v,next);v.currentTime=next;
             }else if(action==="mute")v.muted=true;
             else if(action==="unmute"){v.muted=false;v.volume=1;}
             else if(action.startsWith("speed:")){
@@ -912,6 +962,9 @@
                 v.style.objectFit=fit;
             }else if(action==="retry"){
                 const p=v.currentTime,resume=!v.paused;
+                if(watchPage()&&!challenge()&&v.closest?.("#movie_player")&&!v.closest(".ad-showing")){
+                    retryAt(seek?.v===v?seek.target:Number.isFinite(p)?p:0);return "Retrying video";
+                }
                 v.addEventListener("loadedmetadata",()=>{try{if(v.isConnected&&Number.isFinite(p)){v.currentTime=p;if(resume)v.play().catch(()=>{});}}catch(_){}},{once:true});
                 v.load();
             }else if(action==="diagnostic"){
@@ -928,6 +981,10 @@
     // Source URL is the existing native port's current-document guard only.
     // Cross-origin iframe media remains opaque; don't pierce its sandbox.
     let waitingTimer=0, waitingMedia=null, reportedState="", reportedAt=-Infinity;
+    // A series of short stalls never reaches the sustained 12-second alarm.
+    // Keep only three local timestamps per element. Ignore initial load and seeking.
+    const resumes=new WeakMap();
+    let waitAt=0;
     function clearMediaWait() {
         if(waitingTimer)clearTimeout(waitingTimer);
         waitingTimer=0; waitingMedia=null;
@@ -946,6 +1003,7 @@
         if(!event.isTrusted || !isMedia(el))return;
         if(waitingMedia===el)clearMediaWait();
         const code=Number(el.error?.code);
+        fatalSeek(el,code);
         mediaReport("mediaError", Number.isInteger(code)&&code>=1&&code<=4?code:0);
     },true);
     function mediaWait(event) {
@@ -953,6 +1011,7 @@
         if(!event.isTrusted || !isMedia(el)||el.paused||el.ended||el.readyState>=3)return;
         if(waitingTimer&&waitingMedia===el)return;
         clearMediaWait(); waitingMedia=el;
+        waitAt=!el.seeking && el.currentTime>0 ? performance.now() : -1;
         waitingTimer=setTimeout(()=>{
             const current=waitingMedia;
             clearMediaWait();
@@ -964,9 +1023,27 @@
     for(const name of ["timeupdate","pause","ended","seeking","playing"])document.addEventListener(name,event=>{
         const el=event.target;
         if(!event.isTrusted||!isMedia(el))return;
-        if(waitingMedia===el&&(name!=="timeupdate"||el.readyState>=3))clearMediaWait();
+        if(waitingMedia===el&&(name!=="timeupdate"||el.readyState>=3)){
+            const now=performance.now();
+            if((name==="playing"||name==="timeupdate") && !el.paused && !el.seeking &&
+                    waitAt>=0 && now-waitAt>=650 && el.isConnected){
+                const previous=resumes.get(el);
+                const times=previous && previous.url===location.href ?
+                    previous.times.filter(t=>now-t<60000).slice(-2) : [];
+                times.push(now);
+                resumes.set(el,{url:location.href,times});
+                if(times.length===3)mediaReport("mediaStatus","rebuffered");
+            }
+            clearMediaWait();
+        }
         if(name==="playing"&&/^media(?:Status:waiting|Error:)/.test(reportedState))
             mediaReport("mediaStatus","playing");
+    },true);
+    document.addEventListener("emptied",event=>{
+        if(event.isTrusted&&isMedia(event.target)){
+            resumes.delete(event.target);
+            if(waitingMedia===event.target)clearMediaWait();
+        }
     },true);
     window.addEventListener("pagehide",clearMediaWait);
 

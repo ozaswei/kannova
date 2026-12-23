@@ -35,7 +35,7 @@
 .method constructor <init>(Lcom/kannova/app/NavGuard39a$5;Lcom/kannova/app/MainActivity;Lcom/kannova/app/ControlCenter;ILjava/lang/String;I)V
     .registers 7
 
-    .line 349
+    .line 352
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a$5$1;->this$1:Lcom/kannova/app/NavGuard39a$5;
 
     iput-object p2, p0, Lcom/kannova/app/NavGuard39a$5$1;->val$a:Lcom/kannova/app/MainActivity;
@@ -58,7 +58,7 @@
 .method public run()V
     .registers 3
 
-    .line 350
+    .line 353
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a$5$1;->this$1:Lcom/kannova/app/NavGuard39a$5;
 
     # getter for: Lcom/kannova/app/NavGuard39a$5;->this$0:Lcom/kannova/app/NavGuard39a;
@@ -89,7 +89,7 @@
 
     if-eqz v0, :cond_5a
 
-    .line 351
+    .line 354
     iget v0, p0, Lcom/kannova/app/NavGuard39a$5$1;->val$token:I
 
     iget-object v1, p0, Lcom/kannova/app/NavGuard39a$5$1;->this$1:Lcom/kannova/app/NavGuard39a$5;
@@ -128,7 +128,7 @@
 
     goto :goto_5a
 
-    .line 352
+    .line 355
     :cond_3d
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a$5$1;->val$a:Lcom/kannova/app/MainActivity;
 
@@ -140,14 +140,14 @@
 
     invoke-virtual {v0, v1}, Lcom/kannova/app/MainActivity;->toast(Ljava/lang/String;)V
 
-    .line 353
+    .line 356
     iget v0, p0, Lcom/kannova/app/NavGuard39a$5$1;->val$checked:I
 
     const/4 v1, 0x1
 
     if-ne v0, v1, :cond_59
 
-    .line 355
+    .line 358
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a$5$1;->val$c:Lcom/kannova/app/ControlCenter;
 
     invoke-virtual {v0}, Lcom/kannova/app/ControlCenter;->closeAll()V
@@ -158,11 +158,11 @@
 
     invoke-virtual {v0, v1}, Lcom/kannova/app/MainActivity;->open(Ljava/lang/String;)V
 
-    .line 357
+    .line 360
     :cond_59
     return-void
 
-    .line 351
+    .line 354
     :cond_5a
     :goto_5a
     return-void

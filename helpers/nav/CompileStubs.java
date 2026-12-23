@@ -53,7 +53,8 @@ class GeckoBrowser {
     native boolean insertText(String s);
     native boolean navigate(String nav,int n);
     native boolean panelScroll(float dx,float dy,float x,float y);
-    native boolean panelBoundary(String nav,float x,float y);
+    native boolean panelBoundary(String nav,float x,float y,String message);
+    native void reload();
     native void scrollByPage(int x,int y);
     native void zoomIn();
     native void zoomOut();

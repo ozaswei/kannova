@@ -2642,22 +2642,7 @@
     const/4 v0, 0x1
 
     if-nez p1, :cond_14
-
-    .line 348
-    iget-object p1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    invoke-virtual {p1, v0}, Lcom/kannova/app/MainActivity;->themeOptions(Z)[Ljava/lang/String;
-
-    move-result-object p1
-
-    new-instance v0, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda37;
-
-    invoke-direct {v0, p0}, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda37;-><init>(Lcom/kannova/app/ControlCenter;)V
-
-    const-string v1, "Theme for this site"
-
-    invoke-virtual {p0, v1, p1, v0}, Lcom/kannova/app/ControlCenter;->choices(Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
-
+    invoke-static {p0}, Lcom/kannova/app/Display417;->site(Lcom/kannova/app/ControlCenter;)V
     return-void
 
     :cond_14
@@ -3286,7 +3271,16 @@
     .line 184
     :goto_20
     iget v3, p0, Lcom/kannova/app/ControlCenter;->columns:I
-
+    # Only the bookmark strip uses six TV columns. Retain the adaptive grid elsewhere.
+    instance-of v4, p5, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda51;
+    if-eqz v4, :normal_columns
+    iget-object v4, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean v4, v4, Lcom/kannova/app/MainActivity;->tv:Z
+    if-eqz v4, :normal_columns
+    const/4 v4, 0x4
+    if-lt v3, v4, :normal_columns
+    const/4 v3, 0x6
+    :normal_columns
     const/4 v4, 0x1
 
     if-ge v2, v3, :cond_5c
@@ -4714,7 +4708,7 @@
     .line 234
     iget v4, v0, Lcom/kannova/app/ControlCenter;->accent:I
 
-    const-string v5, "Bookmarks"
+    const-string v5, "Top 6 bookmarks"
 
     invoke-virtual {v0, v5, v2, v4, v9}, Lcom/kannova/app/ControlCenter;->text(Ljava/lang/String;IIZ)Landroid/widget/TextView;
 
@@ -4905,43 +4899,8 @@
 
     invoke-direct {v3, v2}, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda50;-><init>(Lcom/kannova/app/MainActivity;)V
 
-    const-string v2, "settings"
+    invoke-static {v0,v1,v3}, Lcom/kannova/app/Bookmarks417;->tools(Lcom/kannova/app/ControlCenter;Landroid/widget/LinearLayout;Ljava/lang/Runnable;)V
 
-    const-string v4, "Manage bookmarks"
-
-    invoke-virtual {v0, v2, v4, v3}, Lcom/kannova/app/ControlCenter;->iconButton(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/FrameLayout;
-
-    move-result-object v2
-
-    new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-virtual {v0, v13}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result v4
-
-    iget-object v5, v0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    iget-boolean v5, v5, Lcom/kannova/app/MainActivity;->tv:Z
-
-    if-eqz v5, :cond_24e
-
-    const/high16 v5, 0x42200000    # 40.0f
-
-    goto :goto_250
-
-    :cond_24e
-    const/high16 v5, 0x42400000    # 48.0f
-
-    :goto_250
-    invoke-virtual {v0, v5}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result v5
-
-    invoke-direct {v3, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 245
     :cond_25a
     iget-object v2, v0, Lcom/kannova/app/ControlCenter;->content:Landroid/widget/LinearLayout;
 
@@ -4990,17 +4949,6 @@
 
     .line 247
     :goto_288
-    iget-object v7, v0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    iget-boolean v7, v7, Lcom/kannova/app/MainActivity;->tv:Z
-
-    if-eqz v7, :cond_291
-
-    iget v7, v0, Lcom/kannova/app/ControlCenter;->columns:I
-
-    goto :goto_292
-
-    :cond_291
     const/4 v7, 0x6
 
     :goto_292
@@ -6254,111 +6202,8 @@
 .end method
 
 .method selector(Ljava/lang/String;[Ljava/lang/String;ILcom/kannova/app/MainActivity$IntAction;)V
-    .registers 10
-
-    .line 293
-    invoke-virtual {p0, p1}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
-
-    new-instance p1, Landroid/widget/Spinner;
-
-    iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    const/4 v1, 0x1
-
-    invoke-direct {p1, v0, v1}, Landroid/widget/Spinner;-><init>(Landroid/content/Context;I)V
-
-    invoke-virtual {p0}, Lcom/kannova/app/ControlCenter;->tileBackground()Landroid/graphics/drawable/StateListDrawable;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Landroid/widget/Spinner;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    const/high16 v0, 0x41200000    # 10.0f
-
-    invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result v2
-
-    const/high16 v3, 0x40e00000    # 7.0f
-
-    invoke-virtual {p0, v3}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result v4
-
-    invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result v0
-
-    invoke-virtual {p0, v3}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result v3
-
-    invoke-virtual {p1, v2, v4, v0, v3}, Landroid/widget/Spinner;->setPadding(IIII)V
-
-    .line 294
-    new-instance v0, Lcom/kannova/app/ControlCenter$3;
-
-    iget-object v2, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    const v3, 0x1090008
-
-    invoke-direct {v0, p0, v2, v3, p2}, Lcom/kannova/app/ControlCenter$3;-><init>(Lcom/kannova/app/ControlCenter;Landroid/content/Context;I[Ljava/lang/String;)V
-
-    .line 298
-    invoke-virtual {p1, v0}, Landroid/widget/Spinner;->setAdapter(Landroid/widget/SpinnerAdapter;)V
-
-    array-length p2, p2
-
-    sub-int/2addr p2, v1
-
-    invoke-static {p2, p3}, Ljava/lang/Math;->min(II)I
-
-    move-result p2
-
-    const/4 p3, 0x0
-
-    invoke-static {p3, p2}, Ljava/lang/Math;->max(II)I
-
-    move-result p2
-
-    invoke-virtual {p1, p2}, Landroid/widget/Spinner;->setSelection(I)V
-
-    invoke-virtual {p1}, Landroid/widget/Spinner;->getSelectedItemPosition()I
-
-    move-result p2
-
-    filled-new-array {p2}, [I
-
-    move-result-object p2
-
-    .line 299
-    new-instance p3, Lcom/kannova/app/ControlCenter$4;
-
-    invoke-direct {p3, p0, p2, p4}, Lcom/kannova/app/ControlCenter$4;-><init>(Lcom/kannova/app/ControlCenter;[ILcom/kannova/app/MainActivity$IntAction;)V
-
-    invoke-virtual {p1, p3}, Landroid/widget/Spinner;->setOnItemSelectedListener(Landroid/widget/AdapterView$OnItemSelectedListener;)V
-
-    .line 300
-    iget-object p2, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    iget-boolean p2, p2, Lcom/kannova/app/MainActivity;->tv:Z
-
-    if-eqz p2, :cond_5d
-
-    const/high16 p2, 0x42480000    # 50.0f
-
-    goto :goto_5f
-
-    :cond_5d
-    const/high16 p2, 0x42600000    # 56.0f
-
-    :goto_5f
-    invoke-virtual {p0, p2}, Lcom/kannova/app/ControlCenter;->dp(F)I
-
-    move-result p2
-
-    invoke-virtual {p0, p1, p2}, Lcom/kannova/app/ControlCenter;->addSetting(Landroid/view/View;I)V
-
+    .registers 5
+    invoke-static {p0,p1,p2,p3,p4}, Lcom/kannova/app/Display417;->selector(Lcom/kannova/app/ControlCenter;Ljava/lang/String;[Ljava/lang/String;ILcom/kannova/app/MainActivity$IntAction;)V
     return-void
 .end method
 

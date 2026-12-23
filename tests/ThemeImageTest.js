@@ -72,6 +72,30 @@ const light = {dark:false,palette:["#f3f0eb","#e6e1da","#39332e","#634a95"]};
   await page.evaluate(()=>document.querySelector("#dup0").src=document.querySelector("#dup1").src);
   await wait("dup0");
   assert.equal(await read(),6);
+  const perf=await page.evaluate(async()=>{
+   const tick=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+   const bar=document.createElement("section");
+   bar.innerHTML="<div><span>Player</span></div>".repeat(200);
+   document.body.appendChild(bar);
+   while(true){await tick();if(!window.__kannovaTheme32.pending)break}
+   let scans=0;
+   const scan=bar.querySelectorAll.bind(bar);
+   bar.querySelectorAll=selector=>{if(selector==="*")scans++;return scan(selector)};
+   for(let frame=0;frame<12;frame++){
+    for(let j=0;j<10;j++)bar.style.transform="translateX("+(frame*10+j)+"px)";
+    await tick();
+   }
+   await tick();
+   const animation=scans;
+   bar.style.color="rgb(3, 4, 5)";
+   bar.classList.add("changed");
+   bar.firstElementChild.classList.add("nested");
+   await tick();await tick();
+   bar.remove();
+   return {animation,changed:scans};
+  });
+  assert.deepEqual(perf,{animation:0,changed:1},"120 transform updates should not rewalk a video subtree, color and class updates coalesce");
+  console.log("PASS motion-only updates and color invalidation",perf);
   await run(light);await wait("white");
   assert.equal(await bg("scrim"),"rgb(0, 0, 0)","translucent overlay above a photo");
   assert.equal(await bg("white"),"rgb(0, 0, 0)");

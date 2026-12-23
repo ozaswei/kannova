@@ -33,7 +33,7 @@
 .method constructor <init>(Lcom/kannova/app/NavGuard39a;Lcom/kannova/app/MainActivity;Ljava/lang/String;Lcom/kannova/app/ControlCenter;I)V
     .registers 6
 
-    .line 344
+    .line 347
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a$5;->this$0:Lcom/kannova/app/NavGuard39a;
 
     iput-object p2, p0, Lcom/kannova/app/NavGuard39a$5;->val$a:Lcom/kannova/app/MainActivity;
@@ -52,7 +52,7 @@
 .method static synthetic access$0(Lcom/kannova/app/NavGuard39a$5;)Lcom/kannova/app/NavGuard39a;
     .registers 1
 
-    .line 344
+    .line 347
     iget-object p0, p0, Lcom/kannova/app/NavGuard39a$5;->this$0:Lcom/kannova/app/NavGuard39a;
 
     return-object p0
@@ -63,10 +63,10 @@
 .method public run()V
     .registers 11
 
-    .line 345
+    .line 348
     nop
 
-    .line 346
+    .line 349
     const/4 v0, 0x0
 
     :try_start_2
@@ -84,7 +84,7 @@
     :try_end_e
     .catchall {:try_start_2 .. :try_end_e} :catchall_31
 
-    .line 347
+    .line 350
     # getter for: Lcom/kannova/app/NavGuard39a;->secureRetryActive:Ljava/util/concurrent/atomic/AtomicBoolean;
     invoke-static {}, Lcom/kannova/app/NavGuard39a;->access$17()Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -92,10 +92,10 @@
 
     invoke-virtual {v1, v0}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    .line 348
+    .line 351
     nop
 
-    .line 349
+    .line 352
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a$5;->this$0:Lcom/kannova/app/NavGuard39a;
 
     # getter for: Lcom/kannova/app/NavGuard39a;->b:Lcom/kannova/app/GeckoBrowser;
@@ -123,10 +123,10 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 358
+    .line 361
     return-void
 
-    .line 347
+    .line 350
     :catchall_31
     move-exception v1
 

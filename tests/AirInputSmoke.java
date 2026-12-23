@@ -40,7 +40,7 @@ public final class AirInputSmoke extends Instrumentation {
     void send(String op)throws Exception{receive.invoke(a,"{\"op\":\""+op+"\"}");}
     void key(int k)throws Exception{receive.invoke(a,"{\"op\":\"key\",\"code\":"+k+"}");}
     boolean ready(boolean menu) throws Exception {
-        for(int i=0;i<100;i++){
+        for(int i=0;i<240;i++){
             boolean[] ok={false};
             ui(()->{
                 if((Boolean)get(a,"launchInProgress"))return;
@@ -59,6 +59,7 @@ public final class AirInputSmoke extends Instrumentation {
     }
     View find(View v,String desc){
         if(desc.equals(String.valueOf(v.getContentDescription()))) return v;
+        if(v instanceof TextView && desc.contentEquals(((TextView)v).getText()))return v;
         if(v instanceof ViewGroup) {
             ViewGroup g=(ViewGroup)v;
             for(int i=0;i<g.getChildCount();i++) {
@@ -67,14 +68,82 @@ public final class AirInputSmoke extends Instrumentation {
         }
         return null;
     }
+    Object call(Object target,String name)throws Exception{
+        Method m=target.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(target);
+    }
+    Dialog focused()throws Exception{
+        Class<?> registry=Class.forName(PKG+".LegacyDialogs");
+        Method get=registry.getDeclaredMethod("focused",a.getClass());get.setAccessible(true);
+        return (Dialog)get.invoke(null,a);
+    }
+    void extraChecks()throws Exception{
+        Object[] saved=new Object[3];
+        ui(()->{
+            Object air=get(a,"air");saved[0]=air;
+            if(air==null){
+                Constructor<?> init=Class.forName(PKG+".AirControl").getDeclaredConstructor(a.getClass());
+                init.setAccessible(true);air=init.newInstance(a);field(a,"air").set(a,air);
+            }
+            saved[1]=get(air,"connected");saved[2]=get(air,"receiver");
+            field(air,"receiver").setBoolean(air,true);field(air,"connected").setBoolean(air,true);
+            field(air,"phone").set(air,"Test phone");
+            call(get(air,"panel"),"status");
+        });
+        Thread.sleep(1200);
+        ui(()->{
+            Dialog panel=focused();pass(panel!=null,"connected TV Air Remote panel registered");
+            send("center");View root=panel.getWindow().getDecorView();
+            pass(get(receiver(),"host")==root,"cursor attached to TV Air Remote panel");
+            pass(find(root,"TV audio output")!=null,"system audio controls reachable");
+            Object air=get(a,"air");panel.dismiss();
+            field(air,"connected").set(air,saved[1]);field(air,"receiver").set(air,saved[2]);field(a,"air").set(a,saved[0]);
+        });
+        pass(ready(false),"Air Remote panel releases focus");
+        ui(()->send("menu"));pass(ready(true),"reopen controls");
+        ui(()->{
+            Class<?> type=controls().getClass();
+            Constructor<?> init=type.getDeclaredConstructor(a.getClass());init.setAccessible(true);
+            call(init.newInstance(a),"appearance");
+        });
+        Thread.sleep(1250);
+        ui(()->{
+            View root=((Dialog)get(controls(),"dialog")).getWindow().getDecorView();
+            View picker=find(root,"Theme rendering strategy, Automatic (adaptive)");
+            if(picker==null)picker=find(root,"Automatic (adaptive)   ▾");
+            pass(picker!=null,"theme strategy visible");picker.performClick();
+        });
+        Thread.sleep(900);
+        ui(()->{
+            Dialog dialog=focused();pass(dialog!=null,"theme strategy registered");
+            send("center");
+            pass(get(receiver(),"host")==dialog.getWindow().getDecorView(),"theme strategy receives phone cursor");
+            dialog.dismiss();
+        });
+        Thread.sleep(450);
+        ui(()->{
+            View root=((Dialog)get(controls(),"dialog")).getWindow().getDecorView();
+            View button=find(root,"Theme for this site");
+            pass(button!=null,"site theme entry");while(!button.isClickable())button=(View)button.getParent();
+            button.performClick();
+        });
+        Thread.sleep(900);
+        ui(()->{
+            Dialog picker=focused();pass(picker!=null,"site theme picker registered");
+            send("center");pass(get(receiver(),"host")==picker.getWindow().getDecorView(),"site picker receives phone cursor");
+            picker.dismiss();
+        });
+    }
     @Override public void onCreate(Bundle args){super.onCreate(args);start();}
     @Override public void onStart(){
         Bundle done=new Bundle();
         try {
+            org.json.JSONArray pins=new org.json.JSONArray();
+            for(int i=1;i<=8;i++)
+                pins.put(new org.json.JSONObject().put("url","https://test"+i+".example/").put("name","Pin"+i));
             getTargetContext().getSharedPreferences("kannova_settings",0).edit()
                 .putBoolean("onboarded",true).putString("home","https://example.com/")
-                .putBoolean("restore",false).putInt("cursorMode",0).commit();
-            a=startActivitySync(new Intent(Intent.ACTION_MAIN).setComponent(new ComponentName(PKG,PKG+".MainActivity")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                .putString("favorites",pins.toString()).putBoolean("restore",false).putInt("cursorMode",0).commit();
+            a=startActivitySync(new Intent(Intent.ACTION_MAIN).setComponent(new ComponentName(getTargetContext(),PKG+".MainActivity")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             receive=a.getClass().getDeclaredMethod("airCommand",String.class);
             receive.setAccessible(true);
             pass(ready(false),"Activity ready");
@@ -87,6 +156,18 @@ public final class AirInputSmoke extends Instrumentation {
                 Object cc=controls();
                 Dialog d=(Dialog)get(cc,"dialog");
                 View decor=d.getWindow().getDecorView();
+                pass(find(decor,"Top 6 bookmarks")!=null,"bookmark heading");
+                View all=find(decor,"View all & manage");
+                pass(all!=null && all.isClickable() && all.isFocusable() && all.getWidth()>0,"visible bookmark manager");
+                for(int pin=1;pin<=6;pin++)
+                    pass(find(decor,"Pin"+pin)!=null,"bookmark "+pin);
+                pass(find(decor,"Pin7")==null && find(decor,"Pin8")==null,"six bookmark cap");
+                if((Integer)get(cc,"columns")>=4){
+                    int[] first=new int[2], last=new int[2];
+                    find(decor,"Pin1").getLocationOnScreen(first);
+                    find(decor,"Pin6").getLocationOnScreen(last);
+                    pass(first[1]==last[1] && first[0]!=last[0],"six bookmarks in one TV row");
+                }
                 send("center");
                 pass(get(receiver(),"host")==decor && (Boolean)get(receiver(),"visible"),"pointer attached to active native dialog");
                 send("down");
@@ -136,6 +217,9 @@ public final class AirInputSmoke extends Instrumentation {
             ui(()->{
                 send("hide");
                 pass(((Integer)get(a,"mode"))==2,"Focus preference retained across hide and Back");
+            });
+            extraChecks();
+            ui(()->{
                 a.finish();
             });
             done.putString("stream","PASS AirInput native dialog checks\n");

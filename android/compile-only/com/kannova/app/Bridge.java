@@ -4,6 +4,12 @@ import android.app.*;
 import android.widget.*;
 abstract class MainActivity extends Activity {
     interface Choice { void pick(int index); }
+    interface IntAction { void accept(int i); }
+    String current;
+    abstract String[] themeOptions(boolean site);
+    abstract int localTheme();
+    abstract void setLocalTheme(int idx);
+    abstract void previewTheme();
     boolean tv;
     AirHid hid;
     AirControl air;
@@ -19,11 +25,15 @@ abstract class MainActivity extends Activity {
 }
 class ControlCenter {
     MainActivity a;
-    int fg;
+    int fg, panelDp;
+    native int dp(float n);
+    native TextView actionLabel(String title, String description, Runnable action);
     String kind;
     LinearLayout content;
     ControlCenter(MainActivity owner) {}
     native void route415(int index);
+    native void refresh();
+    native void addSetting(android.view.View row,int height);
     native void section(String title);
     native void brightnessControls();
     native void closeAll();
@@ -38,6 +48,7 @@ class VoicePeer399 {
     AirControl control;
     boolean streaming, muted415, tv;
     static native boolean availableTV(MainActivity owner);
+    static native void receiver(AirPanel p);
     static native void chooseTV(MainActivity owner);
     static native void choosePhone(AirPanel panel);
 }
@@ -70,5 +81,5 @@ class AirPanel {
     native void motionChanged();
     native void trustAction(String name,boolean selected,Runnable action);
 }
-class LegacyDialogs { static native void showLocal(Dialog dialog); }
+class LegacyDialogs { static native void show(Dialog d); static native void showLocal(Dialog dialog); }
 class AirHid { android.bluetooth.BluetoothDevice host; }

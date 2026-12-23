@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/kannova/app/MainActivity;)V
     .registers 2
 
-    .line 467
+    .line 471
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a$8;->val$a:Lcom/kannova/app/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public pick(I)V
     .registers 4
 
-    .line 468
+    .line 472
     iget-object p1, p0, Lcom/kannova/app/NavGuard39a$8;->val$a:Lcom/kannova/app/MainActivity;
 
     invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->isFinishing()Z
@@ -49,7 +49,7 @@
 
     return-void
 
-    .line 469
+    .line 473
     :cond_9
     :try_start_9
     iget-object p1, p0, Lcom/kannova/app/NavGuard39a$8;->val$a:Lcom/kannova/app/MainActivity;
@@ -66,7 +66,7 @@
 
     goto :goto_1e
 
-    .line 470
+    .line 474
     :catch_16
     move-exception p1
 
@@ -76,7 +76,7 @@
 
     invoke-virtual {p1, v0}, Lcom/kannova/app/MainActivity;->toast(Ljava/lang/String;)V
 
-    .line 471
+    .line 475
     :goto_1e
     return-void
 .end method

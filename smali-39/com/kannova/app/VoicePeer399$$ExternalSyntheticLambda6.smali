@@ -3,7 +3,7 @@
 .source "D8$$SyntheticClass"
 
 # interfaces
-.implements Ljava/lang/Runnable;
+.implements Landroid/content/DialogInterface$OnClickListener;
 
 
 # instance fields
@@ -24,13 +24,13 @@
 
 
 # virtual methods
-.method public final run()V
-    .registers 2
+.method public final onClick(Landroid/content/DialogInterface;I)V
+    .registers 4
 
     .line 0
     iget-object v0, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda6;->f$0:Lcom/kannova/app/VoicePeer399;
 
-    invoke-virtual {v0}, Lcom/kannova/app/VoicePeer399;->lambda$7$com-kannova-app-VoicePeer399()V
+    invoke-static {v0, p1, p2}, Lcom/kannova/app/VoicePeer399;->lambda$7(Lcom/kannova/app/VoicePeer399;Landroid/content/DialogInterface;I)V
 
     return-void
 .end method

@@ -86,7 +86,6 @@ final class Menu415 {
     }
 
     static void receiver(AirPanel p) {
-        if (VoicePeer399.availableTV(p.a))
-            p.trustAction("Paired phone microphone",false,() -> VoicePeer399.chooseTV(p.a));
+        VoicePeer399.receiver(p);
     }
 }

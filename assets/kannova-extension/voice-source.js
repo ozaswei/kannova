@@ -20,6 +20,7 @@
         clearInterval(s.timer);clearTimeout(s.requestTimer);
         if(s.abort){try{s.abort();}catch(_){}s.abort=null;}
         if(s.stream)for(const track of s.stream.getTracks())track.stop();
+        for(const stream of s.clones)for(const track of stream.getTracks())track.stop();
         for(const source of s.sources){try{source.stop();}catch(_){}try{source.disconnect();}catch(_){}}
         s.sources.clear();
         if(s.ctx)try{s.ctx.close().catch(()=>{});}catch(_){}
@@ -29,6 +30,10 @@
             if(s.media.getUserMedia===s.adapterFn)
                 Reflect.deleteProperty(s.media,"getUserMedia");
         }catch(_){}
+        if(s.media&&s.enumFn)try{
+            if(s.media.enumerateDevices===s.enumFn)Reflect.deleteProperty(s.media,"enumerateDevices");
+            navigator.mediaDevices.dispatchEvent(new Event("devicechange"));
+        }catch(_){}
         if(inform)tell(s,"stop");
     }
     function call(s){
@@ -36,8 +41,18 @@
         // Return a page-compartment Promise and a genuine wrapped DOM MediaStream.
         return new window.Promise((resolve,reject)=>{
             const rejectSafe=()=>reject(new window.DOMException("Paired microphone not available","NotAllowedError"));
-            if(!current(s)||s.requested||!navigator.userActivation||!navigator.userActivation.isActive||
+            if(!current(s)||!navigator.userActivation||!navigator.userActivation.isActive||
+                s.requested&&!s.accepted||
                 performance.now()-s.offered>=OFFER){rejectSafe();return;}
+            if(s.accepted){
+                if(s.clones.size>=4){rejectSafe();return;}
+                // Device previews sometimes request a fresh track before releasing
+                // the old one. All handed-out clones share the original lease.
+                const duplicate=s.stream.clone();
+                s.clones.add(duplicate);
+                resolve(window.wrappedJSObject?cloneInto(duplicate,page,{wrapReflectors:true}):duplicate);
+                return;
+            }
             s.requested=true;s.abort=rejectSafe;
             s.requestTimer=setTimeout(()=>{if(session===s&&!s.accepted)stop();},5000);
             try{
@@ -49,32 +64,23 @@
                 ctx.resume().then(()=>{
                     if(!current(s)||ctx.state!=="running"||performance.now()-s.offered>=OFFER){stop();rejectSafe();return;}
                     try{
-                        const v=window.wrappedJSObject?cloneInto(s.stream,page,{wrapReflectors:true}):s.stream;
+                        const issued=s.stream.clone();
+                        s.clones.add(issued);
+                        const v=window.wrappedJSObject?cloneInto(issued,page,{wrapReflectors:true}):issued;
                         clearTimeout(s.requestTimer);s.abort=null;s.accepted=true;tell(s,"accepted");resolve(v);
                     }catch(_){stop();rejectSafe();}
                 },()=>{stop();rejectSafe();});
             }catch(_){stop();rejectSafe();}
         });
     }
-    // Default microphone selectors only; never override explicit hardware or
-    // combined video requests, enumerate devices, permissions, or UA identity.
-    // Return null for a normal browser request, [] for the paired default,
-    // or a list of unsupported mandatory constraints to reject transparently.
-    function defaultAudio(constraints){
-        if(!constraints||typeof constraints!=="object"||constraints.video||
-            !constraints.audio)return null;
-        const a=constraints.audio;
-        if(a===true)return [];
-        if(typeof a!=="object"||Array.isArray(a))return null;
-        if(a.groupId!==undefined)return null;
-        const d=a.deviceId;
-        const onlyDefault=v=>v==="default"||Array.isArray(v)&&v.length===1&&v[0]==="default";
-        // Some frontends express "no selection" as an empty preference.
-        // Never treat a mandatory empty ID or a named device as the default.
-        const preferredDefault=v=>v===""||onlyDefault(v)||Array.isArray(v)&&v.length===0;
-        if(d!==undefined&&!(preferredDefault(d)||d&&typeof d==="object"&&
-            !Array.isArray(d)&&Object.keys(d).every(k=>k==="exact"||k==="ideal")&&
-            (d.exact===undefined||onlyDefault(d.exact))&&(d.ideal===undefined||preferredDefault(d.ideal))))return null;
+    // Match only this document's explicit input ID. Never substitute the
+    // phone for a browser-default, built-in, camera or multi-device request.
+    function namedAudio(s,constraints){
+        if(!constraints||constraints.video||typeof constraints.audio!=="object"||!constraints.audio)return null;
+        const a=constraints.audio,d=a.deviceId;
+        const matches=v=>v===s.deviceId||Array.isArray(v)&&v.length===1&&v[0]===s.deviceId;
+        if(a.groupId!==undefined||!(matches(d)||d&&typeof d==="object"&&
+            matches(d.exact===undefined?d.ideal:d.exact)))return null;
         const unsupported=[];
         // The paired stream is an AudioContext track, not an OS hardware
         // endpoint. Never promise a constraint it cannot honor.
@@ -89,16 +95,34 @@
     }
     function installAdapter(s){
         if(!discordTarget()||typeof window.RTCPeerConnection!=="function"||
-            typeof window.RTCRtpScriptTransform!=="function"||!navigator.mediaDevices||
+            !navigator.mediaDevices||
             typeof navigator.mediaDevices.getUserMedia!=="function")throw Error("Native media unavailable");
         const raw=page.navigator.mediaDevices,name="getUserMedia";
         if(!raw||Object.getOwnPropertyDescriptor(raw,name))throw Error("Page media adapter already present");
-        const native=raw[name];
+        const native=raw[name], list=raw.enumerateDevices;
+        if(typeof list!=="function"||Object.getOwnPropertyDescriptor(raw,"enumerateDevices"))
+            throw Error("Device list unavailable");
+        const reflect=value=>window.wrappedJSObject?cloneInto(value,page):value;
+        function enumerate(){
+            const result=window.wrappedJSObject ? window.MediaDevices.prototype.enumerateDevices.call(navigator.mediaDevices) : Reflect.apply(list,raw,arguments);
+            return new window.Promise((resolve,reject)=>result.then(devices=>{
+                try{
+                    if(current(s)&&!Array.prototype.some.call(devices,item=>item.deviceId===s.deviceId)){
+                        const info={kind:"audioinput",deviceId:s.deviceId,groupId:"",label:s.label};
+                        const item=reflect(info);
+                        const json=()=>reflect(info);
+                        Object.defineProperty(item,"toJSON",{value:window.wrappedJSObject?exportFunction(json,page):json});
+                        Array.prototype.push.call(devices,item);
+                    }
+                    resolve(devices);
+                }catch(_){resolve(devices);}
+            },reject));
+        }
         function routed(constraints){
             // A saved reference cannot extend a revoked lease or expose audio
             // on a subsequent document. Normal browser behavior resumes.
             if(!current(s))return Reflect.apply(native,raw,arguments);
-            const mode=defaultAudio(constraints);
+            const mode=namedAudio(s,constraints);
             if(mode===null)return Reflect.apply(native,raw,arguments);
             if(mode.length)return new window.Promise((_,reject)=>reject(new window.DOMException(
                 "Paired input does not support mandatory constraint "+mode[0],"OverconstrainedError")));
@@ -110,17 +134,23 @@
         // Save the same page-reflected wrapper that later reads will return
         // (Gecko's exportFunction result can be a distinct compartment wrapper).
         s.adapterFn=raw[name];
+        const enumFn=window.wrappedJSObject?exportFunction(enumerate,page):enumerate;
+        Object.defineProperty(raw,"enumerateDevices",{value:enumFn,configurable:true,writable:true});
+        s.enumFn=raw.enumerateDevices;
+        navigator.mediaDevices.dispatchEvent(new Event("devicechange"));
     }
     function offer(msg,post){
         if(session||!validHome()||!lease(msg.sid)||msg.url!==location.href||typeof post!=="function")return false;
-        if(msg.adapter!==undefined&&msg.adapter!=="discord-default")return false;
+        if(msg.adapter!==undefined&&msg.adapter!=="discord-named")return false;
         // Do not overwrite sites' own functions/properties.
         try{if(NAME in page)return false;}catch(_){return false;}
         const s={sid:msg.sid,url:msg.url,post,offered:performance.now(),requested:false,accepted:false,
-            live:false,last:-1,heard:0,started:0,next:0,sources:new Set()};
+            live:false,last:-1,heard:0,started:0,next:0,sources:new Set(),clones:new Set()};
         session=s;
         try{
-            if(msg.adapter==="discord-default"){
+            if(msg.adapter==="discord-named"){
+                s.deviceId="kannova-"+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(16).padStart(8,"0")).join("");
+                s.label=(String(msg.label||"Phone").replace(/[^a-zA-Z0-9 ._()-]/g,"").slice(0,40).trim()||"Phone")+" (Kannova)";
                 installAdapter(s);
             }else if(window.wrappedJSObject){
                 if(typeof exportFunction!=="function"||typeof cloneInto!=="function")throw Error("Isolation unavailable");
@@ -130,7 +160,8 @@
         }catch(_){stop();return false;}
         s.timer=setInterval(()=>{
             const now=performance.now();
-            if(!current(s)||s.stream&&s.stream.getAudioTracks().some(t=>t.readyState!=="live")||
+            for(const stream of s.clones)if(!stream.getAudioTracks().some(t=>t.readyState==="live"))s.clones.delete(stream);
+            if(!current(s)||s.accepted&&!s.clones.size||
                !s.live&&now-s.offered>=OFFER||
                s.live&&(now-s.started>=LIVE||now-s.heard>=STALE))stop();
         },250);

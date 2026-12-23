@@ -51,6 +51,14 @@ abstract class AirLinkProtocol implements Closeable {
     private volatile ServerSocket accepting;
     private volatile boolean awaiting;
     private final Executor callbacks;
+    // Set only for this authenticated, remembered connection. Never use a
+    // device label, IP or merely the presence of a saved ticket for consent.
+    volatile String micIdentity417;
+    volatile String micName417;
+    String temporaryVoice417;
+    private void micPair417(byte[] capability) throws GeneralSecurityException {
+        micIdentity417=java.util.Base64.getEncoder().encodeToString(hash(hash(capability)));
+    }
     private volatile boolean connected;
     private final Listener listener;
     private volatile Socket peer;
@@ -387,6 +395,7 @@ abstract class AirLinkProtocol implements Closeable {
                                 disconnect("Could not save pairing. Please scan a new code.");
                                 return;
                             }
+                            micPair417(capability);
                             response = ONCE;
                         } finally { Arrays.fill(capability,(byte)0); }
                     }
@@ -429,8 +438,10 @@ abstract class AirLinkProtocol implements Closeable {
             if (version==RESUME) {
                 byte[] known = trusted();
                 if (known==null || !MessageDigest.isEqual(known,hash(presented))) return null;
+                micPair417(presented);
             } else if (!MessageDigest.isEqual(qr,presented)) return null;
             String label = safeName(new String(name,StandardCharsets.US_ASCII));
+            micName417=label;
             return version==RESUME ? label : label+" • "+code;
         } finally { Arrays.fill(presented, (byte)0); }
     }
@@ -469,6 +480,7 @@ abstract class AirLinkProtocol implements Closeable {
                 int code = 1000 + RANDOM.nextInt(9000);
                 byte[] name = safeName(model()).getBytes(StandardCharsets.US_ASCII);
                 out.writeInt(saved ? RESUME : PAIR);
+                if(saved)micPair417(target.token);
                 out.write(target.token);
                 out.writeShort(code);
                 out.writeByte(name.length);
@@ -482,6 +494,7 @@ abstract class AirLinkProtocol implements Closeable {
                     in.readFully(target.token);
                     if (stopped.get()) return;
                     boolean savedOk = rememberTv(target);
+                    if(savedOk)micPair417(target.token);
                     Arrays.fill(target.token,(byte)0);
                     boolean confirmed = false;
                     try {

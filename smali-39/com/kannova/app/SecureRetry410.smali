@@ -160,7 +160,7 @@
 .method static directRoute(Ljava/net/URI;)Z
     .registers 4
 
-    .line 44
+    .line 73
     const/4 v0, 0x0
 
     :try_start_1
@@ -168,18 +168,18 @@
 
     move-result-object v1
 
-    .line 45
+    .line 74
     if-nez v1, :cond_8
 
     return v0
 
-    .line 48
+    .line 77
     :cond_8
     invoke-virtual {v1, p0}, Ljava/net/ProxySelector;->select(Ljava/net/URI;)Ljava/util/List;
 
     move-result-object p0
 
-    .line 49
+    .line 78
     if-eqz p0, :cond_2a
 
     invoke-interface {p0}, Ljava/util/List;->size()I
@@ -196,7 +196,7 @@
 
     if-eqz v1, :cond_2a
 
-    .line 50
+    .line 79
     invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object p0
@@ -213,23 +213,380 @@
 
     if-ne p0, v1, :cond_2a
 
-    .line 49
+    .line 78
     return v2
 
     :cond_2a
     return v0
 
-    .line 51
+    .line 80
     :catch_2b
     move-exception p0
 
     return v0
 .end method
 
+.method static failureHint(Ljava/lang/String;Ljava/security/cert/X509Certificate;J)Ljava/lang/String;
+    .registers 8
+
+    .line 44
+    invoke-static {p0}, Lcom/kannova/app/SecureRetry410;->candidate(Ljava/lang/String;)Ljava/net/URI;
+
+    move-result-object p0
+
+    .line 45
+    if-nez p0, :cond_8
+
+    const/4 p0, 0x0
+
+    goto :goto_c
+
+    :cond_8
+    invoke-virtual {p0}, Ljava/net/URI;->getHost()Ljava/lang/String;
+
+    move-result-object p0
+
+    .line 46
+    :goto_c
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    if-nez p0, :cond_13
+
+    const-string v1, "Site"
+
+    goto :goto_14
+
+    :cond_13
+    move-object v1, p0
+
+    :goto_14
+    invoke-static {v1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string v1, ": "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 47
+    if-nez p1, :cond_3b
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string p1, "certificate validation failed. No certificate details supplied"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 49
+    :cond_3b
+    :try_start_3b
+    invoke-virtual {p1}, Ljava/security/cert/X509Certificate;->getNotBefore()Ljava/util/Date;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/Date;->getTime()J
+
+    move-result-wide v1
+
+    cmp-long v1, p2, v1
+
+    if-gez v1, :cond_5b
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string p1, "certificate not yet valid. Check device time"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 50
+    :cond_5b
+    invoke-virtual {p1}, Ljava/security/cert/X509Certificate;->getNotAfter()Ljava/util/Date;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/util/Date;->getTime()J
+
+    move-result-wide v1
+
+    cmp-long p2, p2, v1
+
+    if-lez p2, :cond_7b
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string p1, "certificate expired according to device time"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 51
+    :cond_7b
+    if-eqz p0, :cond_10b
+
+    const-string p2, "[0-9.]+"
+
+    invoke-virtual {p0, p2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_10b
+
+    .line 52
+    invoke-virtual {p1}, Ljava/security/cert/X509Certificate;->getSubjectAlternativeNames()Ljava/util/Collection;
+
+    move-result-object p1
+
+    .line 53
+    nop
+
+    .line 54
+    const/4 p2, 0x0
+
+    if-eqz p1, :cond_f1
+
+    invoke-interface {p1}, Ljava/util/Collection;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    move p3, p2
+
+    :cond_92
+    :goto_92
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-nez v1, :cond_9b
+
+    move v2, p2
+
+    move p2, p3
+
+    goto :goto_f2
+
+    :cond_9b
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/List;
+
+    .line 55
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    const/4 v3, 0x2
+
+    if-lt v2, v3, :cond_92
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    invoke-interface {v1, p2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_92
+
+    .line 56
+    const/4 v2, 0x1
+
+    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v3
+
+    instance-of v3, v3, Ljava/lang/String;
+
+    if-nez v3, :cond_c0
+
+    goto :goto_92
+
+    .line 57
+    :cond_c0
+    nop
+
+    .line 58
+    invoke-interface {v1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p3
+
+    check-cast p3, Ljava/lang/String;
+
+    .line 59
+    const/16 v1, 0x2e
+
+    invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(I)I
+
+    move-result v1
+
+    .line 60
+    invoke-virtual {p0, p3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_ee
+
+    if-lez v1, :cond_ec
+
+    const-string v3, "*."
+
+    invoke-virtual {p3, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_ec
+
+    .line 61
+    invoke-virtual {p0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p3, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p3
+
+    invoke-virtual {v1, p3}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_ec
+
+    goto :goto_ee
+
+    .line 54
+    :cond_ec
+    move p3, v2
+
+    goto :goto_92
+
+    .line 62
+    :cond_ee
+    :goto_ee
+    nop
+
+    .line 63
+    move p2, v2
+
+    goto :goto_f2
+
+    .line 54
+    :cond_f1
+    move v2, p2
+
+    .line 66
+    :goto_f2
+    if-eqz p2, :cond_10b
+
+    if-nez v2, :cond_10b
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string p1, "certificate names do not match this address"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_109
+    .catch Ljava/lang/Exception; {:try_start_3b .. :try_end_109} :catch_10a
+
+    return-object p0
+
+    .line 68
+    :catch_10a
+    move-exception p0
+
+    .line 69
+    :cond_10b
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    const-string p1, "certificate rejected. Check issuer and network"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method static fingerprint(Ljava/security/cert/X509Certificate;)Ljava/lang/String;
     .registers 7
 
-    .line 120
+    .line 149
     :try_start_0
     const-string v0, "SHA-256"
 
@@ -245,21 +602,21 @@
 
     move-result-object p0
 
-    .line 121
+    .line 150
     new-instance v0, Ljava/lang/StringBuilder;
 
     const/16 v1, 0x5f
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 122
+    .line 151
     const-string v1, "0123456789ABCDEF"
 
     invoke-virtual {v1}, Ljava/lang/String;->toCharArray()[C
 
     move-result-object v1
 
-    .line 123
+    .line 152
     array-length v2, p0
 
     const/4 v3, 0x0
@@ -267,14 +624,14 @@
     :goto_1d
     if-lt v3, v2, :cond_24
 
-    .line 124
+    .line 153
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 123
+    .line 152
     :cond_24
     aget-byte v4, p0, v3
 
@@ -311,7 +668,7 @@
 
     goto :goto_1d
 
-    .line 125
+    .line 154
     :catch_45
     move-exception p0
 
@@ -350,7 +707,7 @@
 .method static numericIPv4(Ljava/lang/String;)Ljava/net/InetAddress;
     .registers 9
 
-    .line 104
+    .line 133
     const/4 v0, 0x0
 
     if-eqz p0, :cond_46
@@ -365,7 +722,7 @@
 
     goto :goto_46
 
-    .line 105
+    .line 134
     :cond_c
     const-string v1, "\\."
 
@@ -375,12 +732,12 @@
 
     move-result-object p0
 
-    .line 106
+    .line 135
     const/4 v1, 0x4
 
     new-array v2, v1, [B
 
-    .line 107
+    .line 136
     const/4 v3, 0x0
 
     move v4, v3
@@ -388,7 +745,7 @@
     :goto_18
     if-lt v4, v1, :cond_1f
 
-    .line 110
+    .line 139
     :try_start_1a
     invoke-static {v2}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
 
@@ -396,7 +753,7 @@
 
     return-object p0
 
-    .line 108
+    .line 137
     :cond_1f
     aget-object v5, p0, v4
 
@@ -430,7 +787,7 @@
 
     goto :goto_43
 
-    .line 109
+    .line 138
     :cond_3d
     int-to-byte v5, v5
 
@@ -438,23 +795,23 @@
     :try_end_40
     .catch Ljava/lang/Exception; {:try_start_1a .. :try_end_40} :catch_44
 
-    .line 107
+    .line 136
     add-int/lit8 v4, v4, 0x1
 
     goto :goto_18
 
-    .line 108
+    .line 137
     :cond_43
     :goto_43
     return-object v0
 
-    .line 110
+    .line 139
     :catch_44
     move-exception p0
 
     return-object v0
 
-    .line 104
+    .line 133
     :cond_46
     :goto_46
     return-object v0
@@ -463,7 +820,7 @@
 .method static probeAnswers(Ljava/lang/String;[Ljava/net/InetAddress;Lcom/kannova/app/SecureRetry410$Route;)I
     .registers 10
 
-    .line 58
+    .line 87
     const/4 v0, 0x4
 
     if-eqz p1, :cond_61
@@ -480,11 +837,11 @@
 
     goto :goto_61
 
-    .line 59
+    .line 88
     :cond_c
     aget-object v1, p1, v1
 
-    .line 60
+    .line 89
     const/4 v2, 0x1
 
     const/4 v3, 0x0
@@ -496,11 +853,11 @@
 
     goto :goto_2f
 
-    .line 61
+    .line 90
     :cond_14
     aget-object v4, p1, v2
 
-    .line 62
+    .line 91
     if-eqz v4, :cond_5e
 
     invoke-virtual {v4, v1}, Ljava/net/InetAddress;->equals(Ljava/lang/Object;)Z
@@ -511,13 +868,13 @@
 
     goto :goto_5e
 
-    .line 63
+    .line 92
     :cond_1f
     if-nez v3, :cond_22
 
     move-object v3, v4
 
-    .line 64
+    .line 93
     :cond_22
     invoke-virtual {v4}, Ljava/net/InetAddress;->getAddress()[B
 
@@ -535,7 +892,7 @@
 
     move-object v3, v4
 
-    .line 66
+    .line 95
     :goto_2f
     invoke-interface {p2}, Lcom/kannova/app/SecureRetry410$Route;->current()Z
 
@@ -547,13 +904,13 @@
 
     return v2
 
-    .line 67
+    .line 96
     :cond_37
     invoke-static {p0, v1}, Lcom/kannova/app/SecureRetry410;->probeResolved(Ljava/lang/String;Ljava/net/InetAddress;)I
 
     move-result p1
 
-    .line 68
+    .line 97
     invoke-interface {p2}, Lcom/kannova/app/SecureRetry410$Route;->current()Z
 
     move-result v1
@@ -562,7 +919,7 @@
 
     return v2
 
-    .line 69
+    .line 98
     :cond_42
     if-ne p1, v0, :cond_5d
 
@@ -580,13 +937,13 @@
 
     goto :goto_5d
 
-    .line 70
+    .line 99
     :cond_51
     invoke-static {p0, v3}, Lcom/kannova/app/SecureRetry410;->probeResolved(Ljava/lang/String;Ljava/net/InetAddress;)I
 
     move-result p0
 
-    .line 71
+    .line 100
     invoke-interface {p2}, Lcom/kannova/app/SecureRetry410$Route;->current()Z
 
     move-result p1
@@ -598,19 +955,19 @@
     :cond_5c
     return v2
 
-    .line 69
+    .line 98
     :cond_5d
     :goto_5d
     return p1
 
-    .line 60
+    .line 89
     :cond_5e
     :goto_5e
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_10
 
-    .line 58
+    .line 87
     :cond_61
     :goto_61
     return v0
@@ -619,21 +976,21 @@
 .method static probeResolved(Ljava/lang/String;Ljava/net/InetAddress;)I
     .registers 9
 
-    .line 74
+    .line 103
     const-string v0, "HTTPS"
 
     invoke-static {p0}, Lcom/kannova/app/SecureRetry410;->candidate(Ljava/lang/String;)Ljava/net/URI;
 
     move-result-object p0
 
-    .line 75
+    .line 104
     const/4 v1, 0x4
 
     if-nez p0, :cond_a
 
     return v1
 
-    .line 76
+    .line 105
     :cond_a
     invoke-static {p0}, Lcom/kannova/app/SecureRetry410;->directRoute(Ljava/net/URI;)Z
 
@@ -645,13 +1002,13 @@
 
     return p0
 
-    .line 77
+    .line 106
     :cond_12
     if-nez p1, :cond_15
 
     return v1
 
-    .line 78
+    .line 107
     :cond_15
     invoke-virtual {p0}, Ljava/net/URI;->getHost()Ljava/lang/String;
 
@@ -672,7 +1029,7 @@
 
     move-result p0
 
-    .line 80
+    .line 109
     :goto_26
     :try_start_26
     const-string v3, "TLS"
@@ -681,7 +1038,7 @@
 
     move-result-object v3
 
-    .line 82
+    .line 111
     const/4 v4, 0x0
 
     new-array v4, v4, [Ljavax/net/ssl/KeyManager;
@@ -693,7 +1050,7 @@
     .catch Ljavax/net/ssl/SSLException; {:try_start_26 .. :try_end_33} :catch_a4
     .catch Ljava/lang/Exception; {:try_start_26 .. :try_end_33} :catch_a2
 
-    .line 83
+    .line 112
     :try_start_33
     new-instance v4, Ljava/net/Socket;
 
@@ -701,7 +1058,7 @@
     :try_end_38
     .catchall {:try_start_33 .. :try_end_38} :catchall_98
 
-    .line 84
+    .line 113
     :try_start_38
     new-instance v6, Ljava/net/InetSocketAddress;
 
@@ -711,12 +1068,12 @@
 
     invoke-virtual {v4, v6, p1}, Ljava/net/Socket;->connect(Ljava/net/SocketAddress;I)V
 
-    .line 85
+    .line 114
     invoke-virtual {v4, p1}, Ljava/net/Socket;->setSoTimeout(I)V
     :try_end_45
     .catchall {:try_start_38 .. :try_end_45} :catchall_92
 
-    .line 86
+    .line 115
     :try_start_45
     invoke-virtual {v3}, Ljavax/net/ssl/SSLContext;->getSocketFactory()Ljavax/net/ssl/SSLSocketFactory;
 
@@ -732,22 +1089,22 @@
     :try_end_50
     .catchall {:try_start_45 .. :try_end_50} :catchall_88
 
-    .line 87
+    .line 116
     :try_start_50
     invoke-virtual {p0, p1}, Ljavax/net/ssl/SSLSocket;->setSoTimeout(I)V
 
-    .line 88
+    .line 117
     invoke-virtual {p0}, Ljavax/net/ssl/SSLSocket;->getSSLParameters()Ljavax/net/ssl/SSLParameters;
 
     move-result-object p1
 
-    .line 89
+    .line 118
     invoke-virtual {p1, v0}, Ljavax/net/ssl/SSLParameters;->setEndpointIdentificationAlgorithm(Ljava/lang/String;)V
 
-    .line 90
+    .line 119
     invoke-virtual {p0, p1}, Ljavax/net/ssl/SSLSocket;->setSSLParameters(Ljavax/net/ssl/SSLParameters;)V
 
-    .line 92
+    .line 121
     invoke-virtual {p0}, Ljavax/net/ssl/SSLSocket;->getSSLParameters()Ljavax/net/ssl/SSLParameters;
 
     move-result-object p1
@@ -764,7 +1121,7 @@
 
     if-nez p1, :cond_74
 
-    .line 97
+    .line 126
     if-eqz p0, :cond_70
 
     :try_start_6d
@@ -772,24 +1129,24 @@
     :try_end_70
     .catchall {:try_start_6d .. :try_end_70} :catchall_88
 
-    .line 98
+    .line 127
     :cond_70
     :try_start_70
     invoke-virtual {v4}, Ljava/net/Socket;->close()V
     :try_end_73
     .catchall {:try_start_70 .. :try_end_73} :catchall_98
 
-    .line 93
+    .line 122
     return v1
 
-    .line 94
+    .line 123
     :cond_74
     :try_start_74
     invoke-virtual {p0}, Ljavax/net/ssl/SSLSocket;->startHandshake()V
     :try_end_77
     .catchall {:try_start_74 .. :try_end_77} :catchall_80
 
-    .line 97
+    .line 126
     if-eqz p0, :cond_7c
 
     :try_start_79
@@ -797,14 +1154,14 @@
     :try_end_7c
     .catchall {:try_start_79 .. :try_end_7c} :catchall_88
 
-    .line 98
+    .line 127
     :cond_7c
     :try_start_7c
     invoke-virtual {v4}, Ljava/net/Socket;->close()V
     :try_end_7f
     .catchall {:try_start_7c .. :try_end_7f} :catchall_98
 
-    .line 96
+    .line 125
     return v6
 
     :catchall_80
@@ -812,7 +1169,7 @@
 
     move-object v5, p1
 
-    .line 97
+    .line 126
     if-eqz p0, :cond_87
 
     :try_start_84
@@ -846,7 +1203,7 @@
 
     move-object v5, p0
 
-    .line 98
+    .line 127
     :try_start_94
     invoke-virtual {v4}, Ljava/net/Socket;->close()V
 
@@ -873,13 +1230,13 @@
     .catch Ljavax/net/ssl/SSLException; {:try_start_9d .. :try_end_a2} :catch_a4
     .catch Ljava/lang/Exception; {:try_start_9d .. :try_end_a2} :catch_a2
 
-    .line 100
+    .line 129
     :catch_a2
     move-exception p0
 
     return v1
 
-    .line 99
+    .line 128
     :catch_a4
     move-exception p0
 
@@ -891,7 +1248,7 @@
 .method static resultMessage(I)Ljava/lang/String;
     .registers 2
 
-    .line 113
+    .line 142
     const/4 v0, 0x1
 
     if-ne p0, v0, :cond_6
@@ -900,7 +1257,7 @@
 
     return-object p0
 
-    .line 114
+    .line 143
     :cond_6
     const/4 v0, 0x2
 
@@ -910,7 +1267,7 @@
 
     return-object p0
 
-    .line 115
+    .line 144
     :cond_c
     const/4 v0, 0x3
 
@@ -920,7 +1277,7 @@
 
     return-object p0
 
-    .line 116
+    .line 145
     :cond_12
     const-string p0, "Android TLS comparison unavailable. Check the network and device time. No security settings changed."
 
@@ -930,7 +1287,7 @@
 .method static safeIssuer(Ljava/security/cert/X509Certificate;)Ljava/lang/String;
     .registers 6
 
-    .line 129
+    .line 158
     const-string v0, "Unavailable"
 
     :try_start_2
@@ -944,12 +1301,12 @@
 
     move-result-object p0
 
-    .line 130
+    .line 159
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 131
+    .line 160
     const/4 v2, 0x0
 
     :goto_12
@@ -969,13 +1326,13 @@
 
     goto :goto_39
 
-    .line 132
+    .line 161
     :cond_21
     invoke-virtual {p0, v2}, Ljava/lang/String;->charAt(I)C
 
     move-result v3
 
-    .line 133
+    .line 162
     const/16 v4, 0x20
 
     if-lt v3, v4, :cond_31
@@ -993,13 +1350,13 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 131
+    .line 160
     :goto_36
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_12
 
-    .line 135
+    .line 164
     :cond_39
     :goto_39
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
@@ -1020,7 +1377,7 @@
     :goto_44
     return-object v0
 
-    .line 136
+    .line 165
     :catch_45
     move-exception p0
 

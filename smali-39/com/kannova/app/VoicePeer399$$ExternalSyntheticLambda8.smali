@@ -7,17 +7,17 @@
 
 
 # instance fields
-.field public final synthetic f$0:Lcom/kannova/app/AirPanel;
+.field public final synthetic f$0:Lcom/kannova/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/kannova/app/AirPanel;)V
+.method public synthetic constructor <init>(Lcom/kannova/app/MainActivity;)V
     .registers 2
 
     .line 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda8;->f$0:Lcom/kannova/app/AirPanel;
+    iput-object p1, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda8;->f$0:Lcom/kannova/app/MainActivity;
 
     return-void
 .end method
@@ -28,9 +28,9 @@
     .registers 2
 
     .line 0
-    iget-object v0, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda8;->f$0:Lcom/kannova/app/AirPanel;
+    iget-object v0, p0, Lcom/kannova/app/VoicePeer399$$ExternalSyntheticLambda8;->f$0:Lcom/kannova/app/MainActivity;
 
-    invoke-static {v0}, Lcom/kannova/app/VoicePeer399;->lambda$2(Lcom/kannova/app/AirPanel;)V
+    invoke-static {v0}, Lcom/kannova/app/VoicePeer399;->lambda$2(Lcom/kannova/app/MainActivity;)V
 
     return-void
 .end method

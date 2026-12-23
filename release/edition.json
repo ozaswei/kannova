@@ -1,6 +1,6 @@
 {
-  "code": 416,
-  "version": "4.0b",
-  "sha256": "820aa30861e3f2d34661fd800afcb3ada7bd9bc940bdf72023e2d7a04e6f9b20",
-  "notes": "Kannova 4.0b Edition · Build 416. Open Main Control → Advanced Display → App & website theme to change the menu and websites together without reloading the page. Adaptive colors improve text contrast and help transparent logos stay visible. You can still choose a menu-only color, set a per-site theme or return to Original. Install over 4.0a. If Android closes Kannova during installation, reopen it from your apps."
+  "code": 417,
+  "version": "4.0c",
+  "sha256": "016915504154df924a4238ccc1a39e28645776a8b2cbca1d00143d3c92d112a4",
+  "notes": "Kannova 4.0c Edition · Build 417. Update the TV and phone. Less work during pointer movement and video playback. Use the Air Remote cursor in theme pickers and the TV remote panel. Reload now sits by Home. Top 6 bookmarks includes View all & manage. Try Pair phone microphone on a Discord channel, then select the named input. Adds TV audio controls, limited YouTube seek recovery and certificate diagnostics. Reopen Kannova if Android closes it after updating."
 }

@@ -33,7 +33,44 @@ st.textContent=[
  rule("underline","text-decoration-line:underline!important")
 ].join("\n");
 (document.head||root).appendChild(st);
-if(!st.sheet){st.remove();return "stylesheet blocked";}
+let sheet=null;
+if(!st.sheet){
+ st.remove();
+ try{
+  sheet=new CSSStyleSheet();sheet.replaceSync(st.textContent);
+  document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
+ }catch(_){return "stylesheet blocked";}
+}
+// Players update their controls, captions and progress bars every frame.
+// Use static site variables on YouTube. No element sweeps while scrubbing.
+const player="#movie_player,.html5-video-player,.video-js,.jwplayer,.plyr,.shaka-video-container,[data-media-player],video,audio,canvas";
+const youtube=/(^|\.)youtube\.com$/.test(location.hostname);
+function removeSheet(){
+ st.remove();
+ if(sheet)document.adoptedStyleSheets=document.adoptedStyleSheets.filter(x=>x!==sheet);
+}
+if(youtube){
+ const css='html:root,html:root body,html:root :is(ytd-app,ytm-app,ytd-masthead,ytd-watch-flexy,ytd-rich-grid-renderer,ytd-page-manager,ytd-mini-guide-renderer,yt-page-navigation-progress,ytm-mobile-topbar-renderer){'+
+  'color-scheme:'+(dark?'dark':'light')+'!important;background-color:'+colors[0]+'!important;color:'+colors[2]+'!important;'+
+  '--yt-spec-base-background:'+colors[0]+'!important;--yt-spec-raised-background:'+colors[1]+'!important;--yt-spec-menu-background:'+colors[1]+'!important;--yt-spec-text-primary:'+colors[2]+'!important;--yt-spec-text-secondary:'+colors[2]+'!important;--yt-spec-call-to-action:'+colors[3]+'!important;--yt-spec-general-background-a:'+colors[0]+'!important;}'+
+  'html:root :is(#video-title,ytd-watch-metadata h1,ytd-comments-header-renderer,#content-text,ytm-video-with-context-renderer h3){color:'+colors[2]+'!important}';
+ if(sheet)sheet.replaceSync(css);else st.textContent=css;
+ window[key]={stop(){removeSheet();delete window[key]},refresh(){},pending:0};
+ return "applied";
+}
+const playing=new Set();
+function activity(ev){
+ const e=ev.target;
+ if(!e||e.tagName!=="VIDEO")return;
+ if(ev.type==="playing")playing.add(e);else playing.delete(e);
+}
+const mediaEvents=["playing","pause","ended","emptied","error"];
+for(const name of mediaEvents)document.addEventListener(name,activity,true);
+for(const e of document.querySelectorAll("video"))if(!e.paused&&!e.ended)playing.add(e);
+function watching(){
+ for(const video of playing)if(!video.isConnected||video.paused||video.ended)playing.delete(video);
+ return playing.size>0;
+}
 function rgb(s){
  const m=String(s).match(/^rgba?\(\s*([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/);
  return m?[+m[1],+m[2],+m[3],m[4]===undefined?1:+m[4]]:null;
@@ -235,7 +272,7 @@ function mediaWrapper(e){
  return Array.from(e.children).every(x=>mediaChild(x,0));
 }
 function classify(e){
- if(!e.isConnected||e===st)return;
+ if(!e.isConnected||e===st||e.closest(player))return;
  before.delete(e);
  const name=e.tagName;
  if(name==="IMG"||e.localName==="svg"&&!e.ownerSVGElement)watch(e);
@@ -296,13 +333,40 @@ function contrast(item,cache){
 }
 function add(e){if(e&&e.nodeType===1&&!queued.has(e)&&queue.length-index<22000){queued.add(e);queue.push(e)}}
 function tree(e){add(e);if(e&&e.querySelectorAll)for(const x of e.querySelectorAll("*"))add(x)}
-function schedule(){if(!frame&&!stopped&&index<queue.length)frame=requestAnimationFrame(pump)}
+// Class and visibility changes may affect descendants. Collapse overlapping
+// roots until the next paint, including changes from multiple observer calls.
+const roots=new Set(),styles=new Map();
+let limit=64;
+function schedule(){if(!frame&&!stopped&&(index<queue.length||roots.size||styles.size))frame=requestAnimationFrame(pump)}
+// Ignore only position/scale-only inline updates, common on progress rails,
+// scrolling lists and hover previews. Keep opacity, CSS variables and colors.
+const motion=/^(?:transform|translate|scale|rotate|left|right|top|bottom|width|height)\s*:\s*[-a-z0-9.,% ()+]+$/i;
+function paint(css){
+ if(!css)return "";
+ if(css.length>1024||/["'{}\\]/.test(css))return css;
+ return css.split(";").map(x=>x.trim()).filter(x=>x&&!motion.test(x)).join(";");
+}
+function drainRoots(){
+ for(const [e,old] of styles){
+  if(e.isConnected && !roots.has(e) && paint(old)!==paint(e.getAttribute("style")))roots.add(e);
+ }
+ styles.clear();
+ outer:for(const e of roots){
+  if(!e.isConnected)continue;
+  for(let parent=e.parentElement;parent;parent=parent.parentElement)if(roots.has(parent))continue outer;
+  tree(e);
+ }
+ roots.clear();
+}
 function pump(){
  frame=0;if(stopped)return;
+ const start=performance.now();
+ drainRoots();
  // Separate reads from writes. A dense product list must not force a style
  // recalculation for each element. Resize and mutation work coalesce by node.
  const batch=[],items=[],cache=new Map();
- while(index<queue.length&&batch.length<128){
+ const budget=watching()?Math.min(limit,12):limit;
+ while(index<queue.length&&batch.length<budget){
   const e=queue[index++];queued.delete(e);clear(e);batch.push(e);
  }
  for(const e of batch){try{const item=classify(e);if(item)items.push(item)}catch(_){}}
@@ -313,33 +377,43 @@ function pump(){
  }
  for(const item of items){try{contrast(item,cache)}catch(_){}}
  for(const item of items)if(item.staging||item.tokens.length!==item.count)set(item.e,item.tokens);
+ // Shrink batches when style/layout reads are costly on a slower display.
+ const cost=performance.now()-start;
+ if(cost>4)limit=Math.max(8,limit>>1);
+ else if(cost<3 && batch.length===limit)limit=Math.min(128,limit+16);
  if(index>=queue.length){queue=[];index=0}else {if(index>4000){queue=queue.slice(index);index=0}schedule()}
 }
 observer=new MutationObserver(ms=>{
  for(const m of ms){
+  const target=m.target.nodeType===1?m.target:m.target.parentElement;
+  if(target&&target.closest(player))continue;
   if(m.type==="childList"){
-    for(const e of m.addedNodes)if(e!==st)tree(e);
+    for(const e of m.addedNodes)if(e!==st&&e.nodeType===1)roots.add(e);
     for(const e of m.removedNodes)if(e.nodeType===1){if(!e.isConnected){forget(e);for(const x of e.querySelectorAll("*"))forget(x)}}
   }else if(m.type==="characterData")add(m.target.parentElement);else if(m.attributeName==="src"||m.attributeName==="srcset"){
    if(m.target.tagName==="IMG")add(m.target);
-  }else tree(m.target);
+  }else if(m.attributeName==="style"){
+   if(!styles.has(m.target))styles.set(m.target,m.oldValue);
+  }else if(m.oldValue!==m.target.getAttribute(m.attributeName))roots.add(m.target);
  }schedule()
 });
-observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","class","hidden","aria-expanded","open","src","srcset"]});
+observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeOldValue:true,attributeFilter:["style","class","hidden","aria-expanded","open","src","srcset"]});
 document.addEventListener("load",loaded,true);
 document.addEventListener("error",loaded,true);
-function refresh(){tree(root);schedule()}
+function refresh(){roots.add(root);schedule()}
 function stop(){
  stopped=true;
  document.removeEventListener("load",loaded,true);document.removeEventListener("error",loaded,true);
  visibility?.disconnect();visible.clear();waiting.clear();samples.clear();context=null;
  if(idle){if(window.cancelIdleCallback)cancelIdleCallback(idle);else cancelAnimationFrame(idle)}
  observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener("resize",refresh);
- document.removeEventListener("visibilitychange",refresh);st.remove();
+ document.removeEventListener("visibilitychange",refresh);removeSheet();
+ for(const name of mediaEvents)document.removeEventListener(name,activity,true);
+ playing.clear();
  for(const e of marked.keys())clear(e);
- queue=[];queued.clear();delete window[key];
+ queue=[];queued.clear();roots.clear();styles.clear();delete window[key];
 }
-window[key]={stop,refresh,get pending(){return queue.length-index}};
+window[key]={stop,refresh,get pending(){return queue.length-index+roots.size+styles.size}};
 tree(root);schedule();window.addEventListener("resize",refresh,{passive:true});document.addEventListener("visibilitychange",refresh);
 return "applied";
 })(KANNOVA_CONFIG);

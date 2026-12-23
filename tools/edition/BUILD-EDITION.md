@@ -1,6 +1,6 @@
 # Build Kannova 4.0 Edition
 
-The Android package is `com.kannova.app.edition`, version 4.0b, build 416. Internal classes use the `com.kannova.app` namespace. One universal APK serves Android TV, tablets and phones running Android 8.0 or newer on the supported ABIs.
+The Android package is `com.kannova.app.edition`, version 4.0c, build 417. Internal classes use the `com.kannova.app` namespace. One universal APK serves Android TV, tablets and phones running Android 8.0 or newer on the supported ABIs.
 
 ## Build a fresh checkout
 
@@ -19,8 +19,8 @@ The script accepts an optional output directory, for example `./build.sh out`. I
 
 | Output in the default build directory | Use |
 | --- | --- |
-| `build/Kannova-416-edition-unsigned-aligned.apk` | ARMv7, ARM64 and x86_64 devices |
-| `build/Kannova-416-edition-x86-unsigned-aligned.apk` | x86_64 Android emulators only |
+| `build/Kannova-417-edition-unsigned-aligned.apk` | ARMv7, ARM64 and x86_64 devices |
+| `build/Kannova-417-edition-x86-unsigned-aligned.apk` | x86_64 Android emulators only |
 
 Both outputs are unsigned and aligned. Sign before installing. A successful run prints SHA-256 digests of both local files.
 
@@ -67,7 +67,7 @@ From the repository root, sign a copy and check it before installing. Set `KEY` 
 ```bash
 SDK="${KANNOVA_TOOLS:-$PWD/.k39a-tools}/android-15"
 "$SDK/apksigner" sign --ks "$KEY" --out build/Kannova-test.apk \
-  build/Kannova-416-edition-unsigned-aligned.apk
+  build/Kannova-417-edition-unsigned-aligned.apk
 "$SDK/apksigner" verify --verbose build/Kannova-test.apk
 adb install -r build/Kannova-test.apk
 adb shell am start -W -n com.kannova.app.edition/com.kannova.app.MainActivity

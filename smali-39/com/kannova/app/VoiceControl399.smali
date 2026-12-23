@@ -560,7 +560,7 @@
 
     aput-object v2, v1, v3
 
-    const-string v2, "Paired phone microphone (start/stop)"
+    const-string v2, "Pair or unpair phone microphone"
 
     aput-object v2, v1, v6
 
@@ -1159,7 +1159,7 @@
     return-void
 .end method
 
-.method private chooseRoute()V
+.method chooseRoute()V
     .registers 11
 
     .line 323
@@ -1810,7 +1810,7 @@
     .registers 3
 
     .line 249
-    invoke-direct {p0}, Lcom/kannova/app/VoiceControl399;->chooseRoute()V
+    invoke-virtual {p0}, Lcom/kannova/app/VoiceControl399;->chooseRoute()V
 
     return-void
 .end method

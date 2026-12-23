@@ -253,7 +253,7 @@ final class VoiceControl399 {
     private void audioTests(){
         if(!available()||!b.navReady())return;
         AlertDialog picker=new AlertDialog.Builder(a).setTitle("Audio tests and input")
-                .setItems(a.tv?new String[]{"Microphone input","Speaker output","Paired phone microphone (start/stop)"}:
+                .setItems(a.tv?new String[]{"Microphone input","Speaker output","Pair or unpair phone microphone"}:
                    new String[]{"Microphone input","Speaker output"},(d,w)->{if(w==0)chooseMicProbe();else if(w==1)chooseSpeakerProbe();else if(w==2&&a.tv)VoicePeer399.chooseTV(a);})
                 .setNegativeButton("Close",null).create();
         LegacyDialogs.show(picker);
@@ -319,7 +319,7 @@ final class VoiceControl399 {
                 }).create();
         LegacyDialogs.showLocal(confirm);
     }
-    private void chooseRoute(){
+    void chooseRoute(){
         if(Build.VERSION.SDK_INT<31||!available()||!b.navReady()){a.toast("Open a secure website first.");return;}
         if(VoiceMicProbe399.busy()||VoiceSpeakerProbe399.busy()){a.toast("Wait for the local audio test to finish.");return;}
         if(routeOwner!=null){

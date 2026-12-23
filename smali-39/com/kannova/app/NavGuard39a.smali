@@ -267,7 +267,7 @@
 .method static synthetic access$19(Lcom/kannova/app/NavGuard39a;Lcom/kannova/app/ControlCenter;Ljava/lang/String;I)V
     .registers 4
 
-    .line 329
+    .line 332
     invoke-direct {p0, p1, p2, p3}, Lcom/kannova/app/NavGuard39a;->retrySecure(Lcom/kannova/app/ControlCenter;Ljava/lang/String;I)V
 
     return-void
@@ -323,7 +323,7 @@
 .method static synthetic access$7(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
     .registers 2
 
-    .line 434
+    .line 438
     invoke-static {p0, p1}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
     return-void
@@ -350,7 +350,7 @@
 .method private static addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
     .registers 5
 
-    .line 435
+    .line 439
     iget v0, p0, Lcom/kannova/app/ControlCenter;->fg:I
 
     const/16 v1, 0xe
@@ -361,10 +361,10 @@
 
     move-result-object p1
 
-    .line 436
+    .line 440
     invoke-virtual {p1, v2}, Landroid/widget/TextView;->setTextIsSelectable(Z)V
 
-    .line 437
+    .line 441
     const/high16 v0, 0x41000000    # 8.0f
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->dp(F)I
@@ -379,7 +379,7 @@
 
     invoke-virtual {p1, v2, v0, v2, v1}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 438
+    .line 442
     iget-object p0, p0, Lcom/kannova/app/ControlCenter;->content:Landroid/widget/LinearLayout;
 
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
@@ -392,14 +392,14 @@
 
     invoke-virtual {p0, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 439
+    .line 443
     return-void
 .end method
 
 .method static appendMedia(Lcom/kannova/app/GeckoBrowser;Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 433
+    .line 437
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -942,216 +942,216 @@
 .method static errorLabel(II)Ljava/lang/String;
     .registers 2
 
-    .line 363
+    .line 366
     sparse-switch p0, :sswitch_data_70
 
-    .line 394
+    .line 397
     packed-switch p1, :pswitch_data_ea
 
-    .line 401
+    .line 404
     const-string p0, "Page load failed (unknown cause)"
 
     return-object p0
 
-    .line 377
+    .line 380
     :sswitch_9
     const-string p0, "Local network access denied"
 
     return-object p0
 
-    .line 374
+    .line 377
     :sswitch_c
     const-string p0, "Certificate validation failed (site forbids security overrides)"
 
     return-object p0
 
-    .line 376
+    .line 379
     :sswitch_f
     const-string p0, "HTTPS-only policy refused navigation"
 
     return-object p0
 
-    .line 371
+    .line 374
     :sswitch_12
     const-string p0, "Network port blocked"
 
     return-object p0
 
-    .line 386
+    .line 389
     :sswitch_15
     const-string p0, "Data URI exceeds supported size"
 
     return-object p0
 
-    .line 369
+    .line 372
     :sswitch_18
     const-string p0, "Device appears offline"
 
     return-object p0
 
-    .line 391
+    .line 394
     :sswitch_1b
     const-string p0, "Gecko Safe Browsing harmful add-on warning"
 
     return-object p0
 
-    .line 382
+    .line 385
     :sswitch_1e
     const-string p0, "Resource access denied"
 
     return-object p0
 
-    .line 372
+    .line 375
     :sswitch_21
     const-string p0, "Server redirect loop"
 
     return-object p0
 
-    .line 390
+    .line 393
     :sswitch_24
     const-string p0, "Gecko Safe Browsing phishing warning"
 
     return-object p0
 
-    .line 381
+    .line 384
     :sswitch_27
     const-string p0, "Resource not found"
 
     return-object p0
 
-    .line 385
+    .line 388
     :sswitch_2a
     const-string p0, "Network socket type unsupported"
 
     return-object p0
 
-    .line 389
+    .line 392
     :sswitch_2d
     const-string p0, "Gecko Safe Browsing harmful URI warning"
 
     return-object p0
 
-    .line 384
+    .line 387
     :sswitch_30
     const-string p0, "Website protocol unsupported"
 
     return-object p0
 
-    .line 379
+    .line 382
     :sswitch_33
     const-string p0, "Page renderer crashed"
 
     return-object p0
 
-    .line 367
+    .line 370
     :sswitch_36
     const-string p0, "Connection refused"
 
     return-object p0
 
-    .line 388
+    .line 391
     :sswitch_39
     const-string p0, "Gecko Safe Browsing unwanted software warning"
 
     return-object p0
 
-    .line 365
+    .line 368
     :sswitch_3c
     const-string p0, "Proxy hostname not resolved"
 
     return-object p0
 
-    .line 383
+    .line 386
     :sswitch_3f
     const-string p0, "Malformed website address"
 
     return-object p0
 
-    .line 378
+    .line 381
     :sswitch_42
     const-string p0, "Server returned corrupted or unsupported encoded content"
 
     return-object p0
 
-    .line 366
+    .line 369
     :sswitch_45
     const-string p0, "Connection timed out"
 
     return-object p0
 
-    .line 373
+    .line 376
     :sswitch_48
     const-string p0, "Certificate validation failed"
 
     return-object p0
 
-    .line 387
+    .line 390
     :sswitch_4b
     const-string p0, "Gecko Safe Browsing malware warning"
 
     return-object p0
 
-    .line 370
+    .line 373
     :sswitch_4e
     const-string p0, "Proxy connection refused"
 
     return-object p0
 
-    .line 364
+    .line 367
     :sswitch_51
     const-string p0, "DNS: hostname not resolved"
 
     return-object p0
 
-    .line 380
+    .line 383
     :sswitch_54
     const-string p0, "Unsafe content type blocked"
 
     return-object p0
 
-    .line 368
+    .line 371
     :sswitch_57
     const-string p0, "Network connection interrupted"
 
     return-object p0
 
-    .line 375
+    .line 378
     :sswitch_5a
     const-string p0, "Secure TLS connection failed"
 
     return-object p0
 
-    .line 395
+    .line 398
     :pswitch_5d
     const-string p0, "Gecko Safe Browsing blocked this page"
 
     return-object p0
 
-    .line 400
+    .line 403
     :pswitch_60
     const-string p0, "Proxy request failed"
 
     return-object p0
 
-    .line 399
+    .line 402
     :pswitch_63
     const-string p0, "Website address or protocol unsupported"
 
     return-object p0
 
-    .line 398
+    .line 401
     :pswitch_66
     const-string p0, "Website content failed"
 
     return-object p0
 
-    .line 397
+    .line 400
     :pswitch_69
     const-string p0, "Network request failed"
 
     return-object p0
 
-    .line 396
+    .line 399
     :pswitch_6c
     const-string p0, "Secure connection rejected"
 
@@ -1207,7 +1207,7 @@
 .method static focusedRetryPanel(Lcom/kannova/app/ControlCenter;)Z
     .registers 3
 
-    .line 485
+    .line 489
     const/4 v0, 0x0
 
     if-eqz p0, :cond_2f
@@ -1226,7 +1226,7 @@
 
     goto :goto_2f
 
-    .line 486
+    .line 490
     :cond_10
     iget-object p0, p0, Lcom/kannova/app/ControlCenter;->dialog:Landroid/app/Dialog;
 
@@ -1234,7 +1234,7 @@
 
     move-result-object p0
 
-    .line 487
+    .line 491
     if-nez p0, :cond_1a
 
     const/4 p0, 0x0
@@ -1246,7 +1246,7 @@
 
     move-result-object p0
 
-    .line 488
+    .line 492
     :goto_1e
     if-eqz p0, :cond_2e
 
@@ -1269,7 +1269,7 @@
     :cond_2e
     return v0
 
-    .line 485
+    .line 489
     :cond_2f
     :goto_2f
     return v0
@@ -1940,7 +1940,7 @@
 .end method
 
 .method static loadError(Lcom/kannova/app/GeckoBrowser;Ljava/lang/String;Lorg/mozilla/geckoview/WebRequestError;)V
-    .registers 6
+    .registers 7
 
     .line 308
     invoke-static {p0}, Lcom/kannova/app/NavGuard39a;->get(Lcom/kannova/app/GeckoBrowser;)Lcom/kannova/app/NavGuard39a;
@@ -2012,9 +2012,9 @@
     iput-object p0, v0, Lcom/kannova/app/NavGuard39a;->certificateDetail:Ljava/lang/String;
 
     .line 316
-    const/4 p0, 0x0
+    const/4 v1, 0x0
 
-    iput-object p0, v0, Lcom/kannova/app/NavGuard39a;->failedSecureUrl:Ljava/lang/String;
+    iput-object v1, v0, Lcom/kannova/app/NavGuard39a;->failedSecureUrl:Ljava/lang/String;
 
     .line 317
     iget v1, v0, Lcom/kannova/app/NavGuard39a;->errorCode:I
@@ -2025,33 +2025,64 @@
 
     move-result v1
 
-    if-eqz v1, :cond_61
+    if-eqz v1, :cond_7f
 
     .line 318
-    if-nez p2, :cond_42
-
-    goto :goto_44
-
-    :cond_42
-    iget-object p0, p2, Lorg/mozilla/geckoview/WebRequestError;->certificate:Ljava/security/cert/X509Certificate;
-
-    :goto_44
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v1
 
-    invoke-static {p0, v1, v2}, Lcom/kannova/app/NavGuard39a;->certificateInfo(Ljava/security/cert/X509Certificate;J)Ljava/lang/String;
+    .line 319
+    iget-object v3, p2, Lorg/mozilla/geckoview/WebRequestError;->certificate:Ljava/security/cert/X509Certificate;
+
+    invoke-static {p1, v3, v1, v2}, Lcom/kannova/app/SecureRetry410;->failureHint(Ljava/lang/String;Ljava/security/cert/X509Certificate;J)Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, v0, Lcom/kannova/app/NavGuard39a;->pageState:Ljava/lang/String;
+
+    .line 320
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    iget-object p2, p2, Lorg/mozilla/geckoview/WebRequestError;->certificate:Ljava/security/cert/X509Certificate;
+
+    invoke-static {p2, v1, v2}, Lcom/kannova/app/NavGuard39a;->certificateInfo(Ljava/security/cert/X509Certificate;J)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p2}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {v3, p2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 321
+    iget p2, v0, Lcom/kannova/app/NavGuard39a;->errorCode:I
+
+    const/16 v1, 0xb3
+
+    if-ne p2, v1, :cond_62
+
+    const-string p0, "\nThis site requires a valid secure connection."
+
+    :cond_62
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
-    iput-object p0, v0, Lcom/kannova/app/NavGuard39a;->certificateDetail:Ljava/lang/String;
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
 
     .line 320
+    iput-object p0, v0, Lcom/kannova/app/NavGuard39a;->certificateDetail:Ljava/lang/String;
+
+    .line 323
     invoke-static {p1}, Lcom/kannova/app/SecureRetry410;->candidate(Ljava/lang/String;)Ljava/net/URI;
 
     move-result-object p0
 
-    if-eqz p0, :cond_7a
+    if-eqz p0, :cond_98
 
     invoke-static {p1}, Lcom/kannova/app/MainActivity;->safeUrl(Ljava/lang/String;)Ljava/lang/String;
 
@@ -2061,28 +2092,28 @@
 
     move-result p0
 
-    if-eqz p0, :cond_7a
+    if-eqz p0, :cond_98
 
-    .line 321
+    .line 324
     iput-object p1, v0, Lcom/kannova/app/NavGuard39a;->failedSecureUrl:Ljava/lang/String;
 
-    goto :goto_79
+    goto :goto_97
 
-    .line 322
-    :cond_61
+    .line 325
+    :cond_7f
     iget p0, v0, Lcom/kannova/app/NavGuard39a;->errorCategory:I
 
     const/4 p1, 0x2
 
-    if-ne p0, p1, :cond_79
+    if-ne p0, p1, :cond_97
 
-    if-eqz p2, :cond_79
+    if-eqz p2, :cond_97
 
     iget-object p0, p2, Lorg/mozilla/geckoview/WebRequestError;->certificate:Ljava/security/cert/X509Certificate;
 
-    if-eqz p0, :cond_79
+    if-eqz p0, :cond_97
 
-    .line 323
+    .line 326
     iget-object p0, p2, Lorg/mozilla/geckoview/WebRequestError;->certificate:Ljava/security/cert/X509Certificate;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
@@ -2095,19 +2126,19 @@
 
     iput-object p0, v0, Lcom/kannova/app/NavGuard39a;->certificateDetail:Ljava/lang/String;
 
-    goto :goto_7a
-
-    .line 322
-    :cond_79
-    :goto_79
-    nop
+    goto :goto_98
 
     .line 325
-    :cond_7a
-    :goto_7a
+    :cond_97
+    :goto_97
+    nop
+
+    .line 328
+    :cond_98
+    :goto_98
     invoke-direct {v0}, Lcom/kannova/app/NavGuard39a;->clearFailedPage()V
 
-    .line 326
+    .line 329
     new-instance p0, Ljava/lang/StringBuilder;
 
     iget-object p1, v0, Lcom/kannova/app/NavGuard39a;->pageState:Ljava/lang/String;
@@ -2118,7 +2149,7 @@
 
     invoke-direct {p0, p1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    const-string p1, ". See Settings > Troubleshooting."
+    const-string p1, ". See Main Control > Diagnostics."
 
     invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2130,7 +2161,7 @@
 
     invoke-direct {v0, p0}, Lcom/kannova/app/NavGuard39a;->notice(Ljava/lang/String;)V
 
-    .line 328
+    .line 331
     return-void
 .end method
 
@@ -2369,7 +2400,7 @@
 .method static media(Lcom/kannova/app/GeckoBrowser;Lorg/json/JSONObject;)Z
     .registers 7
 
-    .line 405
+    .line 408
     const-string v0, "mediaError"
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -2390,7 +2421,7 @@
 
     return p0
 
-    .line 406
+    .line 409
     :cond_12
     iget-object v1, p0, Lcom/kannova/app/GeckoBrowser;->url:Ljava/lang/String;
 
@@ -2406,7 +2437,7 @@
 
     const/4 v3, 0x1
 
-    if-eqz v1, :cond_64
+    if-eqz v1, :cond_6c
 
     iget-object v1, p0, Lcom/kannova/app/GeckoBrowser;->url:Ljava/lang/String;
 
@@ -2416,15 +2447,15 @@
 
     if-eqz v1, :cond_2a
 
-    goto :goto_64
+    goto :goto_6c
 
-    .line 407
+    .line 410
     :cond_2a
     invoke-static {p0}, Lcom/kannova/app/NavGuard39a;->get(Lcom/kannova/app/GeckoBrowser;)Lcom/kannova/app/NavGuard39a;
 
     move-result-object p0
 
-    .line 408
+    .line 411
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v1
@@ -2433,17 +2464,17 @@
 
     if-eqz v1, :cond_45
 
-    .line 409
+    .line 412
     invoke-virtual {p1, v0, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
 
     move-result p1
 
-    .line 410
-    if-ltz p1, :cond_63
+    .line 413
+    if-ltz p1, :cond_6b
 
     const/4 v0, 0x4
 
-    if-gt p1, v0, :cond_63
+    if-gt p1, v0, :cond_6b
 
     iput p1, p0, Lcom/kannova/app/NavGuard39a;->mediaCode:I
 
@@ -2451,53 +2482,61 @@
 
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a;->mediaStatus:Ljava/lang/String;
 
-    .line 411
-    goto :goto_63
+    .line 414
+    goto :goto_6b
 
-    .line 412
+    .line 415
     :cond_45
     invoke-virtual {p1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 413
+    .line 416
     const-string v0, "waiting"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result v1
+
+    if-nez v1, :cond_61
 
     const-string v1, "playing"
 
-    if-nez v0, :cond_59
+    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_61
+
+    const-string v1, "rebuffered"
 
     invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    move-result v0
+    move-result v1
 
-    if-eqz v0, :cond_63
+    if-eqz v1, :cond_6b
 
-    .line 414
-    :cond_59
+    .line 417
+    :cond_61
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a;->mediaStatus:Ljava/lang/String;
 
-    .line 415
-    invoke-virtual {v1, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    .line 418
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result p1
 
-    if-eqz p1, :cond_63
+    if-nez p1, :cond_6b
 
     iput v4, p0, Lcom/kannova/app/NavGuard39a;->mediaCode:I
 
-    .line 418
-    :cond_63
-    :goto_63
+    .line 421
+    :cond_6b
+    :goto_6b
     return v3
 
-    .line 406
-    :cond_64
-    :goto_64
+    .line 409
+    :cond_6c
+    :goto_6c
     return v3
 .end method
 
@@ -3216,12 +3255,12 @@
 .method private retrySecure(Lcom/kannova/app/ControlCenter;Ljava/lang/String;I)V
     .registers 15
 
-    .line 330
+    .line 333
     iget-object v0, p0, Lcom/kannova/app/NavGuard39a;->b:Lcom/kannova/app/GeckoBrowser;
 
     iget-object v0, v0, Lcom/kannova/app/GeckoBrowser;->a:Lcom/kannova/app/MainActivity;
 
-    .line 331
+    .line 334
     invoke-direct {p0}, Lcom/kannova/app/NavGuard39a;->validSession()Z
 
     move-result v1
@@ -3236,7 +3275,7 @@
 
     if-ne p3, v1, :cond_81
 
-    .line 332
+    .line 335
     if-eqz p2, :cond_81
 
     iget-object v1, p0, Lcom/kannova/app/NavGuard39a;->failedSecureUrl:Ljava/lang/String;
@@ -3255,7 +3294,7 @@
 
     goto :goto_81
 
-    .line 336
+    .line 339
     :cond_23
     const/4 v1, 0x3
 
@@ -3268,7 +3307,7 @@
 
     check-cast v2, Landroid/net/ConnectivityManager;
 
-    .line 337
+    .line 340
     if-eqz v2, :cond_70
 
     invoke-virtual {v2}, Landroid/net/ConnectivityManager;->getDefaultProxy()Landroid/net/ProxyInfo;
@@ -3281,7 +3320,7 @@
 
     goto :goto_70
 
-    .line 341
+    .line 344
     :cond_35
     sget-object v1, Lcom/kannova/app/NavGuard39a;->secureRetryActive:Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -3301,13 +3340,13 @@
 
     return-void
 
-    .line 342
+    .line 345
     :cond_45
     const-string v1, "Checking Android TLS. No web content or credentials are sent."
 
     invoke-virtual {v0, v1}, Lcom/kannova/app/MainActivity;->toast(Ljava/lang/String;)V
 
-    .line 344
+    .line 347
     new-instance v9, Ljava/lang/Thread;
 
     new-instance v10, Lcom/kannova/app/NavGuard39a$5;
@@ -3326,18 +3365,18 @@
 
     invoke-direct/range {v1 .. v6}, Lcom/kannova/app/NavGuard39a$5;-><init>(Lcom/kannova/app/NavGuard39a;Lcom/kannova/app/MainActivity;Ljava/lang/String;Lcom/kannova/app/ControlCenter;I)V
 
-    .line 358
+    .line 361
     nop
 
-    .line 344
+    .line 347
     const-string p1, "Kannova TLS check"
 
     invoke-direct {v9, v10, p1}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
 
-    .line 359
+    .line 362
     invoke-virtual {v9, v8}, Ljava/lang/Thread;->setDaemon(Z)V
 
-    .line 360
+    .line 363
     :try_start_60
     invoke-virtual {v9}, Ljava/lang/Thread;->start()V
     :try_end_63
@@ -3356,11 +3395,11 @@
 
     invoke-virtual {v0, p1}, Lcom/kannova/app/MainActivity;->toast(Ljava/lang/String;)V
 
-    .line 361
+    .line 364
     :goto_6f
     return-void
 
-    .line 338
+    .line 341
     :cond_70
     :goto_70
     :try_start_70
@@ -3374,7 +3413,7 @@
 
     return-void
 
-    .line 340
+    .line 343
     :catch_78
     move-exception p1
 
@@ -3386,7 +3425,7 @@
 
     return-void
 
-    .line 332
+    .line 335
     :cond_81
     :goto_81
     return-void
@@ -3395,14 +3434,14 @@
 .method static showDiagnostics(Lcom/kannova/app/MainActivity;)V
     .registers 8
 
-    .line 441
+    .line 445
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->web:Lcom/kannova/app/GeckoBrowser;
 
     if-nez v0, :cond_5
 
     return-void
 
-    .line 442
+    .line 446
     :cond_5
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->web:Lcom/kannova/app/GeckoBrowser;
 
@@ -3410,12 +3449,12 @@
 
     move-result-object v0
 
-    .line 443
+    .line 447
     new-instance v1, Lcom/kannova/app/ControlCenter;
 
     invoke-direct {v1, p0}, Lcom/kannova/app/ControlCenter;-><init>(Lcom/kannova/app/MainActivity;)V
 
-    .line 444
+    .line 448
     const-string v2, "Connection diagnostics"
 
     const-string v3, "Current session only \u2014 no URL history"
@@ -3428,13 +3467,13 @@
 
     return-void
 
-    .line 445
+    .line 449
     :cond_1b
     const-string v2, "Page"
 
     invoke-virtual {v1, v2}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
-    .line 446
+    .line 450
     new-instance v2, Ljava/lang/StringBuilder;
 
     iget-object v3, v0, Lcom/kannova/app/NavGuard39a;->pageState:Ljava/lang/String;
@@ -3491,7 +3530,7 @@
 
     invoke-static {v1, v2}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 447
+    .line 451
     iget-object v2, v0, Lcom/kannova/app/NavGuard39a;->certificateDetail:Ljava/lang/String;
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
@@ -3502,23 +3541,23 @@
 
     if-nez v2, :cond_bd
 
-    .line 448
+    .line 452
     iget-object v2, v0, Lcom/kannova/app/NavGuard39a;->certificateDetail:Ljava/lang/String;
 
     invoke-static {v1, v2}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 449
+    .line 453
     iget-object v2, v0, Lcom/kannova/app/NavGuard39a;->failedSecureUrl:Ljava/lang/String;
 
     if-eqz v2, :cond_7c
 
-    .line 450
+    .line 454
     iget-object v2, v0, Lcom/kannova/app/NavGuard39a;->failedSecureUrl:Ljava/lang/String;
 
-    .line 451
+    .line 455
     iget v4, v0, Lcom/kannova/app/NavGuard39a;->documentGeneration:I
 
-    .line 452
+    .line 456
     const-string v5, "Check & retry secure connection"
 
     filled-new-array {v5}, [Ljava/lang/String;
@@ -3531,11 +3570,11 @@
 
     invoke-virtual {v1, v5, v3, v3, v6}, Lcom/kannova/app/ControlCenter;->grid([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
 
-    .line 456
+    .line 460
     :cond_7c
     nop
 
-    .line 457
+    .line 461
     const/4 v2, -0x1
 
     :try_start_7e
@@ -3556,7 +3595,7 @@
     :catch_89
     move-exception v4
 
-    .line 458
+    .line 462
     :goto_8a
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -3599,7 +3638,7 @@
 
     invoke-static {v1, v2}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 459
+    .line 463
     const-string v2, "Open date & time settings"
 
     filled-new-array {v2}, [Ljava/lang/String;
@@ -3612,20 +3651,20 @@
 
     invoke-virtual {v1, v2, v3, v3, v4}, Lcom/kannova/app/ControlCenter;->grid([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
 
-    .line 465
+    .line 469
     :cond_bd
     const-string v2, "Network"
 
     invoke-virtual {v1, v2}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
-    .line 466
+    .line 470
     invoke-static {p0}, Lcom/kannova/app/NavGuard39a;->networkSnapshot(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v2
 
     invoke-static {v1, v2}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 467
+    .line 471
     const-string v2, "Open network settings"
 
     filled-new-array {v2}, [Ljava/lang/String;
@@ -3638,17 +3677,17 @@
 
     invoke-virtual {v1, v2, v3, v3, v4}, Lcom/kannova/app/ControlCenter;->grid([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
 
-    .line 472
+    .line 476
     const-string v2, "DNS, VPN, proxy or network routing can differ across your devices. An HTTP site denial, login challenge or video codec failure is not fixed by bypassing TLS or Safe Browsing."
 
     invoke-static {v1, v2}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 473
+    .line 477
     const-string v2, "Navigation"
 
     invoke-virtual {v1, v2}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
-    .line 474
+    .line 478
     new-instance v2, Ljava/lang/StringBuilder;
 
     const-string v4, "Unwanted windows / redirects stopped: "
@@ -3685,19 +3724,19 @@
 
     invoke-static {v1, v2}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 475
+    .line 479
     const-string v2, "Playback"
 
     invoke-virtual {v1, v2}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
-    .line 476
+    .line 480
     invoke-virtual {v0}, Lcom/kannova/app/NavGuard39a;->mediaText()Ljava/lang/String;
 
     move-result-object v0
 
     invoke-static {v1, v0}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 477
+    .line 481
     iget-object p0, p0, Lcom/kannova/app/MainActivity;->web:Lcom/kannova/app/GeckoBrowser;
 
     iget-object p0, p0, Lcom/kannova/app/GeckoBrowser;->url:Ljava/lang/String;
@@ -3706,7 +3745,7 @@
 
     move-result-object p0
 
-    .line 478
+    .line 482
     const-string v0, "youtube.com"
 
     invoke-static {p0, v0}, Lcom/kannova/app/NavigationPolicy39a;->suffix(Ljava/lang/String;Ljava/lang/String;)Z
@@ -3723,13 +3762,13 @@
 
     if-eqz p0, :cond_130
 
-    .line 479
+    .line 483
     :cond_12b
     const-string p0, "If YouTube explicitly asks you to sign in, complete its own sign-in flow. That requirement comes from the service; it is distinct from a decoder failure. A normal page load does not guarantee video playback."
 
     invoke-static {v1, p0}, Lcom/kannova/app/NavGuard39a;->addText(Lcom/kannova/app/ControlCenter;Ljava/lang/String;)V
 
-    .line 480
+    .line 484
     :cond_130
     const-string p0, "Back"
 
@@ -3743,7 +3782,7 @@
 
     invoke-virtual {v1, p0, v3, v3, v0}, Lcom/kannova/app/ControlCenter;->grid([Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
 
-    .line 481
+    .line 485
     return-void
 .end method
 
@@ -4084,12 +4123,12 @@
 .method mediaText()Ljava/lang/String;
     .registers 3
 
-    .line 421
+    .line 424
     iget v0, p0, Lcom/kannova/app/NavGuard39a;->mediaCode:I
 
-    packed-switch v0, :pswitch_data_32
+    packed-switch v0, :pswitch_data_3e
 
-    .line 429
+    .line 432
     const-string v0, "waiting"
 
     iget-object v1, p0, Lcom/kannova/app/NavGuard39a;->mediaStatus:Ljava/lang/String;
@@ -4104,39 +4143,39 @@
 
     return-object v0
 
-    .line 426
+    .line 429
     :pswitch_12
     const-string v0, "Player reported an unsupported or unavailable source (codec/DRM/site restrictions possible)."
 
     return-object v0
 
-    .line 425
+    .line 428
     :pswitch_15
     const-string v0, "Player reported a decode error (corrupt media/unsupported decoder possible)."
 
     return-object v0
 
-    .line 424
+    .line 427
     :pswitch_18
     const-string v0, "Player reported a network error."
 
     return-object v0
 
-    .line 423
+    .line 426
     :pswitch_1b
     const-string v0, "Playback was aborted."
 
     return-object v0
 
-    .line 422
+    .line 425
     :pswitch_1e
     const-string v0, "Player reported an unspecified error."
 
     return-object v0
 
-    .line 430
+    .line 433
     :cond_21
-    const-string v0, "playing"
+    const-string v0, "rebuffered"
 
     iget-object v1, p0, Lcom/kannova/app/NavGuard39a;->mediaStatus:Ljava/lang/String;
 
@@ -4146,19 +4185,33 @@
 
     if-eqz v0, :cond_2e
 
+    const-string v0, "Playback resumed after repeated buffering. Try Auto or a lower quality in the player."
+
+    return-object v0
+
+    .line 434
+    :cond_2e
+    const-string v0, "playing"
+
+    iget-object v1, p0, Lcom/kannova/app/NavGuard39a;->mediaStatus:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3b
+
     const-string v0, "Player reported resumed playback."
 
     return-object v0
 
-    .line 431
-    :cond_2e
+    .line 435
+    :cond_3b
     const-string v0, "No top-frame playback error reported. Embedded players may not expose diagnostics."
 
     return-object v0
 
-    nop
-
-    :pswitch_data_32
+    :pswitch_data_3e
     .packed-switch 0x0
         :pswitch_1e
         :pswitch_1b

@@ -25,7 +25,7 @@
 .method constructor <init>(Lcom/kannova/app/ControlCenter;)V
     .registers 2
 
-    .line 480
+    .line 484
     iput-object p1, p0, Lcom/kannova/app/NavGuard39a$9;->val$c:Lcom/kannova/app/ControlCenter;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 .method public pick(I)V
     .registers 2
 
-    .line 480
+    .line 484
     iget-object p1, p0, Lcom/kannova/app/NavGuard39a$9;->val$c:Lcom/kannova/app/ControlCenter;
 
     invoke-virtual {p1}, Lcom/kannova/app/ControlCenter;->goBack()V

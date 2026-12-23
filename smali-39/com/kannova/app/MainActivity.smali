@@ -12665,46 +12665,8 @@
 
     if-nez v0, :cond_50
 
-    iget-object v0, p0, Lcom/kannova/app/MainActivity;->current:Ljava/lang/String;
-
-    .line 296
-    invoke-static {v0}, Lcom/kannova/app/PlaybackPolicy;->isYoutubePlayer(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_50
-
-    iget-object v0, p0, Lcom/kannova/app/MainActivity;->current:Ljava/lang/String;
-
-    invoke-static {v0}, Lcom/kannova/app/PlaybackPolicy;->isYoutube(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_47
-
-    iget-object v0, p0, Lcom/kannova/app/MainActivity;->current:Ljava/lang/String;
-
-    invoke-static {v0}, Lcom/kannova/app/FilterRules;->host(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v1, "discord.com"
-
-    invoke-static {v0, v1}, Lcom/kannova/app/FilterRules;->suffix(Ljava/lang/String;Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_4e
-
-    :cond_47
-    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->localTheme()I
-
-    move-result v0
-
-    if-gtz v0, :cond_4e
-
-    goto :goto_50
-
+    # Apply the user's palette on ordinary Discord and YouTube pages too.
+    # The adaptive renderer isolates the actual media surfaces and controls.
     :cond_4e
     const/4 v0, 0x0
 
