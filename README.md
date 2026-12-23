@@ -2,11 +2,11 @@
 
 Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
 
-**4.0a Edition · build 415 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+**4.0b Edition · build 416 · Android 8.0+ · ARM64, ARMv7 and x86_64**
 
 [Getting started](#getting-started) · [Updates](#updates) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> Build 415 moves Extensions and Advanced Display to Main Control, adds guided setup and improves the phone remote. It keeps the existing updater, browsing profile and saved pairings. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> [Download the signed 4.0b APK](https://github.com/ozaswei/kannova/releases/download/v4.0b-416/Kannova-416-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Build 416 links the app and website themes and improves contrast for transparent logos. Install over 4.0a to keep your existing settings. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
 
@@ -23,7 +23,7 @@ On first launch, select **Extensions** to review uBlock Origin and SponsorBlock.
 | --- | --- |
 | Picture-in-picture, Download video, Download library | Float a compatible video, save a supported file and manage offline media. |
 | Air Remote | Pair a phone, reconnect a saved TV, calibrate motion or use a touchpad. |
-| Advanced Display | Keep the original site appearance, adjust page size and desktop layout per site, or choose a dark, AMOLED or matte theme. Restore Original if site colours become unreadable. |
+| Advanced Display | Choose an [app and website theme](#themes-and-image-contrast), adjust zoom and desktop layout per site, or change brightness. |
 | Cursor & input | Choose Automatic, Remote cursor, Focus navigation or touch. Adjust cursor size, speed and colour, controller settings, orientation, and floating menu position and opacity. |
 | Privacy | Set protection strength, manage the original extensions, control third-party cookies and tracking parameters, review site compatibility and clear browsing data. |
 | Tabs & history | Switch between up to eight lightweight tabs, reopen a recent page or open a private window on Android 9+. Private browsing disables history and bookmarking. |
@@ -36,6 +36,16 @@ On first launch, select **Extensions** to review uBlock Origin and SponsorBlock.
 | Diagnostics | Inspect device and connection information. |
 | Updates | Check the installed build, review release notes and choose manual or automatic updates. |
 
+## Themes and image contrast
+
+1. Open **Main Control → Advanced Display → App & website theme**. Pick Soft Light, Midnight Dark, AMOLED Black or a matte color. Automatic uses local time. The menu, text, address field and floating button follow your choice. The current page updates without a reload.
+2. Choosing a shared theme clears the override on the current site. To change just one website, choose **Theme for this site**. Overrides on other sites stay in place. For an independent menu color, open **More display options → Menu color only**.
+3. For an unchanged page, choose **Original website**. This is the default. Use this option for a site that draws its own interface, or if a complex background makes text hard to read.
+
+**Automatic (adaptive)** adjusts colors for readable text and checks visible images on changed backgrounds. On a dark page, a transparent black logo can disappear. When the theme detects that contrast loss, it puts a light background behind the logo. The reverse applies to pale logos. The effect is removable and preserves the image file, dimensions and transparency.
+
+The renderer uses small samples in idle batches and a bounded cache. It makes no extra image requests. For images whose pixels the website does not allow Kannova to read, the fallback uses hints such as a logo label and size. It can miss unlabeled images. Photos, video, complex illustrations and mixed backgrounds may need a site override. These protections apply to the adaptive renderer. The optional Dark Reader engine uses its own rendering rules.
+
 ## Updates
 
 Install a signed universal Edition APK once. On a TV, copy it to a USB drive, open the file with your file manager and choose **Install**. If Android asks for permission, allow that file manager to install apps. Keep the existing Edition installed to preserve its data when upgrading with a matching signature.
@@ -46,6 +56,8 @@ Open **⋮ → Main Control → Updates**. Kannova checks [the latest stable Git
 - **Auto-update** is off by default. Turn it on to download and request installation over an unmetered connection on launch. Android can still require confirmation. If an update finishes downloading while another app is open, return to **Updates** and choose **Confirm**.
 - Major builds for device testing are distributed through [GitHub Releases](https://github.com/ozaswei/kannova/releases). The app needs a newer signed universal Edition APK in the latest regular release. These builds can include features still under test. Routine code changes and unsigned workflow artifacts do not trigger updates. See the [release guide](tools/edition/BUILD-EDITION.md#publish-an-edition-update).
 - Kannova verifies the download size, SHA-256 digest when supplied by GitHub, package name, build number and signing certificate. If verification fails, keep the installed version. A build signed by a different developer cannot replace it.
+
+If Android closes Kannova after installation, open it again from your apps and check the installed version under **Updates**.
 
 ## Air Remote
 
@@ -135,7 +147,7 @@ cd kannova
 ./build.sh
 ```
 
-The universal package is `build/Kannova-415-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+The universal package is `build/Kannova-416-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
 
 The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
 
@@ -143,7 +155,7 @@ The [Android project inputs](android/) include the manifest, app resources and s
 
 After a build, run `python3 tests/test_controls415.py` from this directory. This checks the actual Java menu and remote callbacks with simulated Android controls. Run `TOOLS="${KANNOVA_TOOLS:-$PWD/.k39a-tools}" python3 tests/test_legacy_dialogs39a2.py` for modal ownership, shortcuts and local-only consent checks.
 
-Run `bash tests/run-apk-web-tests.sh path/to/Kannova.apk` to test the packaged web assets. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` for the browser cases. These cover continuous scrolling across moving panels, deliberate retargeting, page jumps, rotation and header fitting. A simulated phone or browser cannot verify physical sensors, room audio or third-party voice acceptance.
+Run `bash tests/run-apk-web-tests.sh path/to/Kannova.apk` to test the packaged web assets. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` for the browser cases. These cover continuous scrolling across moving panels, deliberate retargeting, page jumps, rotation, header fitting, text contrast, PNG, WebP and SVG logos, image cache reuse and theme restoration. A simulated phone or browser cannot verify physical sensors, room audio or third-party voice acceptance.
 
 ### Run the ad-protection checks without an APK
 

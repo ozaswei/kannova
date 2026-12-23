@@ -1,4 +1,4 @@
-/* Kannova 3.2: removable stylesheet, no changes to site inline CSS or layout. */
+/* Kannova adaptive theme: removable stylesheet, no changes to site inline CSS or layout. */
 (function(cfg){
 "use strict";
 const key="__kannovaTheme32", attr="data-kannova32-palette", id="kannova32-theme";
@@ -11,19 +11,26 @@ let queue=[],index=0,frame=0,observer,stopped=false;
 const root=document.documentElement;
 if(!root)return "no document";
 const st=document.createElement("style");st.id=id;
-const rule=(token,decl)=>'['+attr+'~="'+token+'"]{'+decl+'}';
+// Compete with site-specific !important rules without replacing inline styles.
+const scope=':is(#kannova32-theme,['+attr+']):is(#kannova32-theme,['+attr+'])';
+const rule=(token,decl)=>scope+'['+attr+'~="'+token+'"]{'+decl+'}';
 st.textContent=[
  rule("root","background-color:"+colors[0]+"!important;color-scheme:"+(dark?"dark":"light")+"!important"),
- rule("base","background-color:"+colors[0]+"!important"),
+ rule("staging","transition-property:none!important"),
  rule("panel","background-color:"+colors[1]+"!important"),
  rule("gradient","background-image:none!important;background-color:"+colors[1]+"!important"),
  rule("text","color:"+colors[2]+"!important"),
  rule("link","color:"+colors[3]+"!important"),
- rule("light","color:#fafafa!important"),
- rule("dark","color:#121216!important"),
+ rule("light","color:#fff!important"),
+ rule("dark","color:#000!important"),
  rule("border","border-color:"+(dark?"#77717c":"#8e8580")+"!important"),
+ rule("paper","background-color:#fff!important"),
+ rule("night","background-color:#000!important"),
  rule("blend","mix-blend-mode:normal!important"),
- '['+attr+'~="placeholder"]::placeholder{color:'+(dark?'#bdb7c6':'#605951')+'!important}'
+ scope+'['+attr+'~="placeholder"]::placeholder{color:currentColor!important;opacity:1!important}',
+ rule("ink","-webkit-text-fill-color:currentColor!important"),
+ rule("caret","caret-color:currentColor!important"),
+ rule("underline","text-decoration-line:underline!important")
 ].join("\n");
 (document.head||root).appendChild(st);
 if(!st.sheet){st.remove();return "stylesheet blocked";}
@@ -41,7 +48,7 @@ function gradient(s){
  const a=(s.match(/rgba?\([^)]*\)/g)||[]).map(rgb).filter(Boolean);
  return a.length>=2?a:null;
 }
-const base=hex(colors[0]), panel=hex(colors[1]), fg=hex(colors[2]), link=hex(colors[3]);
+const base=hex(colors[0]), fg=hex(colors[2]), link=hex(colors[3]);
 function clear(e){
  if(!marked.has(e))return;
  const old=marked.get(e);
@@ -49,97 +56,290 @@ function clear(e){
  marked.delete(e);
 }
 function set(e,tokens){
- if(!tokens.length)return;
+ if(!tokens.length){clear(e);return;}
  if(!marked.has(e))marked.set(e,e.getAttribute(attr));
  e.setAttribute(attr,[...new Set(tokens)].join(" "));
 }
-function surface(e){
- let layers=[];
- for(let p=e,depth=0;p&&depth<30;p=p.parentElement,depth++){
-  const cs=getComputedStyle(p);
-  // Background photographs and colored/transparent gradients have unknown pixel contrast.
-  if(cs.backgroundImage!=="none")return null;
-  const b=rgb(cs.backgroundColor);
-  if(b&&b[3]>0){layers.push(b);if(b[3]>=.999)break}
+// Only cache surfaces while the DOM is read-only in the current batch.
+function surface(e,cache,depth=0){
+ if(!e)return base;
+ if(cache.has(e))return cache.get(e);
+ if(depth>48)return null;
+ const cs=getComputedStyle(e), b=rgb(cs.backgroundColor);
+ let result=null;
+ if(b&&cs.backgroundImage==="none"){
+  if(b[3]>=.999)result=b;
+  else {
+   const parent=surface(e.parentElement,cache,depth+1);
+   if(parent)result=b[3]>0?blend(b,parent):parent;
+  }
  }
- let c=base;
- for(let i=layers.length-1;i>=0;i--)c=blend(layers[i],c);
- return c;
+ cache.set(e,result);
+ return result;
+}
+// Inspect only visible graphics on a changed, predictable surface. Keep the
+// image itself untouched. Original backgrounds are recorded before each write.
+const before=new WeakMap(), visible=new Set(), waiting=new Set(), samples=new Map();
+const largeData=new WeakMap();
+const white=[255,255,255,1], black=[0,0,0,1];
+let idle=0, context=null;
+function backdrop(e){
+ let result=[0,0,0,0];
+ for(let node=e,depth=0;node&&depth<48;node=node.parentElement,depth++){
+  let b=before.get(node);
+  if(b===undefined){
+   const cs=getComputedStyle(node);
+   if(cs.backgroundImage!=="none")return null;
+   b=rgb(cs.backgroundColor);
+  }
+  if(!b)return null;
+  const a=b[3]*(1-result[3]);
+  for(let j=0;j<3;j++)result[j]+=b[j]*a;
+  result[3]+=a;
+  if(result[3]>.999)return result;
+ }
+ for(let j=0;j<3;j++)result[j]+=(1-result[3])*255;
+ result[3]=1;
+ return result;
+}
+// No network requests, full-size buffers, filters, or animation timers.
+// null means unreadable, [] means opaque. Never reuse a tainted canvas.
+function sample(img,url){
+ if(url.length>4096&&largeData.get(img)?.url===url)return largeData.get(img).value;
+ if(samples.has(url)){
+  const value=samples.get(url);samples.delete(url);samples.set(url,value);
+  return value;
+ }
+ let value=null;
+ try{
+  if(!context){
+   const c=document.createElement("canvas");c.width=c.height=20;
+   context=c.getContext("2d",{willReadFrequently:true});
+  }
+  context.clearRect(0,0,20,20);
+  context.drawImage(img,0,0,20,20);
+  const data=context.getImageData(0,0,20,20).data;
+  const bins=new Map();let clear=0;
+  for(let i=0;i<data.length;i+=4){
+   const a=data[i+3];
+   if(a<240)clear++;
+   if(a<48)continue;
+   const key=(data[i]>>5)*256+(data[i+1]>>5)*32+(data[i+2]>>5)*4+(a>>6);
+   if(bins.has(key))bins.get(key).count++;
+   else bins.set(key,{c:[data[i],data[i+1],data[i+2],a/255],count:1});
+  }
+  value=clear>=4?[...bins.values()].sort((a,b)=>b.count-a.count).slice(0,24):[];
+ }catch(_){context=null}
+ if(url.length<=4096){
+  if(samples.size>=96)samples.delete(samples.keys().next().value);
+  samples.set(url,value);
+ }else largeData.set(img,{url,value});
+ return value;
+}
+function needsBacking(bins,old,now,plate){
+ let lost=0,total=0;
+ for(const {c,count} of bins){
+  const prev=ratio(blend(c,old),old),next=ratio(blend(c,now),now);
+  if(next<3&&prev>=3&&prev>next*1.4&&ratio(blend(c,plate),plate)>=3)lost+=count;
+  total+=count;
+ }
+ return total>0&&lost>=.30*total;
+}
+function vectorPaint(e){
+ // Only small inline symbols. Avoid charts, gradients, masks and artwork.
+ if(e.childElementCount>12)return [];
+ const walk=document.createTreeWalker(e,NodeFilter.SHOW_ELEMENT);
+ const bins=[];let count=0;
+ for(let n=walk.nextNode();n;n=walk.nextNode()){
+  if(++count>12)return [];
+  if(!/^(path|rect|circle|ellipse|line|polygon|polyline|use|g|title)$/.test(n.localName))return [];
+  if(n.localName==="title"||n.localName==="g")continue;
+  const s=getComputedStyle(n);
+  for(const paint of [s.fill,s.stroke]){
+   const c=rgb(paint);if(c&&c[3])bins.push({c,count:1});
+  }
+ }
+ return bins;
+}
+function protect(e){
+ if(!visible.has(e)||!e.isConnected)return;
+ const vector=e.localName==="svg";
+ if(!vector&&(!e.complete||!e.naturalWidth))return;
+ const style=getComputedStyle(e);
+ if(style.backgroundImage!=="none"||rgb(style.backgroundColor)?.[3]!==0)return;
+ const now=surface(e.parentElement,new Map()),old=backdrop(e.parentElement);
+ if(!old||!now||ratio(old,now)<1.45)return;
+ const light=lum(old)>.179,plate=light?white:black;
+ let apply=false;
+ if(vector){
+  if(e.clientWidth>512||e.clientHeight>256)return;
+  apply=needsBacking(vectorPaint(e),old,now,plate);
+ }else{
+  const url=e.currentSrc||e.src;
+  if(!url||/^data:image\/jpe?g[;,]/i.test(url)||/\.jpe?g(?:[?#]|$)/i.test(url))return;
+  const hint=/(?:^|[^a-z])(logo|wordmark|icon|brand|logotype)(?:[^a-z]|$)/i.test(
+   [e.alt,e.id,e.className,url.startsWith("data:")?"":url.slice(0,256)].join(" "));
+  // Do not read pixels across origins without CORS or force decoding large photos.
+  if(e.naturalWidth*e.naturalHeight>2100000||(!hint&&(e.clientWidth>640||e.clientHeight>384)))return;
+  const safe=url.startsWith("data:")||e.crossOrigin!==null||new URL(url,document.baseURI).origin===location.origin;
+  const bins=safe?sample(e,url):null;
+  apply=bins===null?hint&&e.clientHeight<=160&&e.clientWidth<=512&&ratio(old,now)>3:
+    needsBacking(bins,old,now,plate);
+ }
+ if(apply)return [e,light?"paper":"night"];
+}
+function work(deadline){
+ idle=0;if(stopped)return;
+ let n=0;const writes=[];
+ for(const e of waiting){
+  waiting.delete(e);
+  try{const change=protect(e);if(change)writes.push(change)}catch(_){}
+  if(++n>=3||!deadline||deadline.timeRemaining()<2)break;
+ }
+ for(const [e,token] of writes)set(e,["blend",token]);
+ requestWork();
+}
+function requestWork(){
+ if(stopped||idle||!waiting.size)return;
+ idle=window.requestIdleCallback?requestIdleCallback(work,{timeout:250}):requestAnimationFrame(()=>work(null));
+}
+const visibility=typeof IntersectionObserver==="function"?new IntersectionObserver(entries=>{
+ if(stopped)return;
+ for(const entry of entries){
+  const e=entry.target;
+  if(entry.isIntersecting&&e.isConnected){visible.add(e);waiting.add(e)}
+  else{visible.delete(e);waiting.delete(e)}
+ }
+ requestWork();
+}):null;
+function watch(e){
+ if(!visibility)return;
+ if(visible.has(e)){waiting.add(e);requestWork()}else visibility.observe(e);
+}
+function loaded(ev){
+ if(ev.target.tagName==="IMG"){add(ev.target);schedule()}
+}
+function forget(e){
+ clear(e);before.delete(e);
+ if(e.tagName==="IMG"||e.localName==="svg"){
+  visibility?.unobserve(e);visible.delete(e);waiting.delete(e);
+ }
+}
+function directText(e){
+ for(let n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&/\S/.test(n.nodeValue))return true;
+ return false;
 }
 function mediaWrapper(e){
- if(e.children.length===0||e.children.length>5||e.textContent.trim())return false;
- function mediaChild(x,depth){if(/^(IMG|PICTURE|SOURCE|SVG)$/.test(x.tagName))return true;return depth<3&&x.children.length===1&&!x.textContent.trim()&&mediaChild(x.children[0],depth+1)}
+ if(e.children.length===0||e.children.length>5||directText(e))return false;
+ function mediaChild(x,depth){if(/^(IMG|PICTURE|SOURCE|SVG)$/.test(x.tagName))return true;return depth<3&&x.children.length===1&&!directText(x)&&mediaChild(x.children[0],depth+1)}
  return Array.from(e.children).every(x=>mediaChild(x,0));
 }
-function mediaSafety(e,cs){
- // Amazon and other storefronts use multiply on transparent photos over a white product tile.
- // Normal compositing prevents those photos becoming almost black on a matte surface.
- if(/^(IMG|PICTURE)$/.test(e.tagName)&&/multiply|darken|color-burn/.test(cs.mixBlendMode))set(e,["blend"]);
-}
-function transform(e){
+function classify(e){
  if(!e.isConnected||e===st)return;
- clear(e);
- const cs=getComputedStyle(e);
- if(media.test(e.tagName)){mediaSafety(e,cs);return}
+ before.delete(e);
+ const name=e.tagName;
+ if(name==="IMG"||e.localName==="svg"&&!e.ownerSVGElement)watch(e);
+ if(media.test(name)){
+  if(/^(IMG|PICTURE)$/.test(name)&&/multiply|darken|color-burn/.test(getComputedStyle(e).mixBlendMode))
+   return {e,tokens:["blend"]};
+  return;
+ }
  if(e.closest('video,audio,canvas,svg,[contenteditable=true]'))return;
- if(cs.display==="none"||cs.visibility==="hidden")return;
- const tokens=[], b=rgb(cs.backgroundColor), f=rgb(cs.color);
- const g=gradient(cs.backgroundImage);
- const isRoot=e===root||e===document.body;
- const picture=mediaWrapper(e);
- const hasBg=cs.backgroundImage!=="none";
- if(picture){
-   if(/multiply|darken|color-burn/.test(cs.mixBlendMode))tokens.push("blend");
-   set(e,tokens);return;
+ const cs=getComputedStyle(e);
+ // Some pages reveal sections using only CSS keyframes. Their colors must
+ // already be readable at the instant they become visible.
+ if(cs.display==="none")return;
+ const tokens=[], b=rgb(cs.backgroundColor), isRoot=e===root||e===document.body;
+ // Translucent scrims can cover an entire product photo. Repainting their
+ // solid black fill as a light panel would bleach the content underneath.
+ if(!isRoot&&parseFloat(cs.opacity)<1&&!directText(e)&&
+   (cs.position==="absolute"||cs.position==="fixed"||!e.childElementCount))return;
+ const hasBg=cs.backgroundImage!=="none", g=hasBg&&gradient(cs.backgroundImage);
+ if(!isRoot&&mediaWrapper(e)){
+  if(/multiply|darken|color-burn/.test(cs.mixBlendMode))tokens.push("blend");
+  return {e,tokens};
  }
- // Do not give transparent overlays an opaque background; preserve all background photographs.
  if(isRoot&&!hasBg)tokens.push("root");
- else if(!simple&&dark&&g&&g.every(c=>neutral(c))&&g.some(c=>c[3]>=.85&&lum(c)>.45)&&(g.every(c=>c[3]>=.95)||!!e.textContent.trim()))tokens.push("gradient");
+ else if(!simple&&dark&&g&&g.every(c=>neutral(c))&&g.some(c=>c[3]>=.85&&lum(c)>.45)&&(g.every(c=>c[3]>=.95)||directText(e)))tokens.push("gradient");
  else if(!hasBg&&b&&b[3]>=.95&&neutral(b)){
-  let l=lum(b);
-  if(dark&&l>.16)tokens.push(isRoot?"root":"panel");
-  else if(!dark&&l<.22)tokens.push("panel");
-  else if(dark&&!simple&&l<=.16&&l>.008&&!isRoot)tokens.push("panel");
+  const l=lum(b);
+  if(dark?l>.16||(!simple&&l>.008):l<.22||(!simple&&l>.72))tokens.push("panel");
  }
- if(tokens.length)set(e,tokens);
- const actual=surface(e);
- if(actual&&f){
-  if(ratio(blend(f,actual),actual)<4.5){
-   const preferred=e.tagName==="A"?link:fg;
-   tokens.push(ratio(preferred,actual)>=4.5?(e.tagName==="A"?"link":"text"):(ratio([250,250,250,1],actual)>=ratio([18,18,22,1],actual)?"light":"dark"));
+ if(tokens.length)before.set(e,hasBg?null:b);
+ const input=/^(INPUT|TEXTAREA|SELECT)$/.test(name);
+ const text=input||tokens.includes("panel")||directText(e)||/^(BUTTON|A|LABEL|OPTION)$/.test(name);
+ const border=!simple&&cs.borderTopStyle!=="none"&&parseFloat(cs.borderTopWidth)>0;
+ return {e,tokens,input,text,border,staging:tokens.length>0&&cs.transitionDuration!=="0s"};
+}
+function contrast(item,cache){
+ const {e,tokens,input,text,border}=item;
+ if(!text&&!border)return;
+ const actual=surface(e,cache);
+ if(!actual)return; // photos, gradients and complex backgrounds cannot be inferred
+ const cs=getComputedStyle(e);
+ if(text){
+  const f=rgb(cs.webkitTextFillColor||cs.color);
+  const anchor=e.closest("a[href]"), preferred=anchor?link:fg;
+  if(f&&f[3]>0&&cs.backgroundClip!=="text"&&
+     (ratio(blend(f,actual),actual)<4.5||(!simple&&neutral(f)&&f[3]===1))){
+   if(ratio(preferred,actual)>=4.5)tokens.push(anchor?"link":"text");
+   else tokens.push(lum(actual)>.179?"dark":"light");
+   if(cs.webkitTextFillColor)tokens.push("ink");
+   if(anchor&&anchor===e&&e.parentElement&&e.parentElement.childElementCount<8&&directText(e.parentElement))tokens.push("underline");
   }
-  if(/^(INPUT|TEXTAREA)$/.test(e.tagName)&&!simple)tokens.push("placeholder");
+  if(input&&!simple)tokens.push("placeholder","caret");
  }
- const border=rgb(cs.borderTopColor);
- if(!simple&&actual&&border&&border[3]>.5&&cs.borderTopStyle!=="none"&&parseFloat(cs.borderTopWidth)>0&&ratio(border,actual)<1.25)tokens.push("border");
- if(tokens.length)set(e,tokens);
+ if(border){
+  const stroke=rgb(cs.borderTopColor);
+  if(stroke&&stroke[3]>.5&&ratio(stroke,actual)<1.25)tokens.push("border");
+ }
 }
 function add(e){if(e&&e.nodeType===1&&!queued.has(e)&&queue.length-index<22000){queued.add(e);queue.push(e)}}
 function tree(e){add(e);if(e&&e.querySelectorAll)for(const x of e.querySelectorAll("*"))add(x)}
-function schedule(){if(!frame&&!stopped)frame=requestAnimationFrame(pump)}
+function schedule(){if(!frame&&!stopped&&index<queue.length)frame=requestAnimationFrame(pump)}
 function pump(){
  frame=0;if(stopped)return;
- const end=performance.now()+9;let n=0;
- while(index<queue.length&&n++<160&&performance.now()<end){const e=queue[index++];queued.delete(e);try{transform(e)}catch(_){}}
+ // Separate reads from writes. A dense product list must not force a style
+ // recalculation for each element. Resize and mutation work coalesce by node.
+ const batch=[],items=[],cache=new Map();
+ while(index<queue.length&&batch.length<128){
+  const e=queue[index++];queued.delete(e);clear(e);batch.push(e);
+ }
+ for(const e of batch){try{const item=classify(e);if(item)items.push(item)}catch(_){}}
+ // Read the final surface, not a frame halfway through a CSS transition.
+ for(const item of items){
+  item.count=item.tokens.length;
+  set(item.e,item.staging?item.tokens.concat("staging"):item.tokens);
+ }
+ for(const item of items){try{contrast(item,cache)}catch(_){}}
+ for(const item of items)if(item.staging||item.tokens.length!==item.count)set(item.e,item.tokens);
  if(index>=queue.length){queue=[];index=0}else {if(index>4000){queue=queue.slice(index);index=0}schedule()}
 }
 observer=new MutationObserver(ms=>{
  for(const m of ms){
   if(m.type==="childList"){
     for(const e of m.addedNodes)if(e!==st)tree(e);
-    for(const e of m.removedNodes)if(e.nodeType===1){if(!e.isConnected){clear(e);for(const x of e.querySelectorAll("*"))clear(x)}}
+    for(const e of m.removedNodes)if(e.nodeType===1){if(!e.isConnected){forget(e);for(const x of e.querySelectorAll("*"))forget(x)}}
+  }else if(m.type==="characterData")add(m.target.parentElement);else if(m.attributeName==="src"||m.attributeName==="srcset"){
+   if(m.target.tagName==="IMG")add(m.target);
   }else tree(m.target);
  }schedule()
 });
-observer.observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:["style","class","hidden","aria-expanded","open"]});
+observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["style","class","hidden","aria-expanded","open","src","srcset"]});
+document.addEventListener("load",loaded,true);
+document.addEventListener("error",loaded,true);
 function refresh(){tree(root);schedule()}
 function stop(){
- stopped=true;observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener("resize",refresh);
+ stopped=true;
+ document.removeEventListener("load",loaded,true);document.removeEventListener("error",loaded,true);
+ visibility?.disconnect();visible.clear();waiting.clear();samples.clear();context=null;
+ if(idle){if(window.cancelIdleCallback)cancelIdleCallback(idle);else cancelAnimationFrame(idle)}
+ observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener("resize",refresh);
  document.removeEventListener("visibilitychange",refresh);st.remove();
  for(const e of marked.keys())clear(e);
  queue=[];queued.clear();delete window[key];
 }
-window[key]={stop,refresh};
+window[key]={stop,refresh,get pending(){return queue.length-index}};
 tree(root);schedule();window.addEventListener("resize",refresh,{passive:true});document.addEventListener("visibilitychange",refresh);
 return "applied";
 })(KANNOVA_CONFIG);

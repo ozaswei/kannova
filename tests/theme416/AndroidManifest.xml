@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.kannova.themeprobe" android:versionCode="1">
+ <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+ <application android:label="Theme probe" android:allowBackup="false" android:hasCode="true"/>
+ <instrumentation android:name=".ThemeProbe" android:targetPackage="com.kannova.app.edition"/>
+</manifest>

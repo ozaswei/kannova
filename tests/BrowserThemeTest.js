@@ -75,5 +75,35 @@ html,body{background:#fff;color:#111;margin:0;font:18px sans-serif}
  assert.equal(result,true);await page.waitForTimeout(400);assert(await page.locator('style.darkreader').count()>0);
  await page.evaluate(()=>window.__kannovaDarkReader32.disable());await page.waitForTimeout(100);assert.equal(await page.locator('style.darkreader').count(),0);
  console.log('PASS bundled dynamic engine loads and disables in real Chromium');
+ // The default renderer also handles Soft Light and rapid changes without reloading.
+ await page.setContent(`<!doctype html><style>
+ html,body{background:#151515;color:white}
+ #late { visibility:hidden; animation:reveal .1s .05s forwards }
+ @keyframes reveal { to { visibility:visible } }
+ #late, #editor {background:#151515!important;color:white!important;transition:background-color .22s}
+ #editor { -webkit-text-fill-color:white }
+ #offer {background:#8ec641;color:white}
+ #logo {background-image:linear-gradient(#23232300,#1115),url(data:image/png;base64,iVBORw0KGgo=)}
+ </style><div id="late">Price</div><div id="offer">Offer</div><input id="editor" value="a draft">
+ <div id="logo"></div><div id="newText"></div>`);
+ const picture=(await snapshot('#logo')).image;
+ const light=['#f3f0eb','#e6e1da','#39332e','#634a95'];
+ const apply=p=>page.evaluate(src.replace('KANNOVA_CONFIG',JSON.stringify({dark:p!==light,palette:p})));
+ await page.focus('#editor');
+ await page.locator('#editor').evaluate(e=>e.setSelectionRange(2,5));
+ await apply(palettes[4]);await apply(palettes[1]);await apply(light);
+ await page.waitForFunction(()=>!window.__kannovaTheme32.pending);
+ await page.waitForTimeout(400);
+ for(const sel of ['#late','#editor','#offer'])await checkContrast(sel);
+ assert.equal((await snapshot('#logo')).image,picture);
+ assert.equal(await page.locator('#editor').evaluate(e=>getComputedStyle(e).webkitTextFillColor), (await snapshot('#editor')).fg);
+ assert.deepStrictEqual(await page.locator('#editor').evaluate(e=>[document.activeElement===e,e.value,e.selectionStart,e.selectionEnd]),[true,'a draft',2,5]);
+ await page.evaluate(()=>{const e=document.querySelector('#newText');e.appendChild(document.createTextNode(''));});
+ await page.waitForTimeout(120);
+ await page.evaluate(()=>{document.querySelector('#newText').firstChild.data='New price'});
+ await page.waitForFunction(()=>document.querySelector('#newText').hasAttribute('data-kannova32-palette'));
+ await page.evaluate(()=>window.__kannovaTheme32.stop());
+ assert.equal(await page.locator('[data-kannova32-palette],#kannova32-theme').count(),0);
+ console.log('PASS Soft Light, rapid changes, late CSS reveal, text updates, branded buttons, text selection, photo backgrounds and reset');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

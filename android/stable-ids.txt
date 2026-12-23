@@ -252,3 +252,4 @@ com.kannova.app.edition:style/TextAppearance.Compat.Notification.Time = 0x7f0900
 com.kannova.app.edition:style/TextAppearance.Compat.Notification.Title = 0x7f09000a
 com.kannova.app.edition:style/Widget.Compat.NotificationActionContainer = 0x7f09000b
 com.kannova.app.edition:style/Widget.Compat.NotificationActionText = 0x7f09000c
+com.kannova.app.edition:style/KannovaLight = 0x7f09000d

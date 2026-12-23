@@ -299,7 +299,7 @@
 
     const-string v1, "Compatibility (gentle)"
 
-    const-string v2, "Automatic hybrid"
+    const-string v2, "Automatic (adaptive)"
 
     const-string v3, "Adaptive matte"
 
@@ -1323,7 +1323,58 @@
     return-void
 .end method
 
+# A deliberate choice must retry even if Gecko was loading during the last request.
+.method previewTheme()V
+    .registers 2
+    const-string v0, ""
+    iput-object v0, p0, Lcom/kannova/app/MainActivity;->appliedThemeSignature:Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->applyTheme()V
+    return-void
+.end method
+
+.method chooseDefaultTheme(I)V
+    .registers 4
+    invoke-static {p1}, Lcom/kannova/app/Palettes;->valid(I)I
+    move-result p1
+    iput p1, p0, Lcom/kannova/app/MainActivity;->theme:I
+    const-string v0, "theme"
+    invoke-virtual {p0, v0, p1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;I)V
+    const/4 v0, -0x1
+    invoke-virtual {p0, v0}, Lcom/kannova/app/MainActivity;->setLocalTheme(I)V
+    invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->syncInterfaceTheme(I)V
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->previewTheme()V
+    return-void
+.end method
+
+.method edgeInk()V
+    .registers 3
+    sget-object v0, Lcom/kannova/app/Palettes;->COLORS:[[Ljava/lang/String;
+    iget v1, p0, Lcom/kannova/app/MainActivity;->uiTheme:I
+    aget-object v0, v0, v1
+    const/4 v1, 0x2
+    aget-object v0, v0, v1
+    invoke-static {v0}, Landroid/graphics/Color;->parseColor(Ljava/lang/String;)I
+    move-result v0
+    iget-object v1, p0, Lcom/kannova/app/MainActivity;->edge:Landroid/widget/TextView;
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setTextColor(I)V
+    return-void
+.end method
+
 .method applyInterfaceTheme(I)V
+    .registers 2
+    invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->syncInterfaceTheme(I)V
+    .line 812
+    iget-object p1, p0, Lcom/kannova/app/MainActivity;->activeControls:Lcom/kannova/app/ControlCenter;
+
+    if-eqz p1, :cond_4f
+
+    invoke-virtual {p1}, Lcom/kannova/app/ControlCenter;->goBack()V
+
+    :cond_4f
+    return-void
+.end method
+
+.method syncInterfaceTheme(I)V
     .registers 4
 
     .line 810
@@ -1331,12 +1382,13 @@
 
     move-result p1
 
-    iput p1, p0, Lcom/kannova/app/MainActivity;->uiTheme:I
-
     const-string v0, "uiTheme"
 
     invoke-virtual {p0, v0, p1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;I)V
 
+    invoke-static {p1}, Lcom/kannova/app/MainActivity;->resolvePalette(I)I
+    move-result p1
+    iput p1, p0, Lcom/kannova/app/MainActivity;->uiTheme:I
     invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->uiStyle()I
 
     move-result p1
@@ -1396,14 +1448,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 812
-    iget-object p1, p0, Lcom/kannova/app/MainActivity;->activeControls:Lcom/kannova/app/ControlCenter;
-
-    if-eqz p1, :cond_4f
-
-    invoke-virtual {p1}, Lcom/kannova/app/ControlCenter;->goBack()V
-
-    :cond_4f
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->edgeInk()V
     return-void
 .end method
 
@@ -1655,24 +1700,10 @@
 
     const/4 v6, 0x2
 
+    # Automatic uses computed styles for every palette, including cross-origin CSS.
+    # Dynamic and Gentle remain explicit user options.
     if-nez v4, :cond_32
-
-    if-eq v0, v3, :cond_31
-
-    if-eq v0, v6, :cond_31
-
-    if-ne v0, v5, :cond_2f
-
-    goto :goto_31
-
-    :cond_2f
     move v4, v3
-
-    goto :goto_32
-
-    :cond_31
-    :goto_31
-    move v4, v6
 
     :cond_32
     :goto_32
@@ -5292,7 +5323,7 @@
     move-result-object v0
 
     .line 524
-    const-string v5, "Open Advanced Display for Fit to screen, desktop layout, brightness and themes. Set the interface color separately. Cursor & input includes screen rotation and floating menu controls."
+    const-string v5, "Open Advanced Display for Fit to screen, desktop layout, brightness and themes. App & website theme changes both. Use Menu color only or Theme for this site for an override. Cursor & input includes screen rotation and floating menu controls."
 
     const-string v6, "Use the website player or Air Remote for playback and fullscreen. Main Control includes picture-in-picture, Download video and Download library for authorized direct media. Some services require a supported browser or sign-in."
 
@@ -6645,7 +6676,7 @@
     :cond_6
     invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->setLocalTheme(I)V
 
-    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 .end method
@@ -6654,17 +6685,7 @@
     .registers 3
 
     .line 556
-    iput p1, p0, Lcom/kannova/app/MainActivity;->theme:I
-
-    const-string v0, "theme"
-
-    invoke-virtual {p0, v0, p1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;I)V
-
-    const/4 p1, -0x1
-
-    invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->setLocalTheme(I)V
-
-    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->chooseDefaultTheme(I)V
 
     return-void
 .end method
@@ -6679,7 +6700,7 @@
 
     invoke-virtual {p0, v0, p1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;I)V
 
-    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 .end method
@@ -6710,7 +6731,7 @@
     :goto_d
     invoke-virtual {p0, p2, p3}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;I)V
 
-    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 .end method
@@ -6912,7 +6933,7 @@
 
     invoke-direct {v0, p0}, Lcom/kannova/app/MainActivity$$ExternalSyntheticLambda18;-><init>(Lcom/kannova/app/MainActivity;)V
 
-    const-string v1, "Default theme (also resets this site\'s override)"
+    const-string v1, "App & website theme (also resets this site\'s override)"
 
     invoke-virtual {p0, v1, p1, v0}, Lcom/kannova/app/MainActivity;->menu(Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
 
@@ -7115,7 +7136,7 @@
     :cond_e7
     invoke-virtual {p0, v0}, Lcom/kannova/app/MainActivity;->setLocalTheme(I)V
 
-    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 .end method
@@ -14028,7 +14049,7 @@
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->edge:Landroid/widget/TextView;
 
-    invoke-virtual {v0, v5}, Landroid/widget/TextView;->setTextColor(I)V
+    invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->edgeInk()V
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->edge:Landroid/widget/TextView;
 
@@ -16346,6 +16367,8 @@
 
     move-result v0
 
+    invoke-static {v0}, Lcom/kannova/app/MainActivity;->resolvePalette(I)I
+    move-result v0
     iput v0, p0, Lcom/kannova/app/MainActivity;->uiTheme:I
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
@@ -16982,6 +17005,14 @@
 
     move-result v0
 
+    invoke-static {v0}, Lcom/kannova/app/MainActivity;->resolvePalette(I)I
+    move-result v0
+    return v0
+.end method
+
+.method static resolvePalette(I)I
+    .registers 3
+    move v0, p0
     if-nez v0, :cond_1b
 
     invoke-static {}, Ljava/util/Calendar;->getInstance()Ljava/util/Calendar;
@@ -18660,6 +18691,12 @@
     .line 814
     iget v0, p0, Lcom/kannova/app/MainActivity;->uiTheme:I
 
+    const/4 v1, 0x1
+    if-ne v0, v1, :not_light
+    sget v0, Lcom/kannova/app/R$style;->KannovaLight:I
+    return v0
+
+    :not_light
     const/4 v1, 0x2
 
     if-eq v0, v1, :cond_21

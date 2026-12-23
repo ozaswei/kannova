@@ -14,6 +14,8 @@
 
 
 # static fields
+.field public static KannovaLight:I = 0x7f09000d
+
 .field public static KannovaBlack:I = 0x7f090000
 
 .field public static KannovaGold:I = 0x7f090001

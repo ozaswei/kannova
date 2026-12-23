@@ -771,7 +771,7 @@
     invoke-static {p0}, Lcom/kannova/app/Menu415;->display(Lcom/kannova/app/ControlCenter;)V
 
     .line 343
-    const-string v0, "Default website theme"
+    const-string v0, "App & website theme"
 
     invoke-virtual {p0, v0}, Lcom/kannova/app/ControlCenter;->section(Ljava/lang/String;)V
 
@@ -918,7 +918,7 @@
 
     const-string v0, "More display options"
 
-    const-string v1, "Interface color"
+    const-string v1, "Menu color only"
 
     const-string v2, "Theme for this site"
 
@@ -2554,23 +2554,7 @@
     .line 345
     iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
-    iput p1, v0, Lcom/kannova/app/MainActivity;->theme:I
-
-    iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    const-string v1, "theme"
-
-    invoke-virtual {v0, v1, p1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;I)V
-
-    iget-object p1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    const/4 v0, -0x1
-
-    invoke-virtual {p1, v0}, Lcom/kannova/app/MainActivity;->setLocalTheme(I)V
-
-    iget-object p1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {v0, p1}, Lcom/kannova/app/MainActivity;->chooseDefaultTheme(I)V
 
     invoke-virtual {p0}, Lcom/kannova/app/ControlCenter;->refresh()V
 
@@ -2593,7 +2577,7 @@
 
     iget-object p1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
-    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 .end method
@@ -2617,7 +2601,7 @@
 
     iget-object p1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
-    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 .end method
@@ -2687,7 +2671,7 @@
 
     iget-object p1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
-    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->reloadAppearance()V
+    invoke-virtual {p1}, Lcom/kannova/app/MainActivity;->previewTheme()V
 
     return-void
 
@@ -2723,7 +2707,7 @@
 
     invoke-direct {v0, p0}, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda38;-><init>(Lcom/kannova/app/ControlCenter;)V
 
-    const-string v1, "Interface color"
+    const-string v1, "Menu color only"
 
     invoke-virtual {p0, v1, p1, v0}, Lcom/kannova/app/ControlCenter;->choices(Ljava/lang/String;[Ljava/lang/String;Lcom/kannova/app/MainActivity$Choice;)V
 
