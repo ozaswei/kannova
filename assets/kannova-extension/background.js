@@ -1,3 +1,10 @@
+// Observer only. Never add a blocking phase or a callback for subresources.
+const refusals418=new Map();
+browser.webRequest.onHeadersReceived?.addListener(d=>{
+    if(d.type!=="main_frame"||d.tabId<0)return;
+    if(d.statusCode===403 || d.statusCode===429)refusals418.set(d.tabId,hostOf(parsedURL(d.url)));
+    else refusals418.delete(d.tabId);
+},{urls:["https://*/*"],types:["main_frame"]});
 const configs=new Map();
 const sponsorPolicies=new Map();
 const updates=new Map();
@@ -61,6 +68,7 @@ browser.runtime.onMessage.addListener((msg,sender)=>{
         // Persist only the host and policy needed for filtering. Avoid retaining
         // paths, invite codes or query strings in the background extension.
         const id = sender.tab.id, level = msg.config.level;
+        const outcome=refusals418.get(id)===originHost?{accessDenied418:true}:null;
         const configURL=parsedURL(msg.config.url);
         const configured=hostOf(configURL)===originHost&&!protectedURL(configURL,originHost)&&
             Number.isInteger(level)&&level>=1&&level<=3;
@@ -76,11 +84,11 @@ browser.runtime.onMessage.addListener((msg,sender)=>{
         if (!configured || suffix(originHost,"youtube.com") || suffix(originHost,"google.com")) configs.delete(id);
         else {
             const prior=configs.get(id);
-            if(prior && prior.top===originHost && prior.level===level){releaseEarly(id,true);return Promise.resolve(null);}
+            if(prior && prior.top===originHost && prior.level===level){releaseEarly(id,true);return Promise.resolve(outcome);}
             configs.set(id,{top:originHost,site:site(originHost),level,frames:new Map(),counts:Object.create(null)});
         }
         releaseEarly(id,true);
-        return Promise.resolve(null);
+        return Promise.resolve(outcome);
     }
     const tab=sender.tab.id;
     if(msg.sponsorClear===true){
@@ -120,7 +128,7 @@ browser.runtime.onMessage.addListener((msg,sender)=>{
     const target=JSON.stringify(msg.url);
     return browser.tabs.executeScript(sender.tab.id,{frameId:0,code:"if(location.href==="+target+" && !/just a moment|checking your browser/i.test(document.title)){\n"+msg.code+"\n}"}).then(a=>a[0],()=>null);
 });
-browser.tabs.onRemoved.addListener(id=>{releaseEarly(id);configs.delete(id);updates.delete(id);sponsorPolicies.delete(id);});
+browser.tabs.onRemoved.addListener(id=>{refusals418.delete(id);releaseEarly(id);configs.delete(id);updates.delete(id);sponsorPolicies.delete(id);});
 // WebRequest types mapped to the compiler's finite resource mask. A popup
 // is deliberately NOT a main_frame alias; native Gecko navigation handles
 // new-window requests and the separate exact popup-host deny list.
@@ -216,6 +224,7 @@ function beforeConfig(d) {
 }
 browser.webRequest.onBeforeRequest.addListener(d=>{
     if(d.type==="main_frame"){
+        refusals418.delete(d.tabId);
         if(sponsorPolicies.has(d.tabId))clearSponsor(d.tabId);
         noteDocument(d);
     }

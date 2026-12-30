@@ -1,4 +1,4 @@
-# Main Control palette test on Android
+# Startup, permissions, Air Remote and palette tests on Android
 
 Use a disposable x86_64 Android emulator. This instrumentation launches the app, changes settings and clears the active website's theme override. Use only test data. Sign both packages with the same temporary test certificate. Keep the Edition key away from instrumentation.
 
@@ -16,8 +16,8 @@ openssl rand -hex 20 > "$tmp/pass"
 keytool -genkeypair -keystore "$tmp/test.jks" -alias test -dname CN=Test \
   -keyalg RSA -validity 10 -storepass:file "$tmp/pass"
 "$a/aapt2" link -I "$j" --manifest tests/theme416/AndroidManifest.xml -o "$tmp/probe.zip"
-java -jar "$sdk/ecj.jar" -8 -proc:none -nowarn -classpath "$j" \
-  -d "$tmp/classes" tests/theme416/ThemeProbe.java tests/AirInputSmoke.java
+java -jar "$sdk/ecj.jar" -8 -proc:none -nowarn -classpath "$j:$a/core-lambda-stubs.jar" \
+  -d "$tmp/classes" tests/theme416/*.java tests/AirInputSmoke.java
 mkdir "$tmp/dex"
 java -cp "$sdk/runtime/r8.jar" com.android.tools.r8.D8 --lib "$j" --min-api 26 \
   --output "$tmp/dex" "$tmp"/classes/dev/kannova/themeprobe/*.class "$tmp"/classes/qa/kannova/*.class
@@ -27,11 +27,19 @@ sign_test() {
   "$a/apksigner" sign --ks "$tmp/test.jks" --ks-pass "file:$tmp/pass" --out "$2" "$1"
 }
 sign_test "$tmp/aligned.apk" "$tmp/probe.apk"
-sign_test build/Kannova-417-edition-x86-unsigned-aligned.apk "$tmp/app.apk"
+sign_test build/Kannova-418-edition-x86-unsigned-aligned.apk "$tmp/app.apk"
 adb install --no-streaming -r "$tmp/app.apk"
 adb install --no-streaming -r "$tmp/probe.apk"
+adb shell am instrument -w -e fresh yes dev.kannova.themeprobe/.StartupProbe
+adb shell am instrument -w dev.kannova.themeprobe/.StartupProbe
+adb shell am instrument -w -e hold yes dev.kannova.themeprobe/.StartupProbe
+adb shell pm grant com.kannova.app.edition android.permission.ACCESS_COARSE_LOCATION
+adb shell am instrument -w -e location yes dev.kannova.themeprobe/.StartupProbe
+adb shell pm revoke com.kannova.app.edition android.permission.ACCESS_COARSE_LOCATION
 adb shell am instrument -w dev.kannova.themeprobe/qa.kannova.AirInputSmoke
 adb shell am instrument -w dev.kannova.themeprobe/.ThemeProbe
 ```
 
-The first run uses eight disposable bookmarks and checks the Air Remote receiver, bookmark strip, dialog focus, drag, cursor, connected TV panel, audio controls and both theme pickers. For the second run expect 78 assertions with result code -1. The checks cover nine choices, theme persistence, menu colors, the floating button and three actual menu openings. Use the packaged browser tests for web content.
+StartupProbe checks the welcome flow, the empty grid, the local launch, a paused startup website, duplicate input and restoration. The location variant sends synthetic Gecko permission requests to the installed delegate and clicks the actual consent dialog with Android coarse permission pre-granted on the emulator. It checks rejection, one-use consent, wrong origins, private sessions, mixed permission requests, navigation and expiry. It does not need a real user's location or contact a blocked site. Each successful Android run returns code -1.
+
+AirInputSmoke uses eight disposable bookmarks and checks the Air Remote receiver, bookmark strip, dialog focus, drag, cursor, connected TV panel, audio controls and both theme pickers. For ThemeProbe expect 78 assertions with result code -1. The checks cover nine choices, theme persistence, menu colors, the floating button and three actual menu openings. Use the packaged browser tests for web content.

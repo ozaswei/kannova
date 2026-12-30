@@ -2351,41 +2351,9 @@
 
     .line 285
     :cond_174
-    iget-object v2, v1, Lcom/kannova/app/AirInput;->a:Lcom/kannova/app/MainActivity;
-
-    iget-object v2, v2, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
-
-    invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_181
-
-    const-string v2, "https://www.amazon.ca/"
-
-    goto :goto_185
-
-    :cond_181
-    iget-object v2, v1, Lcom/kannova/app/AirInput;->a:Lcom/kannova/app/MainActivity;
-
-    iget-object v2, v2, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
-
-    .line 286
-    :goto_185
-    if-eqz v2, :cond_194
-
     invoke-virtual/range {p0 .. p0}, Lcom/kannova/app/AirInput;->cancel()V
-
-    if-eqz v9, :cond_18f
-
-    invoke-virtual {v9}, Lcom/kannova/app/ControlCenter;->closeAll()V
-
-    :cond_18f
-    iget-object v3, v1, Lcom/kannova/app/AirInput;->a:Lcom/kannova/app/MainActivity;
-
-    invoke-virtual {v3, v2}, Lcom/kannova/app/MainActivity;->open(Ljava/lang/String;)V
-
-    .line 287
+    iget-object v2, v1, Lcom/kannova/app/AirInput;->a:Lcom/kannova/app/MainActivity;
+    invoke-virtual {v2}, Lcom/kannova/app/MainActivity;->home418()V
     :cond_194
     return-void
 

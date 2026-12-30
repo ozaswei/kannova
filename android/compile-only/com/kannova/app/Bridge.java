@@ -5,7 +5,18 @@ import android.widget.*;
 abstract class MainActivity extends Activity {
     interface Choice { void pick(int index); }
     interface IntAction { void accept(int i); }
-    String current;
+    String current, home;
+    Object startup418;
+    boolean privateSession, inMenu, launchInProgress, activityResumed399;
+    FrameLayout root;
+    android.content.SharedPreferences prefs;
+    GeckoBrowser web;
+    static native String safeUrl(String url);
+    native org.json.JSONArray list(String key);
+    native void open(String url);
+    native void master();
+    native void endAirInput();
+    native void closeVideo();
     abstract String[] themeOptions(boolean site);
     abstract int localTheme();
     abstract void setLocalTheme(int idx);
@@ -23,7 +34,19 @@ abstract class MainActivity extends Activity {
     abstract void put(String key,boolean value);
     abstract void toast(String text);
 }
+class GeckoBrowser {
+    MainActivity a;
+    String url, pendingLoad;
+    boolean disposed, loading;
+    static org.mozilla.geckoview.GeckoRuntime runtime;
+    org.mozilla.geckoview.GeckoSession session;
+}
 class ControlCenter {
+    native void main();
+    native void bookmarks();
+    native void settings();
+    native void selector(String title,String[] labels,int selected,MainActivity.IntAction change);
+    native void checkbox(String title,boolean state,MainActivity.IntAction change);
     MainActivity a;
     int fg, panelDp;
     native int dp(float n);

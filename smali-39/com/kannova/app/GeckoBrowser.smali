@@ -789,6 +789,7 @@
     if-eqz v0,:k399_destroy
     return-void
     :k399_destroy
+    invoke-static {p0}, Lcom/kannova/app/Location418;->reset(Lcom/kannova/app/GeckoBrowser;)V
     const/4 v0,0x0
     invoke-static {p0,v0}, Lcom/kannova/app/Upstream399;->active(Lcom/kannova/app/GeckoBrowser;Z)V
     invoke-static {p0}, Lcom/kannova/app/NavGuard39a;->dispose(Lcom/kannova/app/GeckoBrowser;)V
@@ -2387,6 +2388,14 @@
     return-object p1
 
     :cond_e
+    iget-object v0,p0,Lcom/kannova/app/GeckoBrowser;->a:Lcom/kannova/app/MainActivity;
+    invoke-static {v0,p1}, Lcom/kannova/app/Startup418;->defer(Lcom/kannova/app/MainActivity;Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :restore_418
+    const-string p1, ""
+    iput-object p1,p0,Lcom/kannova/app/GeckoBrowser;->url:Ljava/lang/String;
+    return-object p1
+    :restore_418
     invoke-virtual {p0, p1}, Lcom/kannova/app/GeckoBrowser;->loadUrl(Ljava/lang/String;)V
 
     return-object p1

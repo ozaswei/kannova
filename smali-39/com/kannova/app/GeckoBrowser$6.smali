@@ -44,9 +44,14 @@
 
 # virtual methods
 .method public onAndroidPermissionsRequest(Lorg/mozilla/geckoview/GeckoSession;[Ljava/lang/String;Lorg/mozilla/geckoview/GeckoSession$PermissionDelegate$Callback;)V
-    .locals 0
+    .locals 1
 
     iget-object p0, p0, Lcom/kannova/app/GeckoBrowser$6;->this$0:Lcom/kannova/app/GeckoBrowser;
+    invoke-static {p0,p1,p2,p3}, Lcom/kannova/app/Location418;->android(Lcom/kannova/app/GeckoBrowser;Lorg/mozilla/geckoview/GeckoSession;[Ljava/lang/String;Lorg/mozilla/geckoview/GeckoSession$PermissionDelegate$Callback;)Z
+    move-result v0
+    if-eqz v0, :media418
+    return-void
+    :media418
     invoke-static/range {p0 .. p3}, Lcom/kannova/app/VoiceControl399;->androidRequest(Lcom/kannova/app/GeckoBrowser;Lorg/mozilla/geckoview/GeckoSession;[Ljava/lang/String;Lorg/mozilla/geckoview/GeckoSession$PermissionDelegate$Callback;)V
     return-void
 .end method
@@ -66,6 +71,12 @@
     .end annotation
 
     iget v0, p2, Lorg/mozilla/geckoview/GeckoSession$PermissionDelegate$ContentPermission;->permission:I
+    if-nez v0, :other418
+    iget-object v0,p0,Lcom/kannova/app/GeckoBrowser$6;->this$0:Lcom/kannova/app/GeckoBrowser;
+    invoke-static {v0,p1,p2}, Lcom/kannova/app/Location418;->ask(Lcom/kannova/app/GeckoBrowser;Lorg/mozilla/geckoview/GeckoSession;Lorg/mozilla/geckoview/GeckoSession$PermissionDelegate$ContentPermission;)Lorg/mozilla/geckoview/GeckoResult;
+    move-result-object v0
+    return-object v0
+    :other418
     const/16 v1, 0x8
     if-ne v0, v1, :storage399_unchanged
     iget-object v0, p0, Lcom/kannova/app/GeckoBrowser$6;->this$0:Lcom/kannova/app/GeckoBrowser;

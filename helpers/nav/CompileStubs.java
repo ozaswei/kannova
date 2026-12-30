@@ -22,6 +22,7 @@ class MainActivity extends Activity {
     float x,y;
     int cursorColor,cursorSize,mode;
     String home;
+    native void home418();
     native boolean overEdge();
     native View activeView();
     native void showPointer();

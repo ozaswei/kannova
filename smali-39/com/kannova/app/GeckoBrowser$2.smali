@@ -48,6 +48,7 @@
 
     iget-object v0, p0, Lcom/kannova/app/GeckoBrowser$2;->this$0:Lcom/kannova/app/GeckoBrowser;
     invoke-static {v0,p2}, Lcom/kannova/app/NavGuard39a;->pageStart(Lcom/kannova/app/GeckoBrowser;Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/kannova/app/Location418;->reset(Lcom/kannova/app/GeckoBrowser;)V
     invoke-static {v0}, Lcom/kannova/app/VoiceControl399;->pageStart(Lcom/kannova/app/GeckoBrowser;)V
 
     .line 76

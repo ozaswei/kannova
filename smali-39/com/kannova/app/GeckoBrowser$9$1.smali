@@ -215,6 +215,15 @@
 
     .line 155
     :cond_87
+    const-string v0, "accessDenied418"
+    invoke-virtual {p1,v0}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :normal418
+    iget-object v0,p0,Lcom/kannova/app/GeckoBrowser$9$1;->this$1:Lcom/kannova/app/GeckoBrowser$9;
+    iget-object v0,v0,Lcom/kannova/app/GeckoBrowser$9;->this$0:Lcom/kannova/app/GeckoBrowser;
+    invoke-static {v0,p1}, Lcom/kannova/app/Startup418;->refused(Lcom/kannova/app/GeckoBrowser;Lorg/json/JSONObject;)V
+    return-void
+    :normal418
     iget-object v0, p0, Lcom/kannova/app/GeckoBrowser$9$1;->this$1:Lcom/kannova/app/GeckoBrowser$9;
     iget-object v0, v0, Lcom/kannova/app/GeckoBrowser$9;->this$0:Lcom/kannova/app/GeckoBrowser;
     invoke-static {v0,p1}, Lcom/kannova/app/NavGuard39a;->media(Lcom/kannova/app/GeckoBrowser;Lorg/json/JSONObject;)Z

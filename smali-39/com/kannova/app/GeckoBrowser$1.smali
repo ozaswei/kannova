@@ -123,6 +123,7 @@
         }
     .end annotation
 
+    invoke-static {p3}, Lcom/kannova/app/Location418;->document(Ljava/util/List;)V
     iget-object v0, p0, Lcom/kannova/app/GeckoBrowser$1;->this$0:Lcom/kannova/app/GeckoBrowser;
     invoke-static {v0, p2}, Lcom/kannova/app/NavGuard39a;->location(Lcom/kannova/app/GeckoBrowser;Ljava/lang/String;)V
     invoke-static {v0, p2}, Lcom/kannova/app/VoiceControl399;->location(Lcom/kannova/app/GeckoBrowser;Ljava/lang/String;)V

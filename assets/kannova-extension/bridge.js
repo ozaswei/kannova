@@ -14,6 +14,35 @@
         try { current.postMessage(data); }
         catch (_) { lost(current,generation); }
     }
+    let refused418=false, sent418=false;
+    function refusal418() {
+        refused418=true;
+        if(connected && !suspended && !sent418 && acknowledgedURL===location.href) {
+            sent418=true;
+            post({accessDenied418:true,url:location.href});
+        }
+    }
+    // Sites sometimes return a successful shell, then show an access-denied
+    // dialog. Inspect a bounded set of headings, never inputs or the full DOM.
+    function notice418() {
+        if(suspended || refused418)return;
+        const denied=/^(?:access denied|too many requests|you have been blocked(?: from [a-z0-9.-]+)?|(?:403|429) (?:forbidden|too many requests))(?:$| [|–-] )/i;
+        if(denied.test(document.title.trim()))return refusal418();
+        if(!/^(www[.])?clutch[.]ca$/i.test(location.hostname))return;
+        const blocked=/^you have been blocked from (?:www[.])?clutch[.]ca\b/i;
+        // Some versions of the centered notice use plain divs without ARIA.
+        const center=document.elementFromPoint(innerWidth/2,innerHeight/2);
+        for(let el=center,depth=0;el && depth<4 && el!==document.body;el=el.parentElement,depth++){
+            const heading=el.firstElementChild;
+            if(heading && !heading.childElementCount && blocked.test(heading.textContent.trim()) &&
+               heading.getClientRects().length)return refusal418();
+        }
+        for(const selector of ['[role=dialog],[aria-modal=true]','h1,h2,h3,h4']){
+            const nodes=document.querySelectorAll(selector);
+            for(let i=0;i<Math.min(32,nodes.length);i++)
+                if(blocked.test(nodes[i].textContent.trim()) && nodes[i].getClientRects().length)return refusal418();
+        }
+    }
     function cancelRetry() {
         if (retryTimer) clearTimeout(retryTimer);
         retryTimer=0;
@@ -765,6 +794,8 @@
         try {
             if (msg.config) { configure(msg.config); acknowledgedURL = msg.url; }
             const result = msg.nav ? await navigate(msg) : await browser.runtime.sendMessage(msg);
+            if (msg.config && current===port && epoch===generation && url===location.href &&
+                (result?.accessDenied418 || refused418))refusal418();
             if (msg.id&&current===port&&epoch===generation&&!suspended&&url===location.href)
                 post({id:msg.id,value:result===undefined||typeof result==="number"&&!Number.isFinite(result) ? null : result});
         } catch (_) { if (msg.id&&current===port&&epoch===generation&&!suspended&&url===location.href) post({id:msg.id,value:null}); }
@@ -817,7 +848,7 @@
         if(!pending||pending.v!==v||![2,3].includes(code))return;
         clearTimeout(seekTimer);
         seekTimer=setTimeout(()=>{
-            if(seek!==pending||pending.url!==location.href||!watchPage()||challenge()||document.hidden||
+            if(refused418||seek!==pending||pending.url!==location.href||!watchPage()||challenge()||document.hidden||
                 !v.isConnected||v.error?.code!==code||v.closest?.(".ad-showing")||
                 performance.now()-pending.at>15000||performance.now()-lastRetry<60000)return;
             retryAt(pending.target);
@@ -1076,7 +1107,10 @@
     window.addEventListener("hashchange",changed);
     window.addEventListener("popstate",changed);
     window.navigation?.addEventListener("currententrychange",changed);
-    document.addEventListener("DOMContentLoaded",()=>{fitDirty=true;ready();},{once:true});
+    document.addEventListener("DOMContentLoaded",()=>{
+        fitDirty=true;ready();notice418();
+        if(!refused418 && /^(www[.])?clutch[.]ca$/i.test(location.hostname))setTimeout(notice418,3000);
+    },{once:true});
     window.addEventListener("load",resize,{once:true});
     document.fonts?.addEventListener?.("loadingdone",resize,{once:true});
     connect();

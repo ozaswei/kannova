@@ -2,18 +2,18 @@
 
 Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
 
-**4.0c Edition · build 417 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+**4.0d Edition · build 418 · Android 8.0+ · ARM64, ARMv7 and x86_64**
 
 [Getting started](#getting-started) · [Updates](#updates) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> [Download the signed 4.0c APK](https://github.com/ozaswei/kannova/releases/download/v4.0c-417/Kannova-417-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Update both the phone and TV to build 417 to use the new Air Remote Reload button. Install over 4.0b to keep your existing settings. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> [Download the signed 4.0d APK](https://github.com/ozaswei/kannova/releases/download/v4.0d-418/Kannova-418-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Install over 4.0c to keep bookmarks, settings and paired devices. To stop automatically visiting a site at launch, choose **Settings → On startup → Bookmark home**. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
 
 On first launch, select **Extensions** to review uBlock Origin and SponsorBlock. You can install either, both or neither. **Take the tour** explains the controls. **Not now** continues without installing anything. Returning users can revisit this screen through **Main Control → Guide & setup**.
 
 1. On a device with Kannova installed, select **⋮** to open **Main Control**. A TV remote, mouse, touch or paired phone can operate the menu.
-2. Enter a website address and choose **Go**. Choose **Set start page** to make that address your home. **Home** returns there and **Reload** refreshes the current page. If the last site opens instead, check **Settings → Restore last page**.
+2. Enter a website address and choose **Go**. Choose **Set start page** to save it and switch to **Startup website**. **Reload** refreshes the current page.
 3. Choose **+ Add bookmark** to save the current page. **Already bookmarked** indicates that the page has been saved. The first six saved links appear under **Top 6 bookmarks** in the order you set. Choose **View all & manage** for the complete list, bookmark settings, renaming, reordering, removal and undo. Move a link into the first six to put it on Main Control.
 4. Use **Back** in a settings panel to return to the previous menu. **×** dismisses Main Control. **Close app** exits Kannova.
 
@@ -35,6 +35,26 @@ On first launch, select **Extensions** to review uBlock Origin and SponsorBlock.
 | Playback | Review the player and media preferences. |
 | Diagnostics | Inspect device and connection information. |
 | Updates | Check the installed build, review release notes and choose manual or automatic updates. |
+
+## Bookmark home and automatic visits
+
+In **Main Control → Settings → On startup**, choose one of these options.
+
+| Choice | What opens on a fresh launch |
+| --- | --- |
+| Bookmark home | A local grid of your saved websites with shortcuts to Main Control, bookmark management and startup settings. Selecting a tile opens that site. |
+| Startup website | The address saved with **Set start page**. |
+| Last page | The last eligible page, falling back to the saved website when available. |
+
+New installations start on Bookmark home after setup. An existing saved startup website stays configured on upgrade. Choosing Bookmark home retains that address and makes **Home** open the grid. To browse the grid once without changing startup, select **Settings → Open bookmark home**. Links opened explicitly and private sessions keep their separate behavior.
+
+The grid uses existing bookmark icons and makes no preview requests to saved sites. Enabled update checks and extensions can still access the network. Repeated activation of the same pending address is suppressed. When Kannova recognizes a top-level HTTPS refusal such as HTTP 403 or 429, or certain explicit access-denied messages, it can pause automatic visits to that startup host and show Bookmark home instead. This keeps your bookmarks, cookies, and filter settings. A failed image or an unrelated request does not pause a site. Some websites use custom block messages that Kannova cannot recognize.
+
+If a site has blocked access, use its support process. When access is restored, select **Startup website** or **Last page** again to resume automatic visits. This feature cannot lift a site block or complete a verification challenge.
+
+### Approximate location
+
+Location requests are off by default. For a site that needs your area, turn on **Main Control → Privacy → Ask before sharing approximate location** and reload the site. Check the HTTPS origin on the prompt. Choose **Allow once** only if you recognize it, then grant Android approximate location if prompted. A previous Android permission does not approve a new website prompt. Kannova rejects requests in private browsing and from third-party origins. It requests neither precise nor background location. Turn the switch off and reload to end active sharing. If location services are unavailable, use a manual city or postal code where offered.
 
 ## Themes and image contrast
 
@@ -161,7 +181,7 @@ cd kannova
 ./build.sh
 ```
 
-The universal package is `build/Kannova-417-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+The universal package is `build/Kannova-418-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
 
 The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
 

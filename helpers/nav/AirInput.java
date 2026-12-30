@@ -282,8 +282,7 @@ final class AirInput implements View.OnAttachStateChangeListener, ViewTreeObserv
                     if (webOnly && a.web!=null && a.nativeVideo==null) { cancel(); a.web.reload(); }
                     return;
                 case "home":
-                    String url=a.home.isEmpty()?"https://www.amazon.ca/":a.home;
-                    if (url!=null) { cancel(); if (cc!=null) cc.closeAll(); a.open(url); }
+                    cancel(); a.home418();
                     return;
                 case "volume":
                     AudioManager am=a.getSystemService(AudioManager.class);

@@ -12,7 +12,7 @@ class HTMLMediaElement {constructor(){this.error=null;this.paused=false;this.end
 const ctx=vm.createContext({
  document:{addEventListener:register(handlers)},window:{addEventListener:register(windowHandlers)},
  location:{href:'https://fixture.invalid/test'},performance:{now:()=>now},HTMLMediaElement,
- challenge:()=>challengeMode,connected:true,post:d=>messages.push({...d}),
+ challenge:()=>challengeMode,refused418:false,connected:true,post:d=>messages.push({...d}),
  setTimeout:(fn,delay)=>{let id=++serial;timers.set(id,{fn,at:now+delay});return id},clearTimeout:id=>timers.delete(id)
 });
 ctx.URL=URL;
@@ -55,5 +55,6 @@ fire("pointerdown",bar);fire("seeking",v);fire("error",v);fire("playing",v);adva
 fire("pointerup",bar);fire("seeking",v);fire("error",v);advance(1801);
 eq(replaced,["https://www.youtube.com/watch?v=abc123def45&t=42s"]);
 fire("pointerdown",bar);fire("seeking",v);fire("error",v);advance(2500);eq(replaced.length,1);
+advance(61000);fire("pointerdown",bar);fire("seeking",v);fire("error",v);ctx.refused418=true;advance(2500);eq(replaced.length,1);ctx.refused418=false;
 advance(61000);fire("pointerdown",bar);fire("seeking",v);fire("error",v);challengeMode=true;advance(2500);eq(replaced.length,1);
 console.log(`PASS ${count} bounded media diagnostic logic assertions (modeled media/events/timers)`);

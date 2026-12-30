@@ -91,11 +91,12 @@ def compile_updates(tools, work, minimum):
                 "-bootclasspath", f"{platform}:{tools}/android-15/core-lambda-stubs.jar")
     # Keep declarations for the smali API separate. Only real implementations
     # from android/java are ever submitted to D8 as program classes.
-    run(*compiler, "-d", stubs, *sorted((ANDROID / "compile-only").rglob("*.java")))
-    run(*compiler, "-classpath", stubs, "-d", classes, *sources)
+    gecko = work / "geckoview.aar/classes.jar"
+    run(*compiler, "-classpath", gecko, "-d", stubs, *sorted((ANDROID / "compile-only").rglob("*.java")))
+    run(*compiler, "-classpath", f"{stubs}:{gecko}", "-d", classes, *sources)
     run("java", "-cp", tools / "runtime/r8.jar", "com.android.tools.r8.D8",
         "--release", "--min-api", minimum, "--lib", platform,
-        "--classpath", stubs, "--output", dex, *sorted(classes.rglob("*.class")))
+        "--classpath", stubs, "--classpath", gecko, "--output", dex, *sorted(classes.rglob("*.class")))
     if list(dex.glob("*.dex")) != [dex / "classes.dex"]:
         raise ValueError("Expected one DEX for the updater")
     shutil.move(str(dex / "classes.dex"), work / "dex/classes4.dex")

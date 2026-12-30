@@ -1,6 +1,6 @@
 {
-  "code": 417,
-  "version": "4.0c",
-  "sha256": "016915504154df924a4238ccc1a39e28645776a8b2cbca1d00143d3c92d112a4",
-  "notes": "Kannova 4.0c Edition · Build 417. Update the TV and phone. Less work during pointer movement and video playback. Use the Air Remote cursor in theme pickers and the TV remote panel. Reload now sits by Home. Top 6 bookmarks includes View all & manage. Try Pair phone microphone on a Discord channel, then select the named input. Adds TV audio controls, limited YouTube seek recovery and certificate diagnostics. Reopen Kannova if Android closes it after updating."
+  "code": 418,
+  "version": "4.0d",
+  "sha256": "0d244c6f1338723c6a910cd64e6ca24cb6b7394ad045ac19b029e3238135437a",
+  "notes": "Choose Bookmark home under Main Control → Settings → On startup to open saved sites locally. Your saved start page and ad filters stay in place. Kannova suppresses duplicate launches and pauses automatic visits after recognized site refusals. Approximate location is optional under Privacy and requires consent. A site block must still be reviewed by the site."
 }

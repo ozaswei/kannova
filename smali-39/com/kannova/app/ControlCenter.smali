@@ -2002,6 +2002,11 @@
     iget-object v1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
     iput-object v0, v1, Lcom/kannova/app/MainActivity;->activeControls:Lcom/kannova/app/ControlCenter;
+    iget-object v1, v0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
+    const-string v2, "bookmarkHome"
+    invoke-virtual {v1,v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-nez v1, :cond_43
 
     .line 52
     iget-object v1, v0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
@@ -4239,25 +4244,7 @@
     .line 129
     iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
-    iget-object v1, v0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
-
-    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_d
-
-    const-string v1, "https://www.amazon.ca/"
-
-    goto :goto_11
-
-    :cond_d
-    iget-object v1, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    iget-object v1, v1, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
-
-    :goto_11
-    invoke-virtual {v0, v1}, Lcom/kannova/app/MainActivity;->open(Ljava/lang/String;)V
+    invoke-virtual {v0}, Lcom/kannova/app/MainActivity;->home418()V
 
     return-void
 .end method
@@ -5190,6 +5177,7 @@
     const-string v3, "Protection level"
 
     invoke-virtual {p0, v3, v0, v1, v2}, Lcom/kannova/app/ControlCenter;->radio(Ljava/lang/String;[Ljava/lang/String;ILcom/kannova/app/MainActivity$IntAction;)V
+    invoke-static {p0}, Lcom/kannova/app/Location418;->settings(Lcom/kannova/app/ControlCenter;)V
 
     .line 363
     iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
@@ -5426,6 +5414,14 @@
     return-void
 
     :refresh_others
+    const-string v1, "bookmarkHome"
+    iget-object v2, p0, Lcom/kannova/app/ControlCenter;->kind:Ljava/lang/String;
+    invoke-virtual {v1,v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v1
+    if-eqz v1, :other_418
+    invoke-static {v0}, Lcom/kannova/app/Startup418;->render(Lcom/kannova/app/ControlCenter;)V
+    return-void
+    :other_418
     .line 57
     iget-object v1, p0, Lcom/kannova/app/ControlCenter;->address:Landroid/widget/EditText;
 
@@ -6278,7 +6274,7 @@
 
     invoke-virtual {p0, v3, v0, v1}, Lcom/kannova/app/ControlCenter;->toggle(Ljava/lang/String;ZLcom/kannova/app/MainActivity$IntAction;)V
 
-    const-string v0, "Startup website"
+    const-string v0, "Set startup website"
 
     filled-new-array {v0}, [Ljava/lang/String;
 
@@ -6316,24 +6312,7 @@
 
     invoke-virtual {p0, v3, v0, v1}, Lcom/kannova/app/ControlCenter;->toggle(Ljava/lang/String;ZLcom/kannova/app/MainActivity$IntAction;)V
 
-    .line 309
-    iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
-
-    iget-object v0, v0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
-
-    const-string v1, "restore"
-
-    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v0
-
-    new-instance v1, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda57;
-
-    invoke-direct {v1, p0}, Lcom/kannova/app/ControlCenter$$ExternalSyntheticLambda57;-><init>(Lcom/kannova/app/ControlCenter;)V
-
-    const-string v3, "Restore last page"
-
-    invoke-virtual {p0, v3, v0, v1}, Lcom/kannova/app/ControlCenter;->checkbox(Ljava/lang/String;ZLcom/kannova/app/MainActivity$IntAction;)V
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->settings(Lcom/kannova/app/ControlCenter;)V
 
     iget-object v0, p0, Lcom/kannova/app/ControlCenter;->a:Lcom/kannova/app/MainActivity;
 
@@ -6853,7 +6832,7 @@
 
     const-string v3, "home"
 
-    const-string v4, "Startup website"
+    const-string v4, "Home"
 
     invoke-virtual {v0, v3, v4, v2}, Lcom/kannova/app/ControlCenter;->iconButton(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;)Landroid/widget/FrameLayout;
 

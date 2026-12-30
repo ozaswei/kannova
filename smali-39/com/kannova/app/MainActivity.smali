@@ -46,6 +46,8 @@
 
 .field centerLong:Z
 
+.field startup418:Ljava/lang/Object;
+
 .field current:Ljava/lang/String;
 
 .field cursorColor:I
@@ -5191,6 +5193,9 @@
     const/4 v1, 0x1
 
     invoke-virtual {p0, v0, v1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;Z)V
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->first(Lcom/kannova/app/MainActivity;)Z
+    move-result v0
+    if-nez v0, :cond_15
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
 
@@ -5250,6 +5255,7 @@
 
     :cond_1f
     invoke-static {p0}, Lcom/kannova/app/AirUi39a;->restoreCursor(Lcom/kannova/app/MainActivity;)V
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->launched(Lcom/kannova/app/MainActivity;)V
 
     return-void
 .end method
@@ -5761,6 +5767,9 @@
 
 .method isStartupPage(Ljava/lang/String;)Z
     .registers 4
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->local(Lcom/kannova/app/MainActivity;)Z
+    move-result v0
+    if-nez v0, :cond_14
 
     .line 238
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
@@ -7397,6 +7406,8 @@
     iput-object p2, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
 
     const-string p1, "home"
+    const/4 v0, 0x1
+    invoke-static {p0, v0}, Lcom/kannova/app/Startup418;->choose(Lcom/kannova/app/MainActivity;I)V
 
     invoke-virtual {p0, p1, p2}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;Ljava/lang/String;)V
 
@@ -7486,6 +7497,8 @@
     move-result-object p1
 
     iput-object p1, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
+    const/4 v0, 0x1
+    invoke-static {p0, v0}, Lcom/kannova/app/Startup418;->choose(Lcom/kannova/app/MainActivity;I)V
 
     const-string p2, "home"
 
@@ -10241,18 +10254,6 @@
     if-ne p2, v0, :cond_44
 
     .line 718
-    iget-object p2, p0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
-
-    const-string v0, "restore"
-
-    invoke-interface {p2, v0, p1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result p2
-
-    xor-int/2addr p1, p2
-
-    invoke-virtual {p0, v0, p1}, Lcom/kannova/app/MainActivity;->put(Ljava/lang/String;Z)V
-
     invoke-virtual {p0}, Lcom/kannova/app/MainActivity;->settingsMenu()V
 
     return-void
@@ -12857,6 +12858,15 @@
 
     check-cast v5, Ljava/lang/String;
 
+    const-string v6, "pausedStartupHost418"
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v6
+    if-nez v6, :cond_8f
+    const-string v6, "askLocation418"
+    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v6
+    if-nez v6, :cond_8f
+
     const-string v6, "history"
 
     invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -13219,6 +13229,14 @@
 
     .line 757
     :cond_1e0
+    const-string v3, "bookmarkHome418"
+    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+    move-result v7
+    if-eqz v7, :skip418
+    invoke-virtual {v0, v3}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
+    move-result v7
+    invoke-interface {v2, v3, v7}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+    :skip418
     filled-new-array {v6, v5, v4}, [Ljava/lang/String;
 
     move-result-object v3
@@ -14338,14 +14356,12 @@
 
     .line 171
     :cond_227
-    iget-object p1, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
-
-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
-
-    move-result p1
-
-    if-nez p1, :cond_26f
-
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->local(Lcom/kannova/app/MainActivity;)Z
+    move-result v0
+    if-eqz v0, :remote_418
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->launch(Lcom/kannova/app/MainActivity;)V
+    return-void
+    :remote_418
     iget-object p1, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
@@ -14408,30 +14424,21 @@
     iget-object p1, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
 
     :cond_26b
+    invoke-static {p1}, Lcom/kannova/app/MainActivity;->safeUrl(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    if-nez v0, :valid418
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->launch(Lcom/kannova/app/MainActivity;)V
+    return-void
+    :valid418
+    invoke-static {p0, p1}, Lcom/kannova/app/Startup418;->defer(Lcom/kannova/app/MainActivity;Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :startup_418
+    return-void
+    :startup_418
     invoke-virtual {p0, p1}, Lcom/kannova/app/MainActivity;->open(Ljava/lang/String;)V
 
     return-void
 
-    .line 172
-    :cond_26f
-    iget-boolean p1, p0, Lcom/kannova/app/MainActivity;->launchInProgress:Z
-
-    if-eqz p1, :cond_27e
-
-    iget-object p1, p0, Lcom/kannova/app/MainActivity;->handler:Landroid/os/Handler;
-
-    new-instance v0, Lcom/kannova/app/MainActivity$$ExternalSyntheticLambda35;
-
-    invoke-direct {v0, p0}, Lcom/kannova/app/MainActivity$$ExternalSyntheticLambda35;-><init>(Lcom/kannova/app/MainActivity;)V
-
-    invoke-virtual {p1, v0, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
-
-    return-void
-
-    :cond_27e
-    invoke-virtual {p0, v2}, Lcom/kannova/app/MainActivity;->editUrl(Z)V
-
-    return-void
 .end method
 
 .method protected onDestroy()V
@@ -14543,6 +14550,7 @@
 
     .line 496
     iput-boolean v0,p0,Lcom/kannova/app/MainActivity;->activityResumed399:Z
+    invoke-static {p0}, Lcom/kannova/app/Location418;->pause(Lcom/kannova/app/MainActivity;)V
     iput-boolean v0, p0, Lcom/kannova/app/MainActivity;->smartCenter:Z
 
     iput v0, p0, Lcom/kannova/app/MainActivity;->smartDirection:I
@@ -14647,6 +14655,11 @@
 
     .line 823
     invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onRequestPermissionsResult(I[Ljava/lang/String;[I)V
+    invoke-static {p0,p1,p2,p3}, Lcom/kannova/app/Location418;->result(Lcom/kannova/app/MainActivity;I[Ljava/lang/String;[I)Z
+    move-result v0
+    if-eqz v0, :other418
+    return-void
+    :other418
 
     invoke-static {p0, p1, p2, p3}, Lcom/kannova/app/VoiceControl399;->androidResult(Lcom/kannova/app/MainActivity;I[Ljava/lang/String;[I)Z
     move-result v0
@@ -14861,6 +14874,11 @@
 
     .line 256
     :cond_13
+    invoke-static {p0, p1}, Lcom/kannova/app/Startup418;->duplicate(Lcom/kannova/app/MainActivity;Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :open_418
+    return-void
+    :open_418
     iget-boolean v0, p0, Lcom/kannova/app/MainActivity;->filtersReady:Z
 
     const/4 v1, 0x0
@@ -16781,6 +16799,15 @@
     iget-object v4, p0, Lcom/kannova/app/MainActivity;->web:Lcom/kannova/app/GeckoBrowser;
 
     invoke-virtual {v4}, Lcom/kannova/app/GeckoBrowser;->requestFocus()Z
+    invoke-static {p0, v0}, Lcom/kannova/app/Startup418;->stopRecovery(Lcom/kannova/app/MainActivity;Ljava/lang/String;)Z
+    move-result v4
+    if-eqz v4, :retry_418
+    iput-object v2, p0, Lcom/kannova/app/MainActivity;->current:Ljava/lang/String;
+    iput-object v2, p0, Lcom/kannova/app/MainActivity;->topUrl:Ljava/lang/String;
+    iput-object v2, p0, Lcom/kannova/app/MainActivity;->restoreScrollUrl:Ljava/lang/String;
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->launch(Lcom/kannova/app/MainActivity;)V
+    return-void
+    :retry_418
 
     if-eqz v1, :cond_9c
 
@@ -17774,6 +17801,8 @@
     .line 234
     :cond_10
     iput-object p1, p0, Lcom/kannova/app/MainActivity;->home:Ljava/lang/String;
+    const/4 v0, 0x1
+    invoke-static {p0, v0}, Lcom/kannova/app/Startup418;->choose(Lcom/kannova/app/MainActivity;I)V
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -17889,29 +17918,7 @@
 
     move-result-object v1
 
-    iget-object v6, p0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
-
-    const-string v7, "restore"
-
-    invoke-interface {v6, v7, v4}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v6
-
-    if-eqz v6, :cond_47
-
-    move-object v6, v2
-
-    goto :goto_48
-
-    :cond_47
-    move-object v6, v5
-
-    :goto_48
-    const-string v7, "Restore last page: "
-
-    invoke-virtual {v7, v6}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v6
+    const-string v6, "Startup settings"
 
     iget-object v7, p0, Lcom/kannova/app/MainActivity;->prefs:Landroid/content/SharedPreferences;
 
@@ -19326,5 +19333,11 @@
 .method routeDisplay415(I)V
     .registers 2
     invoke-virtual {p0,p1}, Lcom/kannova/app/MainActivity;->lambda$displayAdvanced$28$com-kannova-app-MainActivity(I)V
+    return-void
+.end method
+
+.method home418()V
+    .locals 0
+    invoke-static {p0}, Lcom/kannova/app/Startup418;->home(Lcom/kannova/app/MainActivity;)V
     return-void
 .end method
