@@ -10,24 +10,24 @@ final class AirTrustUi {
     static void approval(AirPanel p) {
         if (p.c.phone.startsWith("Legacy • ")) { p.trustNote("Update both devices to remember this pairing."); return; }
         if (AirLink.hasTrusted(p.a,true))
-            p.trustNote("Pairing replaces the saved phone. It can reconnect while Kannova is open on this TV.");
+            p.trustNote("Pairing replaces the saved remote. It can reconnect while Kannova is open on this device.");
         else
-            p.trustNote("A paired phone can reconnect without scanning while Kannova is open on this TV.");
+            p.trustNote("A paired remote can reconnect without scanning while Kannova is open on this device.");
         p.trustAction("Pair & remember",false,p.c::remember);
     }
     static void phone(AirPanel p) {
         if (AirLink.hasTrusted(p.a,false)) {
-            p.trustAction("Reconnect saved TV",true,p.c::reconnect);
+            p.trustAction("Reconnect saved device",true,p.c::reconnect);
             unpair(p,false);
         }
     }
     static void retry(AirPanel p) {
         if (!p.c.receiver && AirLink.hasTrusted(p.a,false))
-            p.trustAction("Reconnect saved TV",false,p.c::reconnect);
+            p.trustAction("Reconnect saved device",false,p.c::reconnect);
     }
     static void tv(AirPanel p) {
         if (AirLink.hasTrusted(p.a,true)) {
-            p.trustNote("Your saved phone can reconnect whenever Kannova is open on this TV.");
+            p.trustNote("Your saved remote can reconnect whenever Kannova is open on this device.");
             unpair(p,true);
         }
     }
@@ -42,7 +42,7 @@ final class AirTrustUi {
         if (AirLink.hasTrusted(p.a,false)) unpair(p,false);
     }
     private static void unpair(AirPanel p, boolean tv) {
-        String label = tv ? "Unpair saved phone" : "Unpair saved TV";
+        String label = tv ? "Unpair saved remote" : "Unpair saved device";
         p.trustAction(label,false,()->{
             if (p.a.isFinishing() || p.a.isDestroyed()) return;
             new AlertDialog.Builder(p.a).setTitle(label+"?")

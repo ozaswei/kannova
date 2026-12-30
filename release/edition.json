@@ -1,6 +1,6 @@
 {
-  "code": 418,
-  "version": "4.0d",
-  "sha256": "0d244c6f1338723c6a910cd64e6ca24cb6b7394ad045ac19b029e3238135437a",
-  "notes": "Choose Bookmark home under Main Control → Settings → On startup to open saved sites locally. Your saved start page and ad filters stay in place. Kannova suppresses duplicate launches and pauses automatic visits after recognized site refusals. Approximate location is optional under Privacy and requires consent. A site block must still be reviewed by the site."
+  "code": 419,
+  "version": "4.0e",
+  "sha256": "48e3467959557b943aad6ebeb301e7646385d02e451d7c5fbf5b78f7a0140e9b",
+  "notes": "Kannova 4.0e · Build 419. Update both devices. On a phone or tablet, choose Receive control to show a code or Use as remote to scan it. TVs only receive control and show their code automatically. Starting with your next update, Kannova locks its controls during download and shows an Updating… spinner after 100%. Approve installation in Android. If Android closes Kannova, reopen it from your apps."
 }

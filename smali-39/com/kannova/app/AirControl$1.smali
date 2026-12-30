@@ -348,6 +348,8 @@
 
     .line 189
     :cond_7
+    iget-object v0, p0, Lcom/kannova/app/AirControl$1;->this$0:Lcom/kannova/app/AirControl;
+    iput-object p1, v0, Lcom/kannova/app/AirControl;->ticket419:Ljava/lang/String;
     new-instance v0, Ljava/lang/Thread;
 
     new-instance v1, Lcom/kannova/app/AirControl$1$$ExternalSyntheticLambda0;
@@ -502,6 +504,9 @@
 
 .method public onMessage(Ljava/lang/String;)V
     .registers 3
+    invoke-static {}, Lcom/kannova/app/updates/Updates;->blocking()Z
+    move-result v0
+    if-nez v0, :cond_23
 
     .line 231
     invoke-direct {p0}, Lcom/kannova/app/AirControl$1;->live()Z
@@ -579,6 +584,9 @@
     iget-object v0, p0, Lcom/kannova/app/AirControl$1;->this$0:Lcom/kannova/app/AirControl;
 
     iput-object p1, v0, Lcom/kannova/app/AirControl;->phone:Ljava/lang/String;
+    const/4 p1, 0x0
+    iput-object p1, v0, Lcom/kannova/app/AirControl;->ticket419:Ljava/lang/String;
+    iget-object p1, v0, Lcom/kannova/app/AirControl;->phone:Ljava/lang/String;
 
     const-string v0, "Saved • "
     invoke-virtual {p1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -624,7 +632,7 @@
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string p1, " appears on your TV, then choose Allow on the TV."
+    const-string p1, " appears on the receiver, then approve the connection there."
 
     invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 

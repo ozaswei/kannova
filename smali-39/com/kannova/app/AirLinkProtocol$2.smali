@@ -51,7 +51,7 @@
 
     iget-object v0, p0, Lcom/kannova/app/AirLinkProtocol$2;->this$0:Lcom/kannova/app/AirLinkProtocol;
 
-    const-string v1, "Pairing expired. Open Air Remote on the TV again."
+    const-string v1, "Pairing expired. Open Air Remote on the receiver again."
 
     # invokes: Lcom/kannova/app/AirLinkProtocol;->disconnect(Ljava/lang/String;)V
     invoke-static {v0, v1}, Lcom/kannova/app/AirLinkProtocol;->access$1(Lcom/kannova/app/AirLinkProtocol;Ljava/lang/String;)V

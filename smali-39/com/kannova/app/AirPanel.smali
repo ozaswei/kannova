@@ -2166,7 +2166,7 @@
     invoke-direct {p0, v1, v0, v2}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
 
     .line 198
-    const-string v0, "Check the four digits on your phone before allowing control."
+    const-string v0, "Compare the four digits on the remote before allowing control."
 
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
@@ -2243,11 +2243,43 @@
 
     invoke-direct {p0, v0, v1, v2}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
 
-    .line 174
-    const-string v0, "Open Air Remote on the other device on the same Wi-Fi. Only scan a trusted device. Pair & remember replaces your saved device."
 
+    invoke-static {p0}, Lcom/kannova/app/Pairing419;->roles(Lcom/kannova/app/AirPanel;)V
+
+    .line 178
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1c
+
+    if-lt v0, v1, :cond_45
+
+    new-instance v0, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda16;
+
+    invoke-direct {v0, p0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda16;-><init>(Lcom/kannova/app/AirPanel;)V
+
+    const-string v1, "Use as Bluetooth mouse"
+
+    invoke-direct {p0, v1, v2, v0}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
+
+    :cond_45
+    return-void
+.end method
+
+.method controller419()V
+    .locals 4
+    iget-object v0, p0, Lcom/kannova/app/AirPanel;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->tv:Z
+    if-eqz v0, :remote419
+    return-void
+    :remote419
+    iget-object v0, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
+    new-instance v1, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda17;
+    invoke-direct {v1, v0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda17;-><init>(Lcom/kannova/app/AirControl;)V
+    const-string v0, "Use as remote"
+    const/4 v2, 0x0
+    invoke-direct {p0, v0, v1, v2}, Lcom/kannova/app/AirPanel;->page(Ljava/lang/String;Ljava/lang/Runnable;Z)V
+    const-string v0, "On the other device, choose Receive control. On a TV, just open Air Remote. Scan its code or paste its private link here."
     invoke-direct {p0, v0}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
-
     invoke-static {p0}, Lcom/kannova/app/AirTrustUi;->phone(Lcom/kannova/app/AirPanel;)V
     .line 175
     iget-object v0, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
@@ -2273,35 +2305,6 @@
 
     invoke-direct {p0, v1, v2, v0}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
 
-    .line 177
-    iget-object v0, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
-
-    invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
-
-    new-instance v1, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda15;
-
-    invoke-direct {v1, v0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda15;-><init>(Lcom/kannova/app/AirControl;)V
-
-    const-string v0, "Show a code on this screen"
-
-    invoke-direct {p0, v0, v2, v1}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
-
-    .line 178
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    const/16 v1, 0x1c
-
-    if-lt v0, v1, :cond_45
-
-    new-instance v0, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda16;
-
-    invoke-direct {v0, p0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda16;-><init>(Lcom/kannova/app/AirPanel;)V
-
-    const-string v1, "Use as Bluetooth mouse"
-
-    invoke-direct {p0, v1, v2, v0}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
-
-    :cond_45
     return-void
 .end method
 
@@ -2437,6 +2440,11 @@
 
     invoke-direct {v0, p1}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda17;-><init>(Lcom/kannova/app/AirControl;)V
 
+    iget-object p1, p0, Lcom/kannova/app/AirPanel;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean p1, p1, Lcom/kannova/app/MainActivity;->tv:Z
+    if-eqz p1, :options419
+    return-void
+    :options419
     const-string p1, "Connection options"
 
     invoke-direct {p0, p1, v2, v0}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
@@ -3228,7 +3236,7 @@
 
     invoke-direct {v1, v0}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda17;-><init>(Lcom/kannova/app/AirControl;)V
 
-    const-string v0, "Air Remote"
+    const-string v0, "Receiver"
 
     const/4 v2, 0x0
 
@@ -3298,13 +3306,20 @@
     invoke-direct/range {v3 .. v9}, Lcom/kannova/app/AirPanel;->add(Landroid/widget/LinearLayout;Landroid/view/View;IIFI)V
 
     .line 193
-    const-string p1, "On your phone, open Kannova → Air Remote. Scan this 2-minute code or choose Reconnect saved device."
+    const-string p1, "This screen will receive control. On the other device, choose Use as remote and scan within 2 minutes."
 
     invoke-direct {p0, p1}, Lcom/kannova/app/AirPanel;->note(Ljava/lang/String;)V
 
+    iget-object v0, p0, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
+    iget-object v0, v0, Lcom/kannova/app/AirControl;->ticket419:Ljava/lang/String;
+    invoke-static {p0, v0}, Lcom/kannova/app/Pairing419;->offerLink(Lcom/kannova/app/AirPanel;Ljava/lang/String;)V
     invoke-static {p0}, Lcom/kannova/app/Menu415;->receiver(Lcom/kannova/app/AirPanel;)V
     invoke-static {p0}, Lcom/kannova/app/AirTrustUi;->tv(Lcom/kannova/app/AirPanel;)V
-    .line 194
+    iget-object v0, p0, Lcom/kannova/app/AirPanel;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->tv:Z
+    if-eqz v0, :switch419
+    return-void
+    :switch419
     iget-object p1, v3, Lcom/kannova/app/AirPanel;->c:Lcom/kannova/app/AirControl;
 
     invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
@@ -3313,7 +3328,7 @@
 
     invoke-direct {v0, p1}, Lcom/kannova/app/AirPanel$$ExternalSyntheticLambda17;-><init>(Lcom/kannova/app/AirControl;)V
 
-    const-string p1, "Use this device as a remote"
+    const-string p1, "Change role"
 
     invoke-direct {p0, p1, v2, v0}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
 
@@ -3384,7 +3399,7 @@
     goto :goto_1b
 
     :cond_19
-    const-string v1, "Air Remote"
+    const-string v1, "Remote"
 
     :goto_1b
     const/4 v2, 0x0
@@ -4051,7 +4066,7 @@
     .registers 4
 
     .line 218
-    const-string v0, "Air Remote"
+    const-string v0, "Receiver"
 
     const/4 v1, 0x0
 
@@ -4062,7 +4077,7 @@
     .line 219
     new-instance v0, Ljava/lang/StringBuilder;
 
-    const-string v1, "Connected to "
+    const-string v1, "Controlled by "
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -4184,4 +4199,11 @@
     .registers 4
     invoke-direct {p0,p1,p2,p3}, Lcom/kannova/app/AirPanel;->cell(Landroid/widget/LinearLayout;Landroid/view/View;F)V
     return-void
+.end method
+
+.method action419(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
+    .locals 1
+    invoke-direct {p0, p1, p2, p3}, Lcom/kannova/app/AirPanel;->action(Ljava/lang/String;ZLjava/lang/Runnable;)Landroid/widget/TextView;
+    move-result-object v0
+    return-object v0
 .end method

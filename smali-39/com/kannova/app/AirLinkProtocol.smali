@@ -21,7 +21,7 @@
 
 .field private static final DENY:I = 0x0
 
-.field private static final EXPIRED:Ljava/lang/String; = "Pairing expired. Open Air Remote on the TV again."
+.field private static final EXPIRED:Ljava/lang/String; = "Pairing expired. Open Air Remote on the receiver again."
 
 .field static final HTTPS_PREFIX:Ljava/lang/String; = ""
 
@@ -680,7 +680,7 @@
 
     if-nez p3, :cond_12f
 
-    const-string p2, "Could not save TV. Scan a new code."
+    const-string p2, "Could not save receiver. Scan a new code."
 
     invoke-direct {p0, p2}, Lcom/kannova/app/AirLinkProtocol;->disconnect(Ljava/lang/String;)V
     :try_end_121
@@ -742,7 +742,7 @@
     :goto_145
     if-eq v5, v4, :cond_155
 
-    const-string p2, "The TV did not approve pairing."
+    const-string p2, "The receiver did not approve pairing."
 
     invoke-direct {p0, p2}, Lcom/kannova/app/AirLinkProtocol;->disconnect(Ljava/lang/String;)V
     :try_end_14c
@@ -2439,7 +2439,7 @@
 
     if-nez p2, :cond_335
 
-    const-string v0, "Pairing expired. Open Air Remote on the TV again."
+    const-string v0, "Pairing expired. Open Air Remote on the receiver again."
 
     invoke-direct {v1, v0}, Lcom/kannova/app/AirLinkProtocol;->disconnect(Ljava/lang/String;)V
     :try_end_335
@@ -2951,7 +2951,7 @@
     .registers 9
 
     .line 0
-    const-string v0, "Air Remote disconnected. Reconnect to your saved TV."
+    const-string v0, "Air Remote disconnected. Reconnect to your saved device."
 
     const/4 v1, 0x0
 
@@ -3070,7 +3070,7 @@
     :cond_56
     :goto_56
     :try_start_56
-    const-string p2, "Open Kannova on your TV and use the same local network, or scan a new code."
+    const-string p2, "Open Kannova on the receiver and use the same local network, or scan a new code."
     :try_end_58
     .catch Ljava/net/SocketTimeoutException; {:try_start_56 .. :try_end_58} :catch_83
     .catch Ljavax/net/ssl/SSLException; {:try_start_56 .. :try_end_58} :catch_73
@@ -3097,7 +3097,7 @@
 
     if-nez p2, :cond_68
 
-    const-string v0, "Connection unavailable. Open Kannova on the TV, or scan a new code."
+    const-string v0, "Connection unavailable. Open Kannova on the receiver, or scan a new code."
     :try_end_68
     .catchall {:try_start_62 .. :try_end_68} :catchall_60
 
@@ -3146,7 +3146,7 @@
     goto :goto_8c
 
     :cond_8a
-    const-string p2, "Pairing timed out. Open Air Remote on your TV."
+    const-string p2, "Pairing timed out. Open Air Remote on the receiver."
     :try_end_8c
     .catchall {:try_start_83 .. :try_end_8c} :catchall_60
 

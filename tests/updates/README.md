@@ -6,7 +6,7 @@ Build first with `./build.sh`. Run the following from the repository root with o
 
 ```bash
 out="$(mktemp -d)/fixtures"
-bash tests/updates/build-fixtures.sh build/Kannova-415-edition-unsigned-aligned.apk "$out"
+bash tests/updates/build-fixtures.sh build/Kannova-419-edition-unsigned-aligned.apk "$out"
 adb push "$out/tests-all.jar" /data/local/tmp/tests.jar
 adb shell 'CLASSPATH=/data/local/tmp/tests.jar app_process /system/bin com.kannova.app.updates.ReleaseTest'
 adb install -r "$out/reject.apk"
@@ -19,3 +19,13 @@ adb shell am start -n com.kannova.qa414/com.kannova.app.updates.Harness
 4. To test automatic mode, remove only the test package with `adb uninstall com.kannova.qa414` and reinstall the accept fixture. Allow installation from that source in Settings. On an unmetered connection, enable **Auto-update**. Expect an install request. On a metered or offline device, verify that auto-update waits and manual update remains available.
 
 The fixture replaces HTTPS responses only inside its own process. It cannot establish live GitHub connectivity, manufacturer-specific installer behavior or performance on a physical TV.
+
+
+For the 419 modal checks, grant install permission to the disposable fixture, then start the harness with the test flag.
+
+```bash
+adb shell am start -S -n com.kannova.qa414/com.kannova.app.updates.Harness --ez exercise true
+adb logcat -d -s Update419
+```
+
+The harness presses Update when available and checks the immediate lock, percentage, Back, D-pad, gamepad A, Enter, spinner and retry state. Reject the first valid installation in Android, repeat the command and approve the second one. Verify the installed build with the package manager. The test uses a paced local download. The harness and fixture identities are never part of the app.

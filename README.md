@@ -1,12 +1,12 @@
 # Kannova for Android
 
-Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV from a paired phone. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
+Kannova opens a website in a full-screen GeckoView browser on an Android TV, tablet or phone. Choose a start page, switch sites with bookmarks and control a TV, tablet or phone from a paired phone or tablet. The floating **⋮** button keeps the browser controls within reach while leaving the page in view.
 
-**4.0d Edition · build 418 · Android 8.0+ · ARM64, ARMv7 and x86_64**
+**4.0e Edition · build 419 · Android 8.0+ · ARM64, ARMv7 and x86_64**
 
 [Getting started](#getting-started) · [Updates](#updates) · [Air Remote](#air-remote) · [Ad protection](#ad-protection) · [Media](#media) · [Troubleshooting](#troubleshooting) · [Build and test](#build-and-test)
 
-> [Download the signed 4.0d APK](https://github.com/ozaswei/kannova/releases/download/v4.0d-418/Kannova-418-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Install over 4.0c to keep bookmarks, settings and paired devices. To stop automatically visiting a site at launch, choose **Settings → On startup → Bookmark home**. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
+> [Download the signed 4.0e APK](https://github.com/ozaswei/kannova/releases/download/v4.0e-419/Kannova-419-edition.apk) or open **Main Control → Updates** in an existing Edition installation. Install over 4.0d to keep bookmarks, settings and paired devices. To stop automatically visiting a site at launch, choose **Settings → On startup → Bookmark home**. [Build from a clean checkout](#build-and-test) with `./build.sh`. No previous Kannova APK is required. The Android package is `com.kannova.app.edition`. It can coexist with the original Kannova app. Each app has its own settings, browsing data and saved pairings.
 
 ## Getting started
 
@@ -22,7 +22,7 @@ On first launch, select **Extensions** to review uBlock Origin and SponsorBlock.
 | Control | What you can do |
 | --- | --- |
 | Picture-in-picture, Download video, Download library | Float a compatible video, save a supported file and manage offline media. |
-| Air Remote | Pair a phone, reconnect a saved TV, calibrate motion or use a touchpad. |
+| Air Remote | Receive control on a TV, phone or tablet. Use a phone or tablet as the remote. |
 | Advanced Display | Choose an [app and website theme](#themes-and-image-contrast), adjust zoom and desktop layout per site, or change brightness. |
 | Cursor & input | Choose Automatic, Remote cursor, Focus navigation or touch. Adjust cursor size, speed and colour, controller settings, orientation, and floating menu position and opacity. |
 | Privacy | Set protection strength, manage the original extensions, control third-party cookies and tracking parameters, review site compatibility and clear browsing data. |
@@ -75,20 +75,32 @@ Install a signed universal Edition APK once. On a TV, copy it to a USB drive, op
 Open **⋮ → Main Control → Updates**. Kannova checks [the latest stable GitHub release](https://github.com/ozaswei/kannova/releases/latest) in the background each time the app opens. A new build number appears on the Updates tile when one is available. **Check now** repeats the check. Browsing can continue if GitHub is offline.
 
 - Choose **Update** to download the new version. The first time, Android may ask you to allow installs from Kannova. Return from Settings and approve the installer if prompted.
-- **Auto-update** is off by default. Turn it on to download and request installation over an unmetered connection on launch. Android can still require confirmation. If an update finishes downloading while another app is open, return to **Updates** and choose **Confirm**.
+- **Auto-update** is off by default. Turn it on to download and request installation over an unmetered connection on launch. Android can still require confirmation. If the download finishes while Kannova is in the background, return to the app to approve installation. If Android could not open the installer, choose **Confirm** in Updates to retry.
 - Major builds for device testing are distributed through [GitHub Releases](https://github.com/ozaswei/kannova/releases). The app needs a newer signed universal Edition APK in the latest regular release. These builds can include features still under test. Routine code changes and unsigned workflow artifacts do not trigger updates. See the [release guide](tools/edition/BUILD-EDITION.md#publish-an-edition-update).
 - Kannova verifies the download size, SHA-256 digest when supplied by GitHub, package name, build number and signing certificate. If verification fails, keep the installed version. A build signed by a different developer cannot replace it.
+
+During an update, Kannova locks its controls and shows the download percentage. At 100% the popup changes to **Updating…** with a spinner. Android may display its own approval screen. After you approve, wait for the installation to finish. Cancelling in Android or a failed installation restores the controls. The background is blurred where supported, with a dark backdrop if the device cannot show blur. Checking for updates alone never blocks browsing.
 
 If Android closes Kannova after installation, open it again from your apps and check the installed version under **Updates**.
 
 ## Air Remote
 
-### Pair a phone with a TV
+### Choose the receiver and the remote
 
-1. Open Kannova in a regular session on both devices. Connect them to the same local network. On the TV, open **Main Control → Air Remote** and display the pairing code.
-2. On the phone, open **Air Remote → Scan TV code**. If the camera is unavailable, use **Paste a pairing link**. Only scan a code or accept a link from your own display.
-3. Review the request on the TV. Choose **Allow this session** for temporary access or **Pair & remember** to reconnect later. Remembering a new device replaces the previous saved pairing.
-4. For subsequent sessions, keep Kannova open on the TV and select **Reconnect saved TV** on the phone. A saved pairing can reconnect without opening the TV pairing panel. To revoke access, use **Unpair saved phone** on the TV. Remove the saved TV on the phone as well if retiring it.
+The receiver is the screen you want to control. The remote is the device in your hand. Open **Main Control → Air Remote** in a regular session on both devices on the same local network.
+
+| What you want to do | Receiver | Remote |
+| --- | --- | --- |
+| Control a TV from your phone | On the TV, open Air Remote. The code appears automatically. | On the phone, choose **Use as remote**. |
+| Control a tablet from your phone | On the tablet, choose **Receive control**. | On the phone, choose **Use as remote**. |
+| Control a phone from your tablet | On the phone, choose **Receive control**. | On the tablet, choose **Use as remote**. |
+
+TVs always receive control. They cannot scan a pairing code, join as a controller or act as Bluetooth mice. Phones and tablets offer both Wi-Fi roles. To switch before pairing, choose **Change role** on the receiver. After pairing, disconnect first.
+
+1. Select **Scan pairing code** on the remote and scan the receiver’s two-minute code. Alternatively, choose **Show pairing link** on the receiver, transfer the link privately and choose **Paste a pairing link** on the remote. Only use a code or link from your own screen.
+2. Compare the four digits on both devices. Approve on the receiver with **Allow this session** or **Pair & remember**. The remote shows the controls. Open Air Remote on the receiver to view or disconnect the controller.
+3. To reconnect, keep the receiver open in a regular Kannova session. On the remote choose **Use as remote → Reconnect saved device**. A device can remember one remote and one receiver independently. Pairing another device replaces the saved pairing for that role.
+4. Use **Unpair saved remote** on the receiver and **Unpair saved device** on the controller to remove both ends of a remembered connection.
 
 **Disconnect** ends the current connection. Choose **Use as Bluetooth mouse** to control a compatible tablet, computer or other host with standard mouse input. The phone must support the Bluetooth HID device profile. This mode sends relative movement and wheel events. The Wi-Fi remote adds Kannova-specific controls such as page jumps, text transfer and phone microphone.
 
@@ -112,7 +124,7 @@ The remote also has direction keys, click buttons, Back, Home, **↻ Reload webs
 
 - **Motion** starts locked. Enable motion, aim at the screen and use **Recenter**. Use five-point calibration if the pointer drifts near the edges. Adjust sensitivity, tremor reduction, idle lock and cursor timeout in remote settings. Lock motion before putting the phone down.
 - **Scrolling** starts under the pointer. Continue scrolling to stay on that panel or page even when content passes under the pointer, including with Motion on. Pause briefly or move the pointer deliberately to select another pane. Tap **Top** or **Bottom** beside the touchpad for a page jump. Hold one to jump within a panel. A modal keeps its own focus. Set sensitivity to **Fine**, **Balanced** or **Fast** and adjust the distance per tap.
-- **Type** opens the phone editor. Focus a supported field on the TV first. Use **Apply to TV** for text edits or **Send URL to TV** to fill the address field, then choose **Go** on the TV. Protected fields and sensitive addresses are excluded from remote readback.
+- **Type** opens the phone editor. Focus a supported field on the receiver first. Use **Apply to field** for text edits or **Send URL to device** to fill the address field, then choose **Go** on the receiver. Protected fields and sensitive addresses are excluded from remote readback.
 
 **Reload website** refreshes the current page on a paired Kannova display. Close any open dialog first. In Wi-Fi mode, pointer drawing follows the display frame cycle. TV websites receive fewer hover events during rapid movement, including the final position. Click, drag and scroll commands remain separate.
 
@@ -157,7 +169,7 @@ For sound, use **Air Remote → TV audio output** and pick an available Android 
 | Symptom | What to check |
 | --- | --- |
 | The TV interface is too large | Adjust **Advanced Display → Page size for this site** and desktop layout. Check **Cursor & input** for the current cursor mode. |
-| The remote cannot find the TV | Check that both devices can reach each other on the LAN, Kannova is open and the saved pairing is current. Guest Wi-Fi can isolate devices. |
+| The remote cannot find the receiver | Check that both devices can reach each other on the LAN, the receiver is open in Kannova and the saved pairing is current. Guest Wi-Fi can isolate devices. |
 | Video repeatedly pauses to load | **Main Control → Diagnostics** can identify a continuous 12-second wait or three recoveries from short stalls within a minute. Embedded players may hide events. Try Auto or a lower quality in the player. |
 | YouTube stops after a seek | A supported decode or network error immediately after a timeline jump can trigger one retry at the requested time. Ordinary buffering does not trigger a reload. |
 | The player ignores seek or fullscreen | Try the player's own button. Embedded players can restrict browser access to video controls. |
@@ -181,7 +193,7 @@ cd kannova
 ./build.sh
 ```
 
-The universal package is `build/Kannova-418-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
+The universal package is `build/Kannova-419-edition-unsigned-aligned.apk`. Use the [build and signing guide](tools/edition/BUILD-EDITION.md) before installing it. The build also produces a smaller x86_64 emulator package. Both are unsigned. An in-place update needs the signing key of the installed Edition.
 
 The [Android project inputs](android/) include the manifest, app resources and stable resource IDs. The build assembles the reconstructed [smali application source](smali-39/), compiles runtime dependencies with D8 and includes the [browser bridge and filters](assets/). When editing [Java helpers](helpers/), regenerate their matching smali to include the changes.
 

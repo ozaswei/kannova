@@ -5337,7 +5337,7 @@
 
     const-string v2, "Drag the small edge menu to any side. Tap it or hold OK / Back on a TV. Use the menu to open saved sites or change the startup address."
 
-    const-string v3, "On TV, use the arrows to highlight a control and press OK to select. For a pointer, choose Cursor & input \u2192 Remote cursor. To use your phone, open Air Remote on both devices, scan the TV code and compare the numbers. Turn motion on when ready."
+    const-string v3, "On TV, use the arrows to highlight a control and press OK to select. For a pointer, choose Cursor & input \u2192 Remote cursor. TVs receive control only. On a phone or tablet, choose Receive control to show a code or Use as remote to scan it. Compare the numbers. Turn motion on when ready."
 
     const-string v4, "Open Main Control → Extensions to install uBlock Origin for ad and tracker filtering or SponsorBlock to skip reported sponsor segments. Choose Install under each name and review its permissions. Built-in protection works without either extension."
 
@@ -14735,8 +14735,6 @@
 
     iget-object v0, p0, Lcom/kannova/app/MainActivity;->air:Lcom/kannova/app/AirControl;
     if-nez v0, :has_air
-    iget-boolean v0, p0, Lcom/kannova/app/MainActivity;->tv:Z
-    if-eqz v0, :cond_a
     iget-boolean v0, p0, Lcom/kannova/app/MainActivity;->privateSession:Z
     if-nez v0, :cond_a
     const/4 v0, 0x1
@@ -14952,6 +14950,8 @@
 .method openAirHid()V
     .registers 3
 
+    iget-boolean v0, p0, Lcom/kannova/app/MainActivity;->tv:Z
+    if-nez v0, :cond_34
     .line 63
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 

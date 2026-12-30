@@ -238,7 +238,7 @@ abstract class AirLinkProtocol implements Closeable {
     private static final int PAIR = 0x4b415202, RESUME = 0x4b415203;
     private static final int DENY = 0, ONCE = 1, SAVE = 2;
     static final int PREFERRED_PORT = 42417;
-    private static final String EXPIRED = "Pairing expired. Open Air Remote on the TV again.";
+    private static final String EXPIRED = "Pairing expired. Open Air Remote on the receiver again.";
 
     static byte[] hash(byte[] value) throws GeneralSecurityException {
         return MessageDigest.getInstance("SHA-256").digest(value);
@@ -260,7 +260,7 @@ abstract class AirLinkProtocol implements Closeable {
     private void start(boolean tv, Ticket ticket, boolean saved, boolean rememberedOnly) {
         if (stopped.get() || !started.compareAndSet(false,true)) return;
         new Thread(() -> {
-            String reason = "Air Remote disconnected. Reconnect to your saved TV.";
+            String reason = "Air Remote disconnected. Reconnect to your saved device.";
             Ticket target = ticket;
             try {
                 Lan lan = localNetwork();
@@ -273,17 +273,17 @@ abstract class AirLinkProtocol implements Closeable {
                 else {
                     if (saved) target = restore(lan);
                     if (target == null || !lan.allows(target.address)) {
-                        reason = "Open Kannova on your TV and use the same local network, or scan a new code.";
+                        reason = "Open Kannova on the receiver and use the same local network, or scan a new code.";
                         return;
                     }
                     if (!stopped.get()) connect(lan, target, saved);
                 }
             } catch (SocketTimeoutException e) {
-                reason = connected ? "Connection lost." : "Pairing timed out. Open Air Remote on your TV.";
+                reason = connected ? "Connection lost." : "Pairing timed out. Open Air Remote on the receiver.";
             } catch (SSLException | GeneralSecurityException e) {
                 reason = "Could not verify the secure connection. Check device clocks and scan a new code.";
             } catch (Exception e) {
-                if (!connected) reason = "Connection unavailable. Open Kannova on the TV, or scan a new code.";
+                if (!connected) reason = "Connection unavailable. Open Kannova on the receiver, or scan a new code.";
             } finally {
                 if (target != null) Arrays.fill(target.token, (byte)0);
                 disconnect(reason);
@@ -500,14 +500,14 @@ abstract class AirLinkProtocol implements Closeable {
                     try {
                         out.writeByte(savedOk ? SAVE : DENY);
                         out.flush();
-                        if (!savedOk) { disconnect("Could not save TV. Scan a new code."); return; }
+                        if (!savedOk) { disconnect("Could not save receiver. Scan a new code."); return; }
                         response = in.readUnsignedByte();
                         confirmed = response == ONCE;
                     } finally {
                         if (savedOk && !confirmed) rollbackTv();
                     }
                 }
-                if (response != ONCE) { disconnect("The TV did not approve pairing."); return; }
+                if (response != ONCE) { disconnect("The receiver did not approve pairing."); return; }
                 exchange(socket,in,out);
             }
         } finally { closeQuietly(candidate); }

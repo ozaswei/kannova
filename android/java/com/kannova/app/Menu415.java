@@ -15,7 +15,7 @@ final class Menu415 {
             "Picture-in-picture", "Download video", "Download library", "Playback",
             "Extensions", "Ad blocking", "Privacy", "Page tools"},
             new String[]{
-            "Fit, text & themes", a.tv ? "Pair a phone" : "Control a device", "Motion & controls", "Recent pages",
+            "Fit, text & themes", a.tv ? "Receive control" : "Receiver or remote", "Motion & controls", "Recent pages",
             "Float the video", "Save current media", "Offline files", "Video preferences",
             "uBlock Origin & SponsorBlock", "Filters & exceptions", "Cookies & data", "Find & share"},
             new String[]{
@@ -72,8 +72,10 @@ final class Menu415 {
             });
         if (!first) {
             c.section("Air Remote");
+            note(c,a.tv ? "This TV only receives control. Scan its code from Use as remote on a phone or tablet."
+                : "Choose Receive control on the screen you want to control. Choose Use as remote on the device in your hand, then scan the code. TVs only receive control.");
             note(c,"Scroll over a panel to control it. Keep holding to stay in the same area. Tap Top or Bottom for the page, or hold either for the panel under the pointer.");
-            note(c,"For Bluetooth, tap Recenter, position the pointer with the touchpad, then aim at the screen and confirm. For Wi-Fi voice, approve the phone on the receiving device and start Microphone on your phone. Tap again to mute. Hold to stop.");
+            if (!a.tv) note(c,"For Bluetooth, tap Recenter, position the pointer with the touchpad, then aim at the screen and confirm. For Wi-Fi voice, approve the phone on the receiving device and start Microphone on your phone. Tap again to mute. Hold to stop.");
         }
     }
 

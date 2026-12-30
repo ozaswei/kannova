@@ -4,4 +4,5 @@
  <instrumentation android:name=".ThemeProbe" android:targetPackage="com.kannova.app.edition"/>
  <instrumentation android:name="qa.kannova.AirInputSmoke" android:targetPackage="com.kannova.app.edition"/>
  <instrumentation android:name=".StartupProbe" android:targetPackage="com.kannova.app.edition"/>
+ <instrumentation android:name=".Roles419" android:targetPackage="com.kannova.app.edition"/>
 </manifest>

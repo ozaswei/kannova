@@ -88,6 +88,7 @@ class AirControl {
     AirPanel panel;
     AirMotion motion;
     boolean connected;
+    native void host();
     native boolean hid();
     native void toggleMotion();
     native void sendBoundary415(String op);
@@ -102,6 +103,9 @@ class AirPanel {
     native void cell415(LinearLayout row,android.view.View view,float weight);
     native boolean visible();
     native void motionChanged();
+    native void controller419();
+    native void trustNote(String text);
+    native TextView action419(String label,boolean primary,Runnable action);
     native void trustAction(String name,boolean selected,Runnable action);
 }
 class LegacyDialogs { static native void show(Dialog d); static native void showLocal(Dialog dialog); }

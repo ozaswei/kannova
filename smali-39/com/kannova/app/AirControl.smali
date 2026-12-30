@@ -53,6 +53,7 @@
 .field private paused:Z
 
 .field phone:Ljava/lang/String;
+.field ticket419:Ljava/lang/String;
 
 .field receiver:Z
 
@@ -512,6 +513,7 @@
 
     .line 171
     iput-object v0, p0, Lcom/kannova/app/AirControl;->link:Lcom/kannova/app/AirLink;
+    iput-object v0, p0, Lcom/kannova/app/AirControl;->ticket419:Ljava/lang/String;
 
     const/4 v1, 0x0
 
@@ -625,9 +627,20 @@
 .method choose()V
     .registers 2
 
+    iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->tv:Z
+    if-eqz v0, :roles419
+    invoke-virtual {p0}, Lcom/kannova/app/AirControl;->close()V
+    return-void
+    :roles419
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Lcom/kannova/app/AirControl;->scanOnResume:Z
+    iput-boolean v0, p0, Lcom/kannova/app/AirControl;->askCamera:Z
     .line 73
     invoke-direct {p0}, Lcom/kannova/app/AirControl;->stopLink()V
 
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Lcom/kannova/app/AirControl;->receiver:Z
     .line 74
     iget-object v0, p0, Lcom/kannova/app/AirControl;->panel:Lcom/kannova/app/AirPanel;
 
@@ -698,6 +711,12 @@
 
 .method connect(Ljava/lang/String;)V
     .registers 4
+    invoke-direct {p0}, Lcom/kannova/app/AirControl;->canControl419()Z
+    move-result v0
+    if-nez v0, :allowed419
+    return-void
+    :allowed419
+
 
     .line 93
     iget-object v0, p0, Lcom/kannova/app/AirControl;->link:Lcom/kannova/app/AirLink;
@@ -820,6 +839,12 @@
 
 .method join(Ljava/lang/String;)V
     .registers 3
+    invoke-direct {p0}, Lcom/kannova/app/AirControl;->canControl419()Z
+    move-result v0
+    if-nez v0, :allowed419
+    return-void
+    :allowed419
+
 
     .line 86
     iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
@@ -842,6 +867,17 @@
 
     .line 87
     :cond_11
+    iget-boolean v0, p0, Lcom/kannova/app/AirControl;->connected:Z
+    if-nez v0, :cond_2e
+    iget-boolean v0, p0, Lcom/kannova/app/AirControl;->ambient:Z
+    if-eqz v0, :no_listener419
+    invoke-static {p1}, Lcom/kannova/app/AirLink;->valid(Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :no_listener419
+    invoke-direct {p0}, Lcom/kannova/app/AirControl;->stopLink()V
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Lcom/kannova/app/AirControl;->receiver:Z
+    :no_listener419
     iget-boolean v0, p0, Lcom/kannova/app/AirControl;->connected:Z
 
     if-nez v0, :cond_2e
@@ -1492,6 +1528,12 @@
             ")V"
         }
     .end annotation
+    invoke-direct {p0}, Lcom/kannova/app/AirControl;->canControl419()Z
+    move-result v0
+    if-nez v0, :allowed419
+    return-void
+    :allowed419
+
 
     .line 28
     iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
@@ -1569,6 +1611,12 @@
 
 .method scan()V
     .registers 4
+    invoke-direct {p0}, Lcom/kannova/app/AirControl;->canControl419()Z
+    move-result v0
+    if-nez v0, :allowed419
+    return-void
+    :allowed419
+
 
     .line 100
     iget-object v0, p0, Lcom/kannova/app/AirControl;->scanner:Lcom/kannova/app/AirScanner;
@@ -1802,7 +1850,7 @@
     iget-boolean v1, p0, Lcom/kannova/app/AirControl;->paused:Z
     if-nez v1, :done
     iget-object v1, p0, Lcom/kannova/app/AirControl;->panel:Lcom/kannova/app/AirPanel;
-    const-string v2, "Pairing your phone…"
+    const-string v2, "Pairing your remote…"
     invoke-virtual {v1, v2}, Lcom/kannova/app/AirPanel;->waiting(Ljava/lang/String;)V
     const/4 v1, 0x1
     invoke-virtual {v0, v1, v1}, Lcom/kannova/app/AirLink;->approve(ZZ)V
@@ -1812,6 +1860,12 @@
 
 .method reconnect()V
     .locals 2
+    invoke-direct {p0}, Lcom/kannova/app/AirControl;->canControl419()Z
+    move-result v0
+    if-nez v0, :allowed419
+    return-void
+    :allowed419
+
     iget-object v0, p0, Lcom/kannova/app/AirControl;->link:Lcom/kannova/app/AirLink;
     if-nez v0, :done
     iget-boolean v0, p0, Lcom/kannova/app/AirControl;->connected:Z
@@ -1821,7 +1875,7 @@
     const/4 v0, 0x0
     iput-boolean v0, p0, Lcom/kannova/app/AirControl;->receiver:Z
     iget-object v0, p0, Lcom/kannova/app/AirControl;->panel:Lcom/kannova/app/AirPanel;
-    const-string v1, "Searching for your saved TV… Keep Kannova open on the TV."
+    const-string v1, "Searching for your saved device… Keep Kannova open on the receiver."
     invoke-virtual {v0, v1}, Lcom/kannova/app/AirPanel;->waiting(Ljava/lang/String;)V
     invoke-direct {p0}, Lcom/kannova/app/AirControl;->createLink()Lcom/kannova/app/AirLink;
     move-result-object v0
@@ -1839,9 +1893,10 @@
     if-nez v0, :no
     iget-object v0, p0, Lcom/kannova/app/AirControl;->link:Lcom/kannova/app/AirLink;
     if-nez v0, :no
-    iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
-    iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->tv:Z
-    if-eqz v0, :no
+    iget-object v0, p0, Lcom/kannova/app/AirControl;->panel:Lcom/kannova/app/AirPanel;
+    invoke-virtual {v0}, Lcom/kannova/app/AirPanel;->visible()Z
+    move-result v0
+    if-nez v0, :no
     iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
     iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->privateSession:Z
     if-nez v0, :no
@@ -1999,4 +2054,22 @@
     :send415
     invoke-direct {p0,v0}, Lcom/kannova/app/AirControl;->send(Ljava/lang/String;)Z
     return-void
+.end method
+
+.method private canControl419()Z
+    .locals 1
+    iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->tv:Z
+    if-nez v0, :deny
+    iget-object v0, p0, Lcom/kannova/app/AirControl;->a:Lcom/kannova/app/MainActivity;
+    iget-boolean v0, v0, Lcom/kannova/app/MainActivity;->privateSession:Z
+    if-nez v0, :deny
+    invoke-static {}, Lcom/kannova/app/updates/Updates;->blocking()Z
+    move-result v0
+    if-nez v0, :deny
+    const/4 v0, 0x1
+    return v0
+    :deny
+    const/4 v0, 0x0
+    return v0
 .end method

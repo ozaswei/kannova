@@ -2,7 +2,12 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const src=fs.readFileSync(process.argv[2]||__dirname+'/../assets/kannova-extension/bridge.js','utf8');
-const media=fs.readFileSync(__dirname+'/runtime-392/qa-source/qa-media.mp4');
+// Old checkouts kept a local QA clip. Generate a short silent clip on clean builds.
+const fixture=__dirname+'/runtime-392/qa-source/qa-media.mp4';
+const media=fs.existsSync(fixture)?fs.readFileSync(fixture):require('node:child_process').execFileSync(
+  'ffmpeg',['-v','error','-f','lavfi','-i','testsrc2=size=320x180:rate=12','-t','24','-an',
+   '-c:v','libx264','-threads','2','-g','12','-pix_fmt','yuv420p','-movflags','frag_keyframe+empty_moov',
+   '-f','mp4','pipe:1'],{maxBuffer:8*1024*1024});
 let checks=0;
 function check(v,m){assert(v,m);checks++;}
 const origin='https://fixture.test';

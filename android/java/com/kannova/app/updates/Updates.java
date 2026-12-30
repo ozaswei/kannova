@@ -30,6 +30,71 @@ public final class Updates {
     private static WeakReference<Panel> visible = new WeakReference<>(null);
     private static boolean opening = true, busy, waitingForPermission;
     private static Release next;
+    private static int percent = -1;
+    private static UpdateDialog dialog;
+    private static int session = -1;
+
+    /** Called by the Air Remote dispatcher before routing text or pointer actions. */
+    public static boolean blocking() { return percent >= 0; }
+
+    private static void dismissProgress() {
+        UpdateDialog old = dialog;
+        dialog = null;
+        if (old != null) old.dismiss();
+    }
+
+    private static void progress(int value) {
+        percent = value;
+        Activity owner = current();
+        if (dialog != null && dialog.getOwnerActivity() != owner && owner != null)
+            dismissProgress();
+        if (dialog == null && owner != null) {
+            Panel panel = visible.get();
+            try {
+                dialog = new UpdateDialog(owner, panel != null && panel.host == owner ? panel : null);
+                dialog.progress(value, attempted);
+                dialog.show();
+            } catch (android.view.WindowManager.BadTokenException gone) {
+                dialog = null; // Resume attaches to the replacement activity.
+            }
+        } else if (dialog != null) dialog.progress(value, attempted);
+    }
+
+    private static void unlock() {
+        percent = -1;
+        MAIN.removeCallbacks(CHECK_INSTALL);
+        dismissProgress();
+    }
+
+    // The installer can return to the app before replacement. Resuming alone is
+    // never evidence of cancellation. Recover if Android drops the final callback.
+    private static final Runnable CHECK_INSTALL = new Runnable() {
+        @Override public void run() {
+            Activity a = current();
+            if (a == null || !blocking() || session < 0) return;
+            try {
+                if (a.getPackageManager().getPackageInstaller().getSessionInfo(session) == null) {
+                    if (Release.build(a.getPackageManager().getPackageInfo(a.getPackageName(),0)) >= attempted) {
+                        next = null;
+                        finish("Update installed. Reopen Kannova.");
+                    } else finish("Installation stopped. Choose Update to retry.");
+                    return;
+                }
+            } catch (Exception unavailable) {
+                finish("Couldn’t confirm installation. Check Updates before retrying.");
+                return;
+            }
+            MAIN.postDelayed(this, 30000);
+        }
+    };
+
+    static void submitted(int id) {
+        MAIN.post(() -> {
+            session = id;
+            MAIN.removeCallbacks(CHECK_INSTALL);
+            MAIN.postDelayed(CHECK_INSTALL, 30000);
+        });
+    }
     private static Intent pending;
     private static int attempted, announced;
     private static String status = "Checking for updates…";
@@ -58,11 +123,19 @@ public final class Updates {
         if (waitingForPermission) {
             waitingForPermission = false;
             if (allowed(a)) start(a, false);
-            else show("Installation permission is off. Choose Update to try again.");
+            else finish("Installation permission is off. Choose Update to try again.");
         } else if (pending != null) {
-            show("Open Updates and confirm installation to finish.");
+            if (blocking()) confirm(a);
+            else show("Open Updates and confirm installation to finish.");
         } else if (checkNow && !busy) {
             MAIN.postDelayed(ON_OPEN, 1200);
+        }
+        if (blocking()) {
+            progress(percent);
+            if (session >= 0) {
+                MAIN.removeCallbacks(CHECK_INSTALL);
+                MAIN.postDelayed(CHECK_INSTALL, 15000);
+            }
         }
         render();
     }
@@ -78,6 +151,7 @@ public final class Updates {
     }
 
     public static void onStop(Activity a) {
+        if (dialog != null && dialog.getOwnerActivity() == a) dismissProgress();
         if (!a.isChangingConfigurations() && current() == null) {
             MAIN.removeCallbacks(ON_OPEN);
             opening = true;
@@ -96,6 +170,8 @@ public final class Updates {
 
     private static void finish(String text) {
         busy = false;
+        session = -1;
+        unlock();
         show(text);
     }
 
@@ -156,6 +232,8 @@ public final class Updates {
         if (pending != null) { confirm(a); return; }
         if (busy || next == null || waitingForPermission) return;
         if (allowed(a)) { start(a, false); return; }
+        attempted = next.code;
+        progress(0);
         waitingForPermission = true;
         show("Allow Kannova to install updates, then return here.");
         try {
@@ -165,7 +243,7 @@ public final class Updates {
             try { a.startActivity(new Intent(Settings.ACTION_SECURITY_SETTINGS)); }
             catch (RuntimeException unavailable) {
                 waitingForPermission = false;
-                show("Allow installs from Kannova in Android settings, then retry.");
+                finish("Allow installs from Kannova in Android settings, then retry.");
             }
         }
     }
@@ -176,6 +254,7 @@ public final class Updates {
         Release update = next;
         attempted = update.code;
         busy = true;
+        progress(0);
         show("Preparing download…");
         IO.execute(() -> {
             File file = new File(c.getCacheDir(), "edition-update.apk");
@@ -186,7 +265,7 @@ public final class Updates {
                 update.fetch(file, percent -> {
                     if (automatic && (!prefs(c).getBoolean(AUTO, false) || !unmetered(c)))
                         throw new Release.Problem("Auto-update stopped. You can retry with Update.");
-                    MAIN.post(() -> show("Downloading build " + update.code + "  •  " + percent + "%"));
+                    MAIN.post(() -> progress(percent));
                 });
                 MAIN.post(() -> show("Verifying update and signing certificate…"));
                 update.checkPackage(c, file);
@@ -203,25 +282,31 @@ public final class Updates {
     }
 
     private static void confirm(Activity a) {
+        progress(100);
         try {
             a.startActivity(pending);
             pending = null;
             show("Finish the update in Android’s installer.");
         } catch (RuntimeException unavailable) {
+            unlock();
             show("Couldn’t open the Android installer. Select Confirm to retry.");
         }
     }
 
-    static void result(int statusCode, Intent prompt) {
+    static void result(int id, int statusCode, Intent prompt) {
+        if (id >= 0 && session >= 0 && id != session) return;
+        if (statusCode == PackageInstaller.STATUS_PENDING_USER_ACTION && prompt != null) session = id;
         pending = prompt;
         if (pending != null) {
             busy = true;
             Activity a = current();
             if (a != null) confirm(a);
-            else show("Select Confirm to finish installation.");
+            else show("Waiting for Android installation approval.");
         } else if (statusCode == PackageInstaller.STATUS_SUCCESS) {
             next = null;
-            finish("Update installed. Reopen Kannova.");
+            // A running self-update is replaced by Android. Keep the modal through that gap.
+            if (blocking()) MAIN.postDelayed(CHECK_INSTALL, 15000);
+            else finish("Update installed. Reopen Kannova.");
         } else if (statusCode == PackageInstaller.STATUS_FAILURE_ABORTED) {
             finish("Update cancelled. You can retry with Update.");
         } else if (statusCode == PackageInstaller.STATUS_FAILURE_STORAGE) {

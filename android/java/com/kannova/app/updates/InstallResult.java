@@ -40,6 +40,7 @@ public final class InstallResult extends BroadcastReceiver {
             int flags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
             PendingIntent callback = PendingIntent.getBroadcast(context, id, result, flags);
+            Updates.submitted(id);
             session.commit(callback.getIntentSender());
             submitted = true;
         } finally {
@@ -53,6 +54,6 @@ public final class InstallResult extends BroadcastReceiver {
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         Intent prompt = status == PackageInstaller.STATUS_PENDING_USER_ACTION
                 ? (Intent)intent.getParcelableExtra(Intent.EXTRA_INTENT) : null;
-        Updates.result(status, prompt);
+        Updates.result(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1), status, prompt);
     }
 }

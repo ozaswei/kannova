@@ -143,10 +143,10 @@ public class AirServiceChecks{
    p.c.phone="Legacy • Phone";AirTrustUi.approval(p);assert p.buttons.isEmpty();p.c.phone="New • Phone";
    AirTrustUi.approval(p);p.buttons.get("Pair & remember").run();assert p.c.remembers==1;
    AirLink.tv=true;AirLink.phone=true;AirTrustUi.phone(p);AirTrustUi.tv(p);
-   p.buttons.get("Reconnect saved TV").run();assert p.c.reconnects==1;
-   p.buttons.get("Unpair saved TV").run();assert AirLink.phone;
+   p.buttons.get("Reconnect saved device").run();assert p.c.reconnects==1;
+   p.buttons.get("Unpair saved device").run();assert AirLink.phone;
    android.app.AlertDialog.accept.run(null,1);assert !AirLink.phone&&AirLink.tv&&p.c.closes==1;
-   p.buttons.get("Unpair saved phone").run();assert AirLink.tv;
+   p.buttons.get("Unpair saved remote").run();assert AirLink.tv;
    android.app.AlertDialog.accept.run(null,1);assert !AirLink.tv&&p.c.closes==2;
    System.out.println("Air Remote helper checks passed using Android framework doubles.");
  }

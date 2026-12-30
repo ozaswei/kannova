@@ -124,7 +124,7 @@ final class Remote415 {
         mic.setAutoSizeTextTypeUniformWithConfiguration(9,15,1,TypedValue.COMPLEX_UNIT_SP);
         mic.setOnLongClickListener(v->{
             if(live(p)!=null) VoicePeer399.choosePhone(p);
-            else p.a.toast("Approve the phone microphone on the receiving TV first. Tap to start or mute. Hold to stop.");
+            else p.a.toast("Approve the phone microphone on the receiver first. Tap to start or mute. Hold to stop.");
             render(p);
             return true;
         });
